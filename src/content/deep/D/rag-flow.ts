@@ -9,8 +9,8 @@ def search(question):
     return max(scored)
 for q in ['how many days of leave', 'what is the dress code']:
     score, key = search(q)
-    print(q, '->', f'{key} {score:.2f}', '| answer from it' if score >= 0.4 else '| say not covered')`,
-      output: "how many days of leave -> leave 0.60 | answer from it\nwhat is the dress code -> travel 0.40 | answer from it",
+    print(q, '->', f'{key} {score:.2f}', '| answer from it' if score >= 0.5 else '| say not covered')`,
+      output: "how many days of leave -> leave 0.60 | answer from it\nwhat is the dress code -> travel 0.40 | say not covered",
       steps: ["Word overlap stands in for embedding search.", "The best passage is found for each question.", "A good match is passed to the model.", "A weak match leads to an honest refusal."] },
   practice: [
     { kind: "choice", prompt: "The right passage is retrieved but the answer is still wrong. Which stage do you look at?",
