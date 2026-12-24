@@ -8,6 +8,7 @@ import { ExerciseView, draftOf, saveDraft } from '../components/Exercise';
 import { useDeep } from '../content/deep';
 import type { Deep, Example } from '../content/schema';
 import { inline, Md } from '../components/Md';
+import { Speak } from '../components/Speak';
 import { askLink } from './Settings';
 
 const TABS = ['understand', 'practice', 'interview', 'apply', 'revise'] as const;
@@ -65,6 +66,7 @@ function Question({ item, id }: { item: Deep['interview'][number]; id: string })
     <section className="exercise">
       <h3 className="question">{inline(item.q)}</h3>
       <textarea aria-label={`Your answer: ${item.q}`} rows={4} value={text} onChange={(e) => { setText(e.target.value); saveDraft(key, e.target.value); }} />
+      <Speak question={item.q} />
       <div className="row"><button onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Hide answers' : 'Compare'}</button></div>
       {open && (
         <>

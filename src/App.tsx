@@ -44,8 +44,8 @@ export function App() {
             : page === 'own' ? <OwnConcept id={a} />
               : page === 'round' ? <Round slot={a} />
                 : page === 'stories' ? <Stories />
-                  : page === 'projects' ? <Projects />
-                    : page === 'guides' ? <Guides />
+                  : page === 'projects' ? <Projects key={a} open={a} />
+                    : page === 'guides' ? <Guides key={a} open={a} />
                       : page === 'settings' ? <Settings />
                         : <Today sub={a} />}
       </main>

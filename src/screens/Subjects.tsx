@@ -3,6 +3,7 @@ import { CONCEPTS } from '../content';
 import { SUBJECTS, subjectById } from '../content/subjects';
 import { DEPTH_NAMES, LEVEL_NAMES, depthFor, levelFor } from '../roles';
 import { score, update, useStore } from '../progress';
+import { Search } from './Search';
 
 export function Subjects() {
   const s = useStore();
@@ -11,30 +12,32 @@ export function Subjects() {
   return (
     <>
       <h1>Subjects</h1>
-      <p className="muted">In suggested learning order.</p>
-      <ul className="list">
-        {SUBJECTS.map((sub) => {
-          const list = CONCEPTS.filter((c) => c.subject === sub.id);
-          const done = list.reduce((a, c) => a + score(c, depthFor(c, roles), s), 0);
-          const level = Math.max(...roles.map((r) => sub.level[r]));
-          return (
-            <li key={sub.id}><a href={`#/learn/${sub.id}`}>
-              <span>{sub.title}</span>
-              <span className="muted">{LEVEL_NAMES[level]}</span>
-              <span className="muted num">{list.length ? `${Math.round((100 * done) / list.length)}% of ${list.length}` : 'Coming next'}</span>
-            </a></li>
-          );
-        })}
-      </ul>
-      <section>
-        <h2>My own concepts</h2>
-        {!!own.length && <ul className="list">{own.map((o) => <li key={o.id}><a href={`#/own/${o.id}`}><span>{o.title || 'Untitled'}</span></a></li>)}</ul>}
-        <div className="row"><button onClick={() => {
-          const id = `own${Date.now()}`;
-          update((x) => { x.own[id] = { id, title: '', notes: '', q: '', a: '', updated: Date.now() }; });
-          location.hash = `#/own/${id}`;
-        }}>Add a concept</button></div>
-      </section>
+      <Search>
+        <p className="muted">In suggested learning order.</p>
+        <ul className="list">
+          {SUBJECTS.map((sub) => {
+            const list = CONCEPTS.filter((c) => c.subject === sub.id);
+            const done = list.reduce((a, c) => a + score(c, depthFor(c, roles), s), 0);
+            const level = Math.max(...roles.map((r) => sub.level[r]));
+            return (
+              <li key={sub.id}><a href={`#/learn/${sub.id}`}>
+                <span>{sub.title}</span>
+                <span className="muted">{LEVEL_NAMES[level]}</span>
+                <span className="muted num">{list.length ? `${Math.round((100 * done) / list.length)}% of ${list.length}` : 'Coming next'}</span>
+              </a></li>
+            );
+          })}
+        </ul>
+        <section>
+          <h2>My own concepts</h2>
+          {!!own.length && <ul className="list">{own.map((o) => <li key={o.id}><a href={`#/own/${o.id}`}><span>{o.title || 'Untitled'}</span></a></li>)}</ul>}
+          <div className="row"><button onClick={() => {
+            const id = `own${Date.now()}`;
+            update((x) => { x.own[id] = { id, title: '', notes: '', q: '', a: '', updated: Date.now() }; });
+            location.hash = `#/own/${id}`;
+          }}>Add a concept</button></div>
+        </section>
+      </Search>
     </>
   );
 }

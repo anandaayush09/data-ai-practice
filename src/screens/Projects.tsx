@@ -3,7 +3,10 @@ import { GUIDES } from '../content/guides';
 import { ROLES } from '../roles';
 import { update, useStore } from '../progress';
 
-export function Projects() {
+// A search result opens one card and brings it into view.
+const show = (open: boolean) => (el: HTMLDetailsElement | null) => { if (el && open) { el.open = true; el.scrollIntoView(); } };
+
+export function Projects({ open = '' }: { open?: string }) {
   const s = useStore();
   const tick = (key: string, done: boolean) => update((x) => { x.projects[key] = { done, updated: Date.now() }; });
   return (
@@ -23,7 +26,7 @@ export function Projects() {
               </label>
             );
             return (
-              <details className="card" key={p.id}>
+              <details className="card" key={p.id} ref={show(p.id === open)}>
                 <summary><strong>{p.title}</strong><span className="muted num"> {n} of {items.length}</span></summary>
                 <p>{p.goal}</p>
                 {p.data && <p>Data: <a href={p.data[1]} target="_blank" rel="noreferrer">{p.data[0]}</a>. Check its licence.</p>}
@@ -40,7 +43,7 @@ export function Projects() {
   );
 }
 
-export function Guides() {
+export function Guides({ open = '' }: { open?: string }) {
   const areas = [...new Set(GUIDES.map((g) => g.area))];
   return (
     <>
@@ -50,7 +53,7 @@ export function Guides() {
         <section key={a}>
           <h2>{a}</h2>
           {GUIDES.filter((g) => g.area === a).map((g) => g.what ? (
-            <details className="card" key={g.id}>
+            <details className="card" key={g.id} ref={show(g.id === open)}>
               <summary><strong>{g.title}</strong></summary>
               <p>{g.what}</p>
               <dl className="apply">

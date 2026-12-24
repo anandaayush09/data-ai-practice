@@ -133,3 +133,7 @@ h2.question, h3.question { font-size: var(--text-lg); text-wrap: pretty; overflo
 .apply dd { white-space: pre-line; overflow-wrap: anywhere; }
 pre.output { background: var(--color-paper-2); }
 .followup { margin-top: var(--space-sm); }
+
+input.find { width: 100%; margin-bottom: var(--space-md); }
+.speak { display: grid; gap: var(--space-xs); }
+.speak audio { width: 100%; max-width: 32rem; }

@@ -3,6 +3,7 @@ import { loadDaily, SLOTS, type Question, type Slot } from '../daily';
 import { today, update, useStore } from '../progress';
 import { draftOf, saveDraft } from '../components/Exercise';
 import { inline, Md } from '../components/Md';
+import { Speak } from '../components/Speak';
 
 function Item({ q, k }: { q: Question; k: string }) {
   const s = useStore();
@@ -15,6 +16,7 @@ function Item({ q, k }: { q: Question; k: string }) {
       <h2 className="question">{inline(q.q)}</h2>
       {q.why && <p className="muted">Why it is asked: {q.why}</p>}
       <textarea aria-label={`Your answer: ${q.q}`} rows={4} value={text} onChange={(e) => { setText(e.target.value); saveDraft(k, e.target.value); }} />
+      <Speak question={q.q} />
       <div className="row"><button onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Hide answers' : 'Compare'}</button></div>
       {open && (
         <>
