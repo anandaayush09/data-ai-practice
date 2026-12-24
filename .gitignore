@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/runtime/
+private/
+*.log
+.env
+.playwright-cli/
+.project-local/
+.hallmark/
+.claude/
