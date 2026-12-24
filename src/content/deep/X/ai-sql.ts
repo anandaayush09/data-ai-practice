@@ -2,16 +2,15 @@ import { d, r } from '../../schema';
 export default d({
   teach: "An assistant writes SQL quickly and fluently. The query that fails loudly is harmless. The dangerous one runs and returns a believable number.\n\n### Give it what it cannot guess\nTable names and columns, the **grain** of each table, keys and how they join, the metric definition, the dialect, the date rules and time zone, and a few example values. Ask it to **state its assumptions** before the query.\n\n### Review in this order\n1. **Grain after each join.** Does any join multiply rows before a sum?\n2. **Filters.** Cancelled, refunded, test rows? Is the date range half-open?\n3. **NULLs.** `NOT IN`, `count(column)` and `<>` all have traps.\n4. **Denominators.** Right population, no integer division.\n5. **Names.** Columns that exist, functions that exist in your dialect.\n\n### Test it\nRun on a tiny table where you know the answer, including the awkward rows: a customer with no orders, two payments for one order, the last moment of the month. Compare a total with a second independent method. Read the plan or row counts before running on a large table.\n\n### Safety\nGive generated SQL a read-only role, a row limit and a timeout. Never paste customer data or passwords into a tool that is not approved for them. Text stored in your data can contain instructions, so treat it as data.\n\n### Your name is on the number\nYou are responsible for what you send. Be ready to explain each line in your own words.\n\n### Common mistakes\nTrusting a query because it ran, and asking the same assistant whether it is correct as the only check.",
   example: { kind: "sql", setup: r`CREATE TABLE orders(id int, status text, amount numeric, at timestamp); CREATE TABLE payments(order_id int, paid numeric); INSERT INTO orders VALUES (1,'paid',100,'2026-03-05 10:00'),(2,'paid',200,'2026-03-31 18:00'),(3,'cancelled',900,'2026-03-10 09:00'); INSERT INTO payments VALUES (1,60),(1,40),(2,200);`,
-      code: r`-- assistant's query
-SELECT sum(o.amount) AS revenue
-FROM orders o JOIN payments p ON p.order_id = o.id
-WHERE o.at BETWEEN '2026-03-01' AND '2026-03-31';
--- checked query
-SELECT sum(amount) AS revenue
-FROM orders
-WHERE status = 'paid' AND at >= '2026-03-01' AND at < '2026-04-01';`,
-      output: "revenue\n300",
-      steps: ["The first query runs and returns a plausible figure.", "It joins payments, so order 1 is counted once per payment.", "Its `BETWEEN` stops at midnight as 31 March starts, losing that day.", "The checked query has one row per order, filters status and uses a half-open range: 300."] },
+      code: r`SELECT
+  -- the assistant's query
+  (SELECT sum(o.amount) FROM orders o JOIN payments p ON p.order_id = o.id
+    WHERE o.at BETWEEN '2026-03-01' AND '2026-03-31') AS assistant,
+  -- the checked query
+  (SELECT sum(amount) FROM orders
+    WHERE status = 'paid' AND at >= '2026-03-01' AND at < '2026-04-01') AS checked;`,
+      output: "assistant | checked\n200 | 300",
+      steps: ["The assistant query runs and returns 200, which looks reasonable.", "It joins payments, so order 1 is counted once per payment.", "Its `BETWEEN` stops at midnight as 31 March starts, losing that day.", "The checked query has one row per order, filters status and uses a half-open range: 300."] },
   practice: [
     { kind: "choice", prompt: "Which request is most likely to get correct SQL?",
       options: ["One that gives table grains, keys, the metric definition and the date rule", "One that says \"get March revenue\"", "One that asks for the shortest query", "One that names only the database"],
