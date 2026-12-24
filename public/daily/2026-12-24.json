@@ -1,0 +1,214 @@
+{
+  "slots": {
+    "morning": [
+      {
+        "q": "In Power BI, when would you choose Import mode and when DirectQuery?",
+        "why": "It shows whether you think about data size, freshness and report speed before building, not only about visuals.",
+        "weak": "Import is for small data and DirectQuery is for big data.",
+        "strong": "I start with Import. Data is loaded into the model in compressed, in-memory form, so visuals are fast and all of DAX and Power Query is comfortable to use. The cost is that data is only as fresh as the last refresh, and the model has size limits that depend on the licence. I choose DirectQuery when data must be near real time, is too large to import, or must stay in the source for governance. Then each visual sends queries to the database, so speed depends on the source: I need good indexes or aggregate tables, fewer visuals per page, and simpler measures. A middle path is a composite model: Import the dimensions and summary tables, keep the detailed fact table in DirectQuery.",
+        "structure": "Default Import; reason to leave it; what it costs; composite middle path.",
+        "followups": [
+          "A DirectQuery page takes 30 seconds to load. What do you check first?",
+          "What does incremental refresh solve, and when would you use it?"
+        ],
+        "role": "da",
+        "source": {
+          "url": "https://www.autointerviewai.com/data-analyst",
+          "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      },
+      {
+        "q": "Your churn model reports 95% accuracy, but the retention team says it is useless. What went wrong and what would you do?",
+        "why": "It tests whether you connect model metrics to the business decision, especially with imbalanced classes.",
+        "weak": "95% is very good, so the team is probably using it wrongly. I would try XGBoost to push accuracy higher.",
+        "strong": "First I check the base rate. If only 5% of customers churn, predicting 'nobody churns' already scores 95%. So I look at the confusion matrix, precision and recall for churners, and the precision-recall curve. Then I ask how the team uses the output: if they can call 500 customers a week, what matters is precision in the top 500 and the lift over random calling. I also set the threshold from costs (a wasted offer against a lost customer), and check that the model predicts early enough to act and has no leaked features, such as a cancellation request date. Finally, high churn risk is not the same as being persuadable, so I would test offers with a holdout group.",
+        "structure": "Base rate; right metrics; how it is used; leakage and timing; test the action.",
+        "followups": [
+          "Why can ROC-AUC look healthy while precision is poor?",
+          "How would you choose the probability threshold?"
+        ],
+        "role": "ds",
+        "source": {
+          "url": "https://usegreenroom.app/blog/tiger-analytics-interview-questions",
+          "title": "Tiger Analytics Interview Questions (2026 Guide)",
+          "date": "2026-07",
+          "kind": "guide"
+        }
+      },
+      {
+        "q": "In your RAG system the chunk with the right answer is retrieved, but at rank 8, and only the top 5 go to the model. What do you do?",
+        "why": "It checks whether you can debug retrieval separately from generation and choose a fix by measurement.",
+        "weak": "I would increase k to 20 so it is always included.",
+        "strong": "This is a ranking problem, not a recall problem. First I collect a set of real questions with the correct chunk labelled and measure recall@5, recall@20 and MRR, so I know whether this is one case or a pattern. If recall@20 is high and recall@5 is low, I retrieve a wider set and add a reranker (for example a cross-encoder) to pick the final 5, then check the added latency and cost. I also look at why it ranked low: exact terms or codes may need hybrid search (keyword plus vector), and a chunk that lost its heading may need better chunking or the title added to it. Simply raising k is a cheap experiment, but it adds tokens and noise, so I keep it only if answer quality improves on the same test set.",
+        "structure": "Name the failure; measure; rerank; fix the cause; re-test.",
+        "followups": [
+          "The right chunk is not even in the top 100. What changes?",
+          "How would you build the labelled question set without much manual work?"
+        ],
+        "role": "ai",
+        "source": {
+          "url": "https://www.360digitaltransformation.com/blogs/guides/ai-engineer-interview-questions-2026-18-real-questions-with-model-answers",
+          "title": "AI Engineer Interview Questions 2026: 18 Real Questions With Model Answers",
+          "date": "2026-09",
+          "kind": "guide"
+        }
+      }
+    ],
+    "noon": [
+      {
+        "q": "A food delivery app logs every availability change in the table availability(log_id, restaurant, dish, status, updated_at):\n\n1 | R1 | Dosa | available | 2026-12-20 09:00\n2 | R1 | Dosa | sold_out | 2026-12-20 12:30\n3 | R1 | Idli | sold_out | 2026-12-20 08:00\n4 | R1 | Idli | available | 2026-12-20 11:00\n5 | R2 | Dosa | available | 2026-12-20 10:15\n\nWrite a query that returns the current status of each dish at each restaurant.",
+        "why": "Latest row per group is very common in real data work, and it shows whether you know window functions.",
+        "weak": "SELECT restaurant, dish, status, MAX(updated_at) FROM availability GROUP BY restaurant, dish; (status is not grouped or aggregated, so most databases reject it and others may return the wrong status).",
+        "strong": "Number the rows inside each restaurant and dish from newest to oldest, then keep the first. log_id breaks ties when two changes share a timestamp.\n\nSELECT restaurant, dish, status, updated_at\nFROM (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY restaurant, dish\n    ORDER BY updated_at DESC, log_id DESC) AS rn\n  FROM availability\n) t\nWHERE rn = 1\nORDER BY restaurant, dish;\n\nResult: R1 Dosa sold_out, R1 Idli available, R2 Dosa available.",
+        "structure": "Partition by the group; order newest first with a tie-breaker; keep row 1.",
+        "followups": [
+          "Why ROW_NUMBER and not RANK here?",
+          "How would you get the status as it was at 10:00?",
+          "Which index would help on a large table?"
+        ],
+        "source": {
+          "url": "https://www.autointerviewai.com/data-analyst",
+          "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      },
+      {
+        "q": "You have a pandas DataFrame df with columns store, date (datetime) and amount, one row per sale. Some days have no sales. Compute each store's 7-day moving average of daily sales.",
+        "why": "It tests grouping, time series handling and whether you notice missing days.",
+        "weak": "df['amount'].rolling(7).mean(), which averages the last 7 rows across all stores, not 7 days.",
+        "strong": "First total the sales per store per day, then add the missing days as zero for each store, then roll over 7 days.\n\ndaily = df.groupby(['store', 'date'])['amount'].sum()\n\ndef moving_avg(s):\n    s = s.droplevel('store').asfreq('D', fill_value=0)\n    return s.rolling(7).mean()\n\nresult = daily.groupby(level='store').apply(moving_avg)\n\nThe first 6 days of each store are empty because a full week is not yet available. I would confirm that a missing day really means zero sales and not missing data, and note that days after a store's last sale are not added.",
+        "structure": "Aggregate to days; fill gaps per store; roll; state the assumptions.",
+        "followups": [
+          "What would change if a missing day meant the data was not received?",
+          "How would you do the same in SQL?"
+        ],
+        "source": {
+          "url": "https://skillsetmaster.com/data-analyst-interview/ey/data-scientist",
+          "title": "EY India Data Scientist Interview Questions 2026",
+          "date": "unknown",
+          "kind": "guide"
+        }
+      },
+      {
+        "q": "Write a Python function that calls an LLM API and retries safely when the call fails.",
+        "why": "Model APIs hit rate limits and timeouts, so interviewers check that you can write code that fails well.",
+        "weak": "A while True loop with try/except that sleeps 1 second and tries again.",
+        "strong": "Retry only errors that can succeed later (rate limit, timeout, server error), not a bad request or a wrong key. Limit the attempts, wait exponentially longer each time, and add random jitter so many clients do not retry together. In real code I map the library's own exceptions to the retryable case, set a timeout on each request and respect a Retry-After header.\n\nimport random, time\n\nclass Retryable(Exception):\n    pass\n\ndef call_with_retry(fn, attempts=4, base=1.0, cap=20.0, sleep=time.sleep):\n    for i in range(attempts):\n        try:\n            return fn()\n        except Retryable:\n            if i == attempts - 1:\n                raise\n            sleep(random.uniform(0, min(cap, base * 2 ** i)))",
+        "structure": "Which errors; limited attempts; backoff with jitter; timeout; give up loudly.",
+        "followups": [
+          "What goes wrong if the call also performs an action, such as sending an email?",
+          "When would you add a circuit breaker or a fallback model?"
+        ],
+        "source": {
+          "url": "https://www.autointerviewai.com/ai-engineer",
+          "title": "AI Engineer Interview Guide 2026: Questions, Skills & Salary",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      }
+    ],
+    "evening": [
+      {
+        "q": "Tell me about a time you explained an analysis or a model to someone non-technical who had to act on it.",
+        "why": "Analysis has no value if the decision maker cannot use it. They want to see how you adjust to the listener.",
+        "weak": "I am good at communication. I explain things in simple words and people usually understand.",
+        "strong": "Model answer: The decision was [the choice the stakeholder had to make] and the listener was [role], who cared about [their goal]. I led with the recommendation in one sentence, showed [one chart or number] in their units such as rupees or customers, and left the method for questions. I said plainly what we were unsure about: [limit of the analysis]. When they asked [their question or doubt], I [how you checked or re-explained it]. The result was [what they decided and what happened]. Next time I would [one improvement].",
+        "structure": "Situation; listener's goal; answer first; uncertainty; outcome.",
+        "followups": [
+          "What did you leave out, and why?",
+          "What would you have done if they had rejected the recommendation?"
+        ],
+        "source": {
+          "url": "https://www.autointerviewai.com/data-analyst",
+          "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      },
+      {
+        "q": "Describe a time you disagreed with a teammate or stakeholder about how to do something. What happened?",
+        "why": "It shows whether you can disagree with evidence and still keep working well with people.",
+        "weak": "I rarely have conflicts. Once someone was wrong, and in the end they accepted my way.",
+        "strong": "Model answer: We disagreed about [the specific choice]. Their reason was [their concern, stated fairly] and mine was [your concern]. I suggested we agree on what would settle it, such as [a metric, a small test or a data check], and I [what you did]. The result showed [finding], so we [decision, including if you changed your mind]. Afterwards we [how the working relationship continued]. I learned [one habit you now follow].",
+        "structure": "Disagreement; both reasons; how you tested it; decision; what you learned.",
+        "followups": [
+          "Tell me about a time you turned out to be wrong.",
+          "What if there had been no time to test it?"
+        ],
+        "source": {
+          "url": "https://www.autointerviewai.com/data-analyst",
+          "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      },
+      {
+        "q": "Case: delivery complaints have risen this month, but the delivery-time SLA report is unchanged. How would you investigate?",
+        "why": "It tests whether you question the metric itself and break a vague problem into checks.",
+        "weak": "The SLA is fine, so customers are just complaining more. Support should handle it.",
+        "strong": "First I confirm the rise: complaints per 1,000 orders, not the raw count, and whether the complaint form, categories or channels changed. Then I read what people complain about, since it may be missing items, food quality or refunds rather than lateness. If it is lateness, the SLA may hide it: check how it is defined (whether the clock starts at order or at dispatch, whether the promised time was extended, whether cancelled orders are excluded) and look at the slowest 5 to 10%, not the average. Then segment by city, restaurant, hour, new against repeat customers and app version to find where the rise sits. I finish with the likely cause, one action and the metric I will watch.",
+        "structure": "Verify the rise; classify; challenge the SLA definition; segment; act and track.",
+        "followups": [
+          "The rise is only in one city. What next?",
+          "Which metric would you add to the SLA report?"
+        ],
+        "source": {
+          "url": "https://www.autointerviewai.com/data-analyst",
+          "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      }
+    ],
+    "night": [
+      {
+        "q": "Mock round. You are an analyst at an online grocery company. Orders this week are 15% lower than last week. Your manager wants an explanation by this evening. How do you approach it?",
+        "why": "A metric-drop case shows structured thinking under time pressure.",
+        "weak": "I would check if a competitor gave discounts, because that is usually the reason.",
+        "strong": "I first ask what exactly is measured and compared, and rule out data problems: a broken pipeline, late data, a tracking change. Then I check expected effects such as a holiday, payday timing or a festival in the earlier week, and compare with the same week last year. Next I split the drop two ways: by funnel (visitors, add to cart, checkout, payment success) and by segment (city, platform, app version, new against returning, category). I look for where most of the lost orders sit, then match that with what changed: a release, a price or delivery fee change, stock-outs, a campaign ending. By evening I report what is confirmed, what is a hypothesis, the size of each and the next check.",
+        "structure": "Define; check data; seasonality; funnel and segments; report confirmed against guessed.",
+        "followups": [
+          "What would you send your manager if you had only one hour?",
+          "How do you separate a mix change from a real change in conversion?"
+        ],
+        "source": {
+          "url": "https://skillsetmaster.com/data-analyst-interview/ey/data-scientist",
+          "title": "EY India Data Scientist Interview Questions 2026",
+          "date": "unknown",
+          "kind": "guide"
+        }
+      },
+      {
+        "q": "You find that payment success on Android fell from 92% to 78% after an app release, while iOS is unchanged. What do you do next?",
+        "why": "It checks that you can move from a finding to proof and action.",
+        "weak": "The release caused it, so I would tell the developers to fix the bug.",
+        "strong": "The timing and the iOS comparison make the release a strong suspect, not proof. I compare old and new Android app versions over the same days: if only the new version fell, that isolates it. I break failures down by error code, payment method, bank and device to see where they concentrate. I estimate lost orders: checkout attempts times 14 percentage points. I share this with engineering right away with examples, and suggest a rollback or feature flag while they fix it. Afterwards I confirm recovery and check how much of the 15% order drop this explains, because it may not be all of it.",
+        "structure": "Isolate by version; locate failures; size the impact; act; verify.",
+        "followups": [
+          "Old and new versions both fell. What does that suggest?",
+          "What alert would have caught this on day one?"
+        ]
+      },
+      {
+        "q": "The fix is out. The product manager wants to test a new one-tap payment button to win back orders. How would you design and judge the test?",
+        "why": "It tests the basics of experiment design that analysts and data scientists are expected to know.",
+        "weak": "Show the button to everyone for a week and see if orders go up.",
+        "strong": "I randomise users, not sessions, into control and treatment and run them at the same time. The primary metric is checkout-to-order conversion; guardrails are payment failures, refunds, duplicate charges and average order value. Before starting, I fix the smallest lift worth having, then calculate the sample size for it, and run for at least one or two full weeks to cover weekday patterns. I check that the split matches the planned ratio, and I do not stop early just because the result looks good. At the end I report the lift with a confidence interval and recommend based on both its size and the guardrails.",
+        "structure": "Unit; metrics; sample size and duration; checks; decide on effect size.",
+        "followups": [
+          "The result is positive but not statistically significant. What do you recommend?",
+          "Conversion rises but average order value falls. How do you decide?"
+        ],
+        "source": {
+          "url": "https://www.autointerviewai.com/data-analyst",
+          "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      }
+    ]
+  }
+}
