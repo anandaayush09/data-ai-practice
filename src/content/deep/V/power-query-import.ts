@@ -1,0 +1,32 @@
+import { d } from '../../schema';
+export default d({
+  teach: "Power Query records the steps that turn a raw file into a clean table. Next month you press Refresh instead of repeating the work.\n\n### The flow\nGet data, open the editor, apply steps, load. Each step appears in **Applied steps** and can be edited or removed. The original file is never changed.\n\n### Cleaning steps in order\n1. Promote headers and check them.\n2. Set data types deliberately, with the right locale for dates and decimals.\n3. Trim, clean and fix the case of text.\n4. Remove rows that are blank or are repeated headings.\n5. Remove duplicates on the columns that identify a record.\n\nOrder matters. Trim and fix case **before** removing duplicates, or \"pune \" and \"Pune\" both survive.\n\n### Which duplicate is kept\nRemoving duplicates keeps one row of each set. If you must keep the latest, do not rely on a sort alone: group by the key and take the row with the latest date.\n\n### Reconcile\nNote the row count and total of the source. After loading, explain the difference: so many blanks, so many duplicates. Use column quality and distribution to find errors and empties.\n\n### Refresh safety\nFolder and file paths should be parameters. A renamed column breaks the step that names it, which is better than loading the wrong thing quietly.\n\n### Common mistakes\n- Accepting automatic type detection from the first rows only.\n- Replacing errors with blanks and losing the count.\n- Editing the loaded sheet by hand, which the next refresh overwrites.\n- Removing duplicates on every column when a timestamp differs.",
+  example: { kind: "text",
+      code: "Raw rows: (\"1\", \"pune \"), (\"1\", \"Pune\"), (\"2\", \"GOA\"), (blank, blank). Steps: trim and title case, remove blank rows, remove duplicates.",
+      output: "Rows: 4 in, 2 out. (1, Pune) and (2, Goa). Removed: 1 blank, 1 duplicate.",
+      steps: ["Trimming and casing make the two Pune rows identical.", "The blank row is removed.", "Only then does removing duplicates find the repeat.", "The counts are written down so that the difference is explained."] },
+  practice: [
+    { kind: "choice", prompt: "In which order should these steps run so that duplicates are all caught?",
+      options: ["Trim text, fix the case, then remove duplicates", "Remove duplicates, then trim text and fix the case", "Load the data, then remove duplicates on the sheet", "Fix the case, remove duplicates, then trim the text"],
+      answer: [0], why: "Rows must be made comparable before they are compared." },
+    { kind: "sheet", prompt: "A check after import. Source total is in B1 and rows loaded are in A4:A6. In **B2**, return the amount removed during cleaning.", data: [["Source", "1000"], ["Removed", ""], ["Loaded"], ["400"], ["350"], ["100"]], answers: {"B2": {"solution": "=B1-SUM(A4:A6)", "expect": "150"}} },
+    { kind: "choice", prompt: "A monthly query sorts by date, newest first, then removes duplicate customer ids to keep the latest record. Why is this risky?",
+      options: ["The kept row is not guaranteed to follow the sort, so group by id and take the maximum date", "Sorting in Power Query changes the original file on disk every time it refreshes", "Removing duplicates always keeps the oldest record, whatever order the rows are in", "Dates cannot be sorted until the query has been loaded into the worksheet"],
+      answer: [0], why: "Row order is not a safe contract for which duplicate survives. Say which record you want explicitly, or buffer the sorted table knowingly." },
+  ],
+  held: { kind: "choice", prompt: "Dates in a CSV are written 03/04/2026 and mean 3 April. After import several show as 4 March. What should change?",
+      options: ["Set the column type using the locale that matches the source file", "Format the loaded column on the sheet so that it shows the day before the month", "Swap the day and month by hand after every refresh", "Import the column as a number and then divide it by 100"],
+      answer: [0], why: "The text was interpreted with the wrong locale. Formatting afterwards only changes how a wrong date looks." },
+  interview: [
+    { q: "How would you make a monthly clean-up repeatable and checkable?",
+      weak: "Write down the steps for next time.",
+      strong: "A Power Query over a folder or parameterised path, typed columns, cleaning steps in a safe order, a check table with rows in, rows removed by reason and totals, and a refresh instead of manual edits.",
+      points: ["recorded steps", "parameters", "reconciliation"],
+      followups: [["A new column appears next month.", "The query should select the columns it needs by name, so extras are ignored and a missing one fails loudly."], ["Files have different header spellings.", "Standardise names in a step before appending, with a mapping table."], ["How do you know a refresh did not drop rows?", "The check table compares source and loaded counts every time."]] },
+    { q: "Why not clean data with formulas?",
+      weak: "Formulas are old.",
+      strong: "Formulas sit beside the data, must be extended and can be overwritten; recorded steps apply to whatever arrives and can be reviewed in order.",
+      points: ["repeatable", "auditable"] },
+  ],
+  checked: {"source": "Microsoft Learn: Power Query, working with duplicates", "url": "https://learn.microsoft.com/en-us/power-query/working-with-duplicates", "date": "24 December 2026"},
+});

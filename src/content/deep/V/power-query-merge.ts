@@ -1,0 +1,30 @@
+import { d } from '../../schema';
+export default d({
+  teach: "Merging joins two queries on matching columns, like a SQL join. Choose the join kind and check the row count every time.\n\n### Join kinds\n- **Left outer**: every row on the left, with matches. The usual choice for adding a category to sales.\n- **Inner**: matches only. Unmatched rows disappear.\n- **Left anti**: left rows with **no** match. Your list of problems.\n- **Right outer** and **full outer** exist for comparing two lists.\n\n### Before merging\nMake the key columns the same type, trimmed and in the same case. Power Query matches text exactly, including case. When several columns form the key, select them in the same order on both sides.\n\n### Row growth\nThe merge adds a column holding a small table for each row. Expanding it produces one row per match, so a key that appears twice on the right **duplicates** the left row, and totals rise. Check the right side is unique on the key: group by it and count.\n\n### After merging\n1. Row count equals the left table.\n2. The total of the amount is unchanged.\n3. Count rows where the added column is empty, and list those keys.\n\n### Append or merge\n**Append** stacks tables with the same columns, adding rows. **Merge** matches them, adding columns.\n\nWhen the right table has many rows per key, such as several targets per region, summarise it to one row per key first. Deciding the grain of each side before merging prevents most surprises. Name the merged column clearly so that the next person can tell where it came from.\n\n### Common mistakes\n- Using inner and losing rows without noticing.\n- Fuzzy matching without reviewing the pairs it made.\n- Expanding every column when one is needed.",
+  example: { kind: "text",
+      code: "Sales has 3 rows: (pen, 10), (bag, 50), (cap, 20). Products has: (pen, stationery), (bag, travel), (bag, luggage). Left outer merge on product, then expand.",
+      output: "Rows: 3 in, 4 out. Total: 80 in, 130 out. bag appears twice; cap has no category.",
+      steps: ["pen finds one category.", "bag finds two, so its sale is repeated and the total is 50 too high.", "cap finds none and keeps an empty category.", "Fix the products table so each product appears once, then merge again."] },
+  practice: [
+    { kind: "choice", prompt: "Which join kind lists the orders whose product code is missing from the product table?",
+      options: ["Left anti", "Inner", "Left outer", "Right outer"],
+      answer: [0], why: "Left anti keeps left rows that have no match." },
+    { kind: "sheet", prompt: "After a merge, check the total. Amounts before are in A2:A4 and after in B2:B5. In **D2**, return how much was added.", data: [["Before", "After", "", "Added"], ["10", "10"], ["50", "50"], ["20", "50"], ["", "20"]], answers: {"D2": {"solution": "=SUM(B2:B5)-SUM(A2:A4)", "expect": "50"}} },
+    { kind: "choice", prompt: "A merge of sales with a price list adds no rows, but 30 percent of the categories are empty. The products clearly exist in both. What do you check first?",
+      options: ["Spaces, case and data type of the key on both sides", "Whether the price list is sorted by product name", "Whether the merge should be an append of the two tables", "Whether the sales table has too many rows to merge"],
+      answer: [0], why: "Matching is exact. A difference you cannot see, such as a trailing space, is the usual reason." },
+  ],
+  held: { kind: "sheet", prompt: "In **D2**, count how many product codes in the price list appear more than once, as extra rows.", data: [["Code", "", "", "Extra"], ["P1"], ["P2"], ["P1"], ["P3"], ["P2"]], answers: {"D2": {"solution": "=ROWS(A2:A6)-ROWS(UNIQUE(A2:A6))", "expect": "2"}} },
+  interview: [
+    { q: "What do you check after a merge?",
+      weak: "That the new column appeared.",
+      strong: "Row count against the left table, the amount total unchanged, unmatched rows counted and listed, and that the right key was unique before merging.",
+      points: ["row count", "totals", "unmatched", "unique key"],
+      followups: [["The count grew. What next?", "Group the right table by the key, find the repeats and decide the correct row or aggregate first."], ["Would removing duplicates after the merge work?", "It hides the cause and may drop genuine repeat sales."], ["Two keys match only roughly.", "Build a reviewed mapping table rather than trusting fuzzy matching in production."]] },
+    { q: "Merge or append?",
+      weak: "They are the same.",
+      strong: "Merge adds columns by matching keys; append adds rows from tables of the same shape, such as monthly files.",
+      points: ["columns", "rows"] },
+  ],
+  checked: {"source": "Microsoft Learn: Power Query, merge queries overview", "url": "https://learn.microsoft.com/en-us/power-query/merge-queries-overview", "date": "24 December 2026"},
+});
