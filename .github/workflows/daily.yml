@@ -1,0 +1,30 @@
+name: Daily questions
+# The research task can only push to claude/daily. This takes the question files it made,
+# checks them, adds them to main and publishes. Nothing else on that branch is used.
+on:
+  schedule:
+    - cron: '40 0,1,2 * * *' # 06:10, 07:10 and 08:10 in India
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: daily
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/take-daily.mjs
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add public/daily
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Daily questions'
+          git push
+          gh workflow run deploy.yml

@@ -10,3 +10,4 @@
 - **Time limits.** 10 seconds for plain Python, 60 when libraries must be imported, 15 for SQL.
 - **LLM calls in exercises use a scripted fake**, so results are repeatable and free.
 - **Daily files are data only.** A format check runs before each publish; the app renders them as text.
+- **The research task never writes to main.** A scheduled job copies only checked question files from its branch, because the task reads web pages that could try to steer it.

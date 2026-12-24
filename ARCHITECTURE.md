@@ -10,7 +10,7 @@ A static single-page app (Vite, React, TypeScript) with hash routes, so it runs 
 | SQL | `src/runtime/sql.worker.ts` runs PostgreSQL (PGlite); a clean schema per check |
 | Spreadsheet formulas | `src/runtime/sheetrun.ts` (IronCalc) |
 | Progress, backup and merge | `src/progress.ts`, stored in `localStorage` |
-| Daily questions | `public/daily/YYYY-MM-DD.json`, with the built-in bank in `src/daily.ts` as fallback |
+| Daily questions | `public/daily/YYYY-MM-DD.json`, with the built-in bank in `src/daily.ts` as fallback. A scheduled research task pushes the file to the `claude/daily` branch; `.github/workflows/daily.yml` takes it from there |
 | Offline | service worker from `vite-plugin-pwa`, configured in `vite.config.ts` |
 
 A worker that overruns or is stopped is thrown away and a new one starts on the next run.
