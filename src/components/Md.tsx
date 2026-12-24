@@ -17,6 +17,13 @@ export function Md({ text }: { text: string }) {
       for (i++; i < lines.length && !lines[i].startsWith('```'); i++) body.push(lines[i]);
       i++;
       out.push(<pre key={i}><code>{body.join('\n')}</code></pre>);
+    } else if (line.startsWith('### ')) {
+      out.push(<h3 key={i}>{inline(line.slice(4))}</h3>);
+      i++;
+    } else if (/^\d+\. /.test(line)) {
+      const items: string[] = [];
+      for (; i < lines.length && /^\d+\. /.test(lines[i]); i++) items.push(lines[i].replace(/^\d+\. /, ''));
+      out.push(<ol key={i}>{items.map((x, k) => <li key={k}>{inline(x)}</li>)}</ol>);
     } else if (line.startsWith('- ')) {
       const items: string[] = [];
       for (; i < lines.length && lines[i].startsWith('- '); i++) items.push(lines[i].slice(2));
@@ -34,7 +41,7 @@ export function Md({ text }: { text: string }) {
     } else if (!line.trim()) i++;
     else {
       const para: string[] = [];
-      for (; i < lines.length && lines[i].trim() && !/^(```|- |\|)/.test(lines[i]); i++) para.push(lines[i]);
+      for (; i < lines.length && lines[i].trim() && !/^(```|- |\||### |\d+\. )/.test(lines[i]); i++) para.push(lines[i]);
       out.push(<p key={i}>{inline(para.join(' '))}</p>);
     }
   }

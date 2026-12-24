@@ -43,7 +43,7 @@ h4 { margin: var(--space-md) 0 0; font-size: var(--text-md); font-weight: 500; }
 main:focus { outline: none; }
 a, button, summary, label, input, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .tabs a:hover, .bar nav a:hover { background: var(--color-paper-3); }
-.md ul, ul.plain { padding-left: 1.2em; margin-bottom: 0; }
+.md ul, .md ol, ul.plain { padding-left: 1.2em; margin-bottom: 0; }
 .md { max-width: 68ch; overflow-wrap: break-word; }
 
 button, .button, select, input:not([type="checkbox"]):not([type="radio"]), textarea {
@@ -68,12 +68,15 @@ fieldset { border: var(--rule-hair) solid var(--color-rule); border-radius: var(
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .chip { display: inline-flex; gap: var(--space-xs); align-items: center; min-height: var(--control); }
 details > summary { cursor: pointer; min-height: var(--control); display: flex; align-items: center; gap: var(--space-xs); }
+details > summary::before { content: '+'; font-family: var(--font-outlier); width: 1ch; flex: none; }
+details[open] > summary::before { content: '\2212'; }
 
 pre { background: var(--color-code); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-input); padding: var(--space-sm) var(--space-md); overflow-x: auto; margin: 0; font-size: var(--text-sm); }
 code, .mono, .time { font-family: var(--font-outlier); }
 :not(pre) > code { background: var(--color-paper-3); border-radius: 4px; padding: 0 0.25em; font-size: 0.92em; overflow-wrap: anywhere; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; font-size: var(--text-sm); }
+td code, th code { overflow-wrap: normal; white-space: nowrap; }
 th, td { border: var(--rule-hair) solid var(--color-rule); padding: var(--space-2xs) var(--space-sm); text-align: left; vertical-align: top; }
 th { background: var(--color-paper-2); font-weight: 500; }
 .sheet td { min-width: 5.5rem; }
@@ -128,3 +131,5 @@ h2.question, h3.question { font-size: var(--text-lg); text-wrap: pretty; overflo
   .tabs a { flex: 1 0 auto; justify-content: center; padding: 0 var(--space-2xs); font-size: var(--text-sm); }
 }
 .apply dd { white-space: pre-line; overflow-wrap: anywhere; }
+pre.output { background: var(--color-paper-2); }
+.followup { margin-top: var(--space-sm); }

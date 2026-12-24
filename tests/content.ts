@@ -7,11 +7,11 @@ import { PGlite } from '@electric-sql/pglite';
 import { vector } from '@electric-sql/pglite-pgvector';
 import init from '@ironcalc/wasm';
 import { CONCEPTS } from '../src/content';
-import type { Depth, Exercise } from '../src/content/schema';
+import type { Deep, Depth, Example, Exercise } from '../src/content/schema';
 import { evaluate, sqlFor } from '../src/runtime/context';
 import { installStubs, runPython } from '../src/runtime/pyrun';
 import { checkSql, query } from '../src/runtime/sqlrun';
-import { checkSheet } from '../src/runtime/sheetrun';
+import { calculate, checkSheet } from '../src/runtime/sheetrun';
 
 const csv = (name: string) => fs.readFileSync(new URL(`../public/practice-files/${name}`, import.meta.url), 'utf8');
 
@@ -54,9 +54,53 @@ async function checkExplore(db: PGlite, ex: Exercise & { kind: 'explore' }, at: 
   }
 }
 
+async function checkExercise(py: PyodideAPI, db: PGlite, ex: Exercise, at: string) {
+  if (ex.kind === 'python') {
+    const good = await runPython(py, ex.solution, ex.tests, ex.packages);
+    expect(good.error, `${at} solution`).toBeUndefined();
+    expect((await runPython(py, ex.starter, ex.tests, ex.packages)).ok, `${at} starter must fail`).toBe(false);
+  } else if (ex.kind === 'sql') {
+    expect((await query(db, ex.setup, ex.solution)).rows.length, `${at} solution returns rows`).toBeGreaterThan(0);
+    expect((await checkSql(db, ex.setup, ex.solution, ex.solution, ex.ordered)).ok, `${at} solution`).toBe(true);
+    expect((await checkSql(db, ex.setup, ex.starter, ex.solution, ex.ordered)).ok, `${at} starter must fail`).toBe(false);
+  } else if (ex.kind === 'sheet') {
+    const inputs = Object.fromEntries(Object.entries(ex.answers).map(([k, a]) => [k, a.solution]));
+    expect(checkSheet(ex.data, inputs, ex.answers).map((r) => r.problem), at).toEqual(Object.keys(ex.answers).map(() => null));
+  } else if (ex.kind === 'choice') {
+    expect(ex.answer.length && ex.answer.every((a) => a >= 0 && a < ex.options.length), at).toBeTruthy();
+    expect(ex.answer.length, `${at} not every option is right`).toBeLessThan(ex.options.length);
+  } else if (ex.kind === 'case') expect(ex.steps.length, at).toBeGreaterThan(1);
+  else if (ex.kind === 'file') await checkFiles(py, db, ex, at);
+  else if (ex.kind === 'explore') await checkExplore(db, ex, at);
+}
+
+/** What a worked example really prints. */
+async function runExample(py: PyodideAPI, db: PGlite, ex: Example): Promise<string> {
+  if (ex.kind === 'python') {
+    const res = await runPython(py, ex.code, '', ex.packages);
+    expect(res.error, 'example code').toBeUndefined();
+    return res.out.trim();
+  }
+  if (ex.kind === 'sql') {
+    const table = await query(db, ex.setup, ex.code);
+    return [table.columns, ...table.rows].map((r) => r.join(' | ')).join('\n');
+  }
+  if (ex.kind === 'sheet') {
+    const inputs = Object.fromEntries(ex.code.trim().split('\n').map((l) => [l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 1).trim()]));
+    const value = calculate(ex.data, inputs);
+    return Object.keys(inputs).map((cell) => `${cell}: ${value(cell)}`).join('\n');
+  }
+  return ex.output;
+}
+
+const deepFiles = import.meta.glob<Deep>('../src/content/deep/*/*.ts', { eager: true, import: 'default' });
+const PENDING = 'output: "__RUN__"';
+
 export function testSubject(subject: string) {
   const list = CONCEPTS.filter((c) => c.subject === subject);
-  const kinds = new Set(list.flatMap((c) => c.practice?.map((e) => e.kind) ?? []));
+  const deep = Object.entries(deepFiles).filter(([path]) => path.startsWith(`../src/content/deep/${subject}/`));
+  const all = deep.flatMap(([, x]) => [...x.practice, x.held]);
+  const kinds = new Set<string>([...list.flatMap((c) => c.practice?.map((e) => e.kind) ?? []), ...all.map((e) => e.kind), ...deep.map(([, x]) => x.example.kind)]);
   let py: PyodideAPI;
   let db: PGlite;
 
@@ -88,26 +132,22 @@ export function testSubject(subject: string) {
             expect(c.apply?.length ?? 0, 'apply').toBeGreaterThanOrEqual(3);
           }
         }
-        for (const [i, ex] of (c.practice ?? []).entries()) {
-          const at = `exercise ${i + 1}`;
-          if (ex.kind === 'python') {
-            const good = await runPython(py, ex.solution, ex.tests, ex.packages);
-            expect(good.error, `${at} solution`).toBeUndefined();
-            expect((await runPython(py, ex.starter, ex.tests, ex.packages)).ok, `${at} starter must fail`).toBe(false);
-          } else if (ex.kind === 'sql') {
-            expect((await query(db, ex.setup, ex.solution)).rows.length, `${at} solution returns rows`).toBeGreaterThan(0);
-            expect((await checkSql(db, ex.setup, ex.solution, ex.solution, ex.ordered)).ok, `${at} solution`).toBe(true);
-            expect((await checkSql(db, ex.setup, ex.starter, ex.solution, ex.ordered)).ok, `${at} starter must fail`).toBe(false);
-          } else if (ex.kind === 'sheet') {
-            const inputs = Object.fromEntries(Object.entries(ex.answers).map(([k, a]) => [k, a.solution]));
-            expect(checkSheet(ex.data, inputs, ex.answers).map((r) => r.problem), at).toEqual(Object.keys(ex.answers).map(() => null));
-          } else if (ex.kind === 'choice') {
-            expect(ex.answer.length && ex.answer.every((a) => a >= 0 && a < ex.options.length), at).toBeTruthy();
-            expect(ex.answer.length, `${at} not every option is right`).toBeLessThan(ex.options.length);
-          } else if (ex.kind === 'case') expect(ex.steps.length, at).toBeGreaterThan(1);
-          else if (ex.kind === 'file') await checkFiles(py, db, ex, at);
-          else if (ex.kind === 'explore') await checkExplore(db, ex, at);
-        }
+        for (const [i, ex] of (c.practice ?? []).entries()) await checkExercise(py, db, ex, `exercise ${i + 1}`);
+      }, 180000);
+    }
+
+    for (const [path, x] of deep) {
+      it(`deep ${path.slice(path.lastIndexOf('/') + 1, -3)}`, async () => {
+        const got = await runExample(py, db, x.example);
+        expect(got, 'example prints something').toBeTruthy();
+        // FILL=1 writes the real output into a lesson that is still waiting for it
+        const file = fileURLToPath(new URL(path, import.meta.url));
+        const source = fs.readFileSync(file, 'utf8');
+        if (process.env.FILL && source.includes(PENDING)) {
+          fs.writeFileSync(file, source.replace(PENDING, () => `output: ${JSON.stringify(got)}`));
+          console.log(`--- ${subject}/${path.slice(path.lastIndexOf('/') + 1, -3)}\n${got}`);
+        } else expect(x.example.output, 'example output').toBe(got);
+        for (const [i, ex] of [...x.practice, x.held].entries()) await checkExercise(py, db, ex, `deep exercise ${i + 1}`);
       }, 180000);
     }
   });

@@ -1,0 +1,32 @@
+import { d, r } from '../../schema';
+export default d({
+  teach: "\"Do you have any questions for us?\" is part of the assessment, and your best chance to learn whether you want the job.\n\n### Prepare five, ask two or three\nSome will be answered during the conversation. Have spares.\n\n### Good subjects\n- **Success:** what a good first three months looks like.\n- **Work:** the problem the team is solving now.\n- **Quality:** how they decide a model or report is good enough to ship.\n- **Data:** where it comes from and how trustworthy it is.\n- **Team:** who you would work with and how work is reviewed.\n- **Growth:** how feedback is given.\n\n### Match the person\nAsk a future teammate about day-to-day work and tools. Ask a manager about priorities and success. Ask a recruiter about process and timeline. Do not ask a recruiter how the feature store is designed.\n\n### Make it specific\nBuild on something said earlier: \"You mentioned the forecasts are checked by hand. What goes wrong most often?\" This shows you listened, which a prepared list cannot.\n\n### What the answers tell you\nVague answers about what success means, or nobody able to say how quality is checked, are worth noticing. Ask a gentle follow-up.\n\n### Avoid\nQuestions answered on their website, pay and leave in a first technical round unless they raise it, and \"no, you covered everything\".\n\n### Close well\nThank them, and ask what happens next and when, if nobody has said.\n\n### Write them down\nBringing a short list is fine and looks prepared. Note the answers as you hear them: they help you compare offers later and give you material for a thank-you note.",
+  example: { kind: "text",
+      code: "An invented interview for an analyst role. The manager said earlier that reports are often questioned.",
+      output: "You mentioned that reports often get questioned. What is usually behind that: the definitions, the data or the timing? And if I joined, what would you want to be different after my first three months?",
+      steps: ["It builds on something said in the interview.", "It offers likely causes, showing how you think about the problem.", "It asks what success means, which also tells you what you would be judged on."] },
+  practice: [
+    { kind: "choice", prompt: "Which question fits a future teammate best?",
+      options: ["How is work reviewed before it reaches users?", "What is your revenue this year?", "How many holidays do you give?", "Did I get the job?"],
+      answer: [0], why: "It is about their daily work and reveals how quality is handled." },
+    { kind: "case", prompt: "Write questions for one target company.", steps: [{"ask": "One about success in the role?", "model": "For example, what would make you glad you hired for this in six months."}, {"ask": "One about how quality is checked?", "model": "For example, how do you decide an output is good enough to ship."}, {"ask": "One that could only be asked of them?", "model": "Build it from their product, advert or something said."}] },
+    { kind: "choice", prompt: "Find the problem with this question.", code: r`"So, what does your company do?"`,
+      options: ["It is answered on the first page of their site and shows no preparation", "It is too long", "It is polite", "It concerns the product"],
+      answer: [0], why: "Ask what you could not find out yourself." },
+  ],
+  held: { kind: "choice", prompt: "The interviewer has already answered all your prepared questions. What is best?",
+      options: ["Ask a follow-up on something they said", "Say you have no questions", "Repeat a question they answered", "Ask about pay"],
+      answer: [0], why: "A follow-up shows you listened." },
+  interview: [
+    { q: "Do you have any questions for me?",
+      weak: "No, everything is clear.",
+      strong: "Two or three specific ones: what success looks like early on, the hardest current problem, and how quality is checked.",
+      points: ["specific", "about the work", "listened"],
+      followups: [["What makes you ask that?", "Say what you have seen go wrong without it, briefly, from your own work."], ["Anything that would worry you about this role?", "One honest question about support, data or expectations, asked openly."], ["Anything else we should know about you?", "One relevant strength not yet discussed, in two sentences."]] },
+    { q: "What would you do in your first month here?",
+      weak: "I would build a new model.",
+      strong: "Learn who uses what and why, check the data and definitions, fix something small and visible, then agree a larger goal.",
+      points: ["listen first", "small early win"] },
+  ],
+  checked: {"source": "UK National Careers Service: common interview questions", "url": "https://nationalcareers.service.gov.uk/careers-advice/top-10-interview-questions", "date": "24 December 2026"},
+});

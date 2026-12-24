@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { conceptById, CONCEPTS, type Entry } from '../content';
 import { subjectById } from '../content/subjects';
 import type { Depth, Level } from '../content/schema';
 import { depthFor, levelFor, DEPTH_NAMES, LEVEL_NAMES } from '../roles';
 import { addDays, CHECK_NAMES, checksFor, mark, opened, reviewCard, today, update, useStore } from '../progress';
 import { ExerciseView, draftOf, saveDraft } from '../components/Exercise';
+import { useDeep } from '../content/deep';
+import type { Deep, Example } from '../content/schema';
 import { inline, Md } from '../components/Md';
 import { askLink } from './Settings';
 
@@ -36,9 +38,27 @@ export function Cards({ keys, cards }: { keys: string[]; cards: Map<string, [str
   );
 }
 
-function Question({ concept, i }: { concept: Entry; i: number }) {
-  const item = concept.interview[i];
-  const key = `${concept.id}:q${i}`;
+/** Follow-up questions, one at a time, as an interviewer would ask them. */
+function Followups({ list }: { list: [string, string][] }) {
+  const [asked, setAsked] = useState(0);
+  const [answered, setAnswered] = useState(0);
+  return (
+    <>
+      {list.slice(0, asked).map(([q, a], i) => (
+        <div className="followup" key={q}>
+          <h4>{inline(q)}</h4>
+          {i < answered ? <div className="model"><Md text={a} /></div> : <div className="row"><button onClick={() => setAnswered(i + 1)}>Show answer</button></div>}
+        </div>
+      ))}
+      {asked < list.length && answered === asked && (
+        <div className="row"><button onClick={() => setAsked(asked + 1)}>{asked ? 'Next follow-up' : 'Ask me a follow-up'}</button></div>
+      )}
+    </>
+  );
+}
+
+function Question({ item, id }: { item: Deep['interview'][number]; id: string }) {
+  const key = id;
   const [text, setText] = useState(() => draftOf(key, ''));
   const [open, setOpen] = useState(false);
   return (
@@ -51,16 +71,38 @@ function Question({ concept, i }: { concept: Entry; i: number }) {
           <h4>A weak answer</h4><Md text={item.weak} />
           <h4>A professional answer</h4><div className="model"><Md text={item.strong} /></div>
           <h4>Check yours covers</h4><ul>{item.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          {!!item.followups?.length && <Followups list={item.followups} />}
         </>
       )}
     </section>
   );
 }
 
+function Worked({ example }: { example: Example }) {
+  return (
+    <section>
+      <h2>Worked example</h2>
+      {example.kind === 'sql' && <details><summary>Tables used</summary><pre><code>{example.setup.trim()}</code></pre></details>}
+      {example.kind === 'sheet' && (
+        <div className="scroll"><table><tbody>{example.data.map((r, i) => <tr key={i}>{r.map((v, k) => <td key={k}>{v}</td>)}</tr>)}</tbody></table></div>
+      )}
+      {example.kind === 'text' ? <Md text={example.code} /> : <pre><code>{example.code.trim()}</code></pre>}
+      {example.kind === 'sql' && example.dax && <><h3>The same measure in DAX</h3><pre><code>{example.dax.trim()}</code></pre></>}
+      <h3>{example.kind === 'text' ? 'A model answer' : 'Output'}</h3>
+      {example.kind === 'text' ? <div className="model"><Md text={example.output} /></div> : <pre className="output"><code>{example.output}</code></pre>}
+      <h3>What happened</h3>
+      <ol>{example.steps.map((s) => <li key={s}>{inline(s)}</li>)}</ol>
+    </section>
+  );
+}
+
+const DEEP_LABELS = ['Warm-up', 'Interview level', 'Hard'];
+
 export function Concept({ id, tab }: { id: string; tab: string }) {
   const s = useStore();
   const concept = conceptById.get(id);
   useEffect(() => { if (concept) opened(concept.id); }, [id]);
+  const deep = useDeep(id);
   if (!concept) return <p>That lesson does not exist. <a href="#/learn">See all subjects</a></p>;
 
   const { roles, dsType } = s.settings;
@@ -98,17 +140,34 @@ export function Concept({ id, tab }: { id: string; tab: string }) {
         {TABS.map((t) => <a key={t} href={`#/c/${id}/${t}`} aria-current={t === current ? 'page' : undefined}>{LABELS[t]}</a>)}
       </nav>
 
-      {current === 'understand' && PARTS.map(([k, name]) => concept.understand[k] && (
-        <section key={k} className={k === 'misleads' ? 'warn' : undefined}>
-          <h2>{name}</h2>
-          {k === 'code' ? <pre><code>{concept.understand[k]!.trim()}</code></pre> : <Md text={concept.understand[k]!} />}
-        </section>
+      {current === 'understand' && PARTS.map(([k, name]) => (
+        <Fragment key={k}>
+          {concept.understand[k] && (
+            <section className={k === 'misleads' ? 'warn' : undefined}>
+              <h2>{name}</h2>
+              {k === 'code' ? <pre><code>{concept.understand[k]!.trim()}</code></pre> : <Md text={concept.understand[k]!} />}
+            </section>
+          )}
+          {k === 'why' && deep && (
+            <>
+              <section><h2>In depth</h2><Md text={deep.teach} /></section>
+              <Worked example={deep.example} />
+            </>
+          )}
+        </Fragment>
       ))}
       {current === 'understand' && concept.more && <p className="muted">Read more: {concept.more}</p>}
-      {current === 'practice' && (concept.practice?.length
-        ? concept.practice.map((ex, i) => <ExerciseView key={`${id}-${i}`} concept={concept} ex={ex} index={i} />)
-        : <p className="muted">This topic is for understanding. Try the interview questions.</p>)}
-      {current === 'interview' && concept.interview.map((_, i) => <Question key={`${id}-${i}`} concept={concept} i={i} />)}
+      {current === 'understand' && deep && (
+        <p className="muted">Checked against {deep.checked.url ? <a href={deep.checked.url} target="_blank" rel="noreferrer">{deep.checked.source}</a> : deep.checked.source} on {deep.checked.date}.</p>
+      )}
+      {current === 'practice' && (
+        <>
+          {concept.practice?.map((ex, i) => <ExerciseView key={`${id}-${i}`} concept={concept} ex={ex} index={i} />)}
+          {deep?.practice.map((ex, i) => <ExerciseView key={`${id}-d${i}`} concept={concept} ex={ex} index={(concept.practice?.length ?? 0) + i} label={DEEP_LABELS[i]} />)}
+          {!concept.practice?.length && deep === null && <p className="muted">This topic is for understanding. Try the interview questions.</p>}
+        </>
+      )}
+      {current === 'interview' && [...concept.interview, ...deep?.interview ?? []].map((item, i) => <Question key={`${id}-${i}`} id={`${id}:q${i}`} item={item} />)}
       {current === 'apply' && (concept.apply?.length
         ? <dl className="apply">{concept.apply.map(([f, t]) => <div key={f + t}><dt>{f}</dt><dd><Md text={t} /></dd></div>)}</dl>
         : <p className="muted">No separate scenarios here. Use the interview questions to practise applying it.</p>)}

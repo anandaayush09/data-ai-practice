@@ -3,7 +3,7 @@ import { SUBJECTS } from './subjects';
 
 export interface Entry extends Concept { id: string; subject: string; order: number }
 
-const files = import.meta.glob<{ default: Concept }>('./*/*.ts', { eager: true });
+const files = import.meta.glob<{ default: Concept }>('./[A-Z]/*.ts', { eager: true });
 const rank = new Map(SUBJECTS.map((s, i) => [s.id, i]));
 
 export const CONCEPTS: Entry[] = Object.entries(files)

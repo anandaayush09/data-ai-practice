@@ -261,11 +261,12 @@ function Explore({ ex }: { ex: Exercise & { kind: 'explore' } }) {
   );
 }
 
-export function ExerciseView({ concept, ex, index }: { concept: Entry; ex: Exercise; index: number }) {
+export function ExerciseView({ concept, ex, index, label }: { concept: Entry; ex: Exercise; index: number; label?: string }) {
   const id = `${concept.id}:${index}`;
+  const kind = 'bug' in ex && ex.bug ? 'Find the bug' : ex.kind === 'case' ? 'Case' : ex.kind === 'story' ? 'Your story' : ex.kind === 'file' ? 'Real file task' : ex.kind === 'explore' ? 'Filter context explorer' : '';
   return (
     <section className="exercise">
-      <h3>{'bug' in ex && ex.bug ? 'Find the bug' : ex.kind === 'case' ? 'Case' : ex.kind === 'story' ? 'Your story' : ex.kind === 'file' ? 'Real file task' : ex.kind === 'explore' ? 'Filter context explorer' : `Exercise ${index + 1}`}</h3>
+      <h3>{label ? (kind ? `${label}: ${kind.toLowerCase()}` : label) : kind || `Exercise ${index + 1}`}</h3>
       <Md text={ex.prompt} />
       {ex.kind === 'python' || ex.kind === 'sql' ? <Code concept={concept} ex={ex} id={id} />
         : ex.kind === 'sheet' ? <Sheet concept={concept} ex={ex} id={id} />

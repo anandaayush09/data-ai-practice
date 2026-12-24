@@ -4,21 +4,22 @@ import type { PGlite, Results } from '@electric-sql/pglite';
 export interface Table { columns: string[]; rows: string[][] }
 export interface SqlResult { ok: boolean; table?: Table; error?: string; message?: string }
 
+// Dates and timestamps stay as the database wrote them: a JavaScript Date would shift them by the device's time zone.
+const asText = (x: string) => x;
+const parsers = { 1082: asText, 1114: asText, 1184: asText }; // date, timestamp, timestamptz
+
 const show = (v: unknown): string => {
   if (v === null || v === undefined) return 'NULL';
-  if (v instanceof Date) {
-    const iso = v.toISOString();
-    return iso.endsWith('T00:00:00.000Z') ? iso.slice(0, 10) : iso.replace('T', ' ').slice(0, 19);
-  }
   if (typeof v === 'object') return JSON.stringify(v);
   const s = String(v);
+  if (/^\d{4}-\d\d-\d\d \d\d:/.test(s)) return s.replace(/\.\d+/, '').replace(/\+00$/, '').replace(/ 00:00:00$/, '');
   return /^-?\d+\.\d+$/.test(s) ? String(Math.round(Number(s) * 1e4) / 1e4) : s;
 };
 
 export async function query(db: PGlite, setup: string, sql: string): Promise<Table> {
-  await db.exec('ROLLBACK; DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public; SET search_path TO public;');
+  await db.exec('ROLLBACK; DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public; SET search_path TO public; SET TIME ZONE \'UTC\';');
   await db.exec(setup);
-  const results = await db.exec(sql, { rowMode: 'array' });
+  const results = await db.exec(sql, { rowMode: 'array', parsers });
   const last = [...results].reverse().find((r: Results) => r.fields.length) as Results | undefined;
   if (!last) return { columns: [], rows: [] };
   return {

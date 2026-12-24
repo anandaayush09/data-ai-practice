@@ -45,3 +45,26 @@ export interface Concept {
 
 export const c = (concept: Concept) => concept;
 export const r = String.raw;
+
+/** One worked example. Tests run it and compare the result with `output`; `text` examples are not run. */
+export type Example = { code: string; output: string; steps: string[] } & (
+  | { kind: 'python'; packages?: string[] }
+  | { kind: 'sql'; setup: string; dax?: string }
+  | { kind: 'sheet'; data: string[][] }
+  | { kind: 'text' }
+);
+
+/** The longer part of an important lesson, in src/content/deep/<SUBJECT>/<slug>.ts and loaded when needed. */
+export interface Deep {
+  teach: string;
+  example: Example;
+  /** warm-up, interview level, hard */
+  practice: Exercise[];
+  /** shown only in the readiness test */
+  held: Exercise;
+  interview: (Concept['interview'][number] & { followups?: [string, string][] })[];
+  /** what the lesson was compared with */
+  checked: { source: string; url?: string; date: string };
+}
+
+export const d = (deep: Deep) => deep;

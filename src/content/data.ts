@@ -26,3 +26,22 @@ INSERT INTO events VALUES
  (4,'cart','2026-03-03 08:00'),
  (5,'visit','2026-03-03 09:00'),(5,'cart','2026-03-03 09:10'),(5,'pay','2026-03-03 09:30');
 `;
+
+export const STAFF = `
+CREATE TABLE departments(id int PRIMARY KEY, name text);
+INSERT INTO departments VALUES (1,'Data'),(2,'Engineering'),(3,'Sales'),(4,'Legal');
+CREATE TABLE employees(id int PRIMARY KEY, name text, dept_id int, manager_id int, salary int, hired date);
+INSERT INTO employees VALUES
+ (1,'Meera',2,NULL,320,'2021-04-01'),(2,'Ravi',1,1,240,'2022-01-10'),(3,'Sana',1,2,180,'2023-06-01'),
+ (4,'Tarun',1,2,180,'2024-02-15'),(5,'Uma',2,1,210,'2022-08-20'),(6,'Vik',2,5,150,'2025-01-05'),
+ (7,'Wasim',3,1,160,'2023-03-12'),(8,'Yami',3,7,120,'2025-07-01'),(9,'Zara',NULL,1,130,'2026-01-15');
+`;
+
+export const LOGINS = `
+CREATE TABLE logins(user_id int, day date);
+INSERT INTO logins VALUES
+ (1,'2026-03-01'),(1,'2026-03-02'),(1,'2026-03-02'),(1,'2026-03-03'),(1,'2026-03-05'),(1,'2026-03-06'),
+ (2,'2026-03-02'),(2,'2026-03-09'),
+ (3,'2026-03-01'),(3,'2026-03-02'),(3,'2026-03-03'),(3,'2026-03-04'),
+ (4,'2026-03-05');
+`;
