@@ -3,6 +3,7 @@ import type { Role } from '../content/schema';
 import { DS_TYPES, ROLES } from '../roles';
 import { exportBackup, importBackup, resetAll, today, update, useStore, type State } from '../progress';
 import { pyBase } from '../runtime/client';
+import { Sync } from './Sync';
 
 export const askLink = (url: string, id: string) => (url ? `${url.split('#')[0]}#ask-${id}` : '#/settings');
 
@@ -72,15 +73,17 @@ export function Settings() {
         <input type="url" name="ask-page" autoComplete="off" spellCheck={false} value={link} placeholder="https://claude.ai/…" aria-invalid={!linkOk}
           onChange={(e) => { setLink(e.target.value); const v = e.target.value.trim(); if (!v || v.startsWith('https://claude.ai/')) set({ companionUrl: v }); }} />
       </label>
-      <p className="muted" role="status">{linkOk ? 'Saved on this device only. Only claude.ai links are accepted.' : 'Not saved: the link needs to start with https://claude.ai/'}</p>
+      <p className="muted" role="status">{linkOk ? 'Kept on this device, and in your progress file if sync is on. Only claude.ai links are accepted.' : 'Not saved: the link needs to start with https://claude.ai/'}</p>
 
       <h2>Offline</h2>
       <p>The lessons and SQL work offline already. Download Python once to run code without a connection (about 90 MB).</p>
       <div className="row"><button onClick={() => offline(setDownload).catch((e) => setDownload((e as Error).message))}>Download Python for offline</button></div>
       <p role="status">{download}</p>
 
+      <Sync />
+
       <h2>Backup</h2>
-      <p>Progress is separate on each device. Export a file here and import it on the other one.</p>
+      <p>A file copy of your progress. It works without sync.</p>
       <div className="row">
         <a className="button" download={`study-backup-${today()}.json`} href={`data:application/json;charset=utf-8,${encodeURIComponent(exportBackup())}`}>Export backup</a>
         <label className="button">Import backup
@@ -95,7 +98,7 @@ export function Settings() {
       <p role="status">{note}</p>
       <div className="row">
         {confirm
-          ? <><button onClick={() => { resetAll(); setConfirm(false); setNote('All progress on this device was erased.'); }}>Yes, erase everything here</button><button onClick={() => setConfirm(false)}>Cancel</button></>
+          ? <><button onClick={() => { resetAll(); setConfirm(false); setNote('All progress on this device was erased, and sync was turned off here.'); }}>Yes, erase everything here</button><button onClick={() => setConfirm(false)}>Cancel</button></>
           : <button onClick={() => setConfirm(true)}>Erase progress on this device</button>}
       </div>
     </>

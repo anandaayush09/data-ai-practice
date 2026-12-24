@@ -59,6 +59,7 @@ input, select, textarea { font-size: var(--text-md); }
 textarea { width: 100%; padding: var(--space-sm) var(--space-md); line-height: 1.5; resize: vertical; }
 input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--color-accent); }
 .field { display: grid; gap: var(--space-2xs); font-weight: 500; }
+form > * + * { margin-top: var(--space-md); }
 .field input, .field select, .field textarea { font-weight: 400; width: 100%; }
 .inline { display: inline-flex; gap: var(--space-xs); align-items: center; }
 .option { display: flex; gap: var(--space-sm); align-items: flex-start; min-height: var(--control); padding: var(--space-xs) 0; cursor: pointer; }

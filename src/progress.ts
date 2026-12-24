@@ -59,7 +59,8 @@ export function update(fn: (s: State) => void) {
 }
 
 export const getState = () => state;
-export const useStore = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => state);
+export const subscribe = (f: () => void) => (subs.add(f), () => { subs.delete(f); });
+export const useStore = () => useSyncExternalStore(subscribe, () => state);
 
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const addDays = (n: number, from = new Date()) => { const d = new Date(from); d.setDate(d.getDate() + n); return today(d); };
@@ -136,26 +137,38 @@ const mergeMarks = (a: Record<string, Mark>, b: Record<string, Mark>) => {
   return out;
 };
 
-/** Merges a backup: for each item the more recently changed copy wins. */
-export function importBackup(text: string) {
+export function parseBackup(text: string): State {
   const b = JSON.parse(text) as State;
   if (b?.v !== 1 || typeof b.marks !== 'object') throw new Error('This file is not a backup from this app.');
-  update((s) => {
-    s.marks = mergeMarks(s.marks, b.marks);
-    s.cards = newer(s.cards, b.cards);
-    s.drafts = newer(s.drafts, b.drafts);
-    s.overrides = newer(s.overrides, b.overrides);
-    s.stories = newer(s.stories, b.stories);
-    s.own = newer(s.own, b.own);
-    s.rounds = newer(s.rounds, b.rounds);
-    s.projects = newer(s.projects, b.projects);
-    s.tests = newer(s.tests, b.tests);
-    s.runs = newer(s.runs, b.runs);
-    if ((b.settings?.updated ?? 0) > s.settings.updated) s.settings = { ...s.settings, ...b.settings };
-  });
+  return b;
 }
 
+/** Combines two copies: for each item the more recently changed one wins. */
+export function merge(a: State, b: State): State {
+  return {
+    v: 1,
+    marks: mergeMarks(a.marks, b.marks),
+    cards: newer(a.cards, b.cards),
+    drafts: newer(a.drafts, b.drafts),
+    overrides: newer(a.overrides, b.overrides),
+    stories: newer(a.stories, b.stories),
+    own: newer(a.own, b.own),
+    rounds: newer(a.rounds, b.rounds),
+    projects: newer(a.projects, b.projects),
+    tests: newer(a.tests, b.tests),
+    runs: newer(a.runs, b.runs),
+    settings: (b.settings?.updated ?? 0) > a.settings.updated ? { ...a.settings, ...b.settings } : a.settings,
+  };
+}
+
+export const replaceState = (next: State) => update((s) => { Object.assign(s, next); });
+export const importBackup = (text: string) => replaceState(merge(state, parseBackup(text)));
+
 export function resetAll() {
-  try { localStorage.removeItem('data-ai-practice-test'); } catch { /* storage blocked */ }
+  // sync goes off first, so that an empty device cannot be mistaken for newer work
+  try {
+    localStorage.removeItem('data-ai-practice-sync');
+    localStorage.removeItem('data-ai-practice-test');
+  } catch { /* storage blocked */ }
   update((s) => Object.assign(s, empty()));
 }
