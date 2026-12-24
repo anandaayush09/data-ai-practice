@@ -56,5 +56,5 @@ assert windows(5, 5, 1, 1) == []` },
       strong: "As often as the backtest shows helps and operations can support; monitor error to trigger extra refits.",
       points: ["backtest decides", "monitor"] },
   ],
-  checked: {"source": "Practical Time Series Analysis (Nielsen), chapter 6 and 11: statistical models and measuring error", "date": "24 December 2026"},
+  checked: {"source": "Forecasting: Principles and Practice (Hyndman and Athanasopoulos): time series cross-validation", "url": "https://otexts.com/fpp3/tscv.html", "date": "24 December 2026"},
 });

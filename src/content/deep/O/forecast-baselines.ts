@@ -52,5 +52,5 @@ assert drift_forecast([5, 5], 1) == [5]` },
       strong: "It is undefined at zero, very large for small actuals and penalises over-forecasts more than under-forecasts.",
       points: ["zeros", "asymmetry"] },
   ],
-  checked: {"source": "Practical Time Series Analysis (Nielsen), chapter 11, Measuring Error", "date": "24 December 2026"},
+  checked: {"source": "Forecasting: Principles and Practice (Hyndman and Athanasopoulos): simple methods and forecast accuracy", "url": "https://otexts.com/fpp3/accuracy.html", "date": "24 December 2026"},
 });

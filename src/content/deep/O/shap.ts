@@ -58,5 +58,5 @@ assert top_reasons({'a': 1}, 3) == []` },
       strong: "Local explains one prediction; global summarises behaviour over many, for example mean absolute SHAP or permutation importance.",
       points: ["one case", "overall"] },
   ],
-  checked: {"source": "SHAP documentation: introduction to explainable AI with Shapley values", "url": "https://shap.readthedocs.io/en/latest/", "date": "24 December 2026"},
+  checked: {"source": "SHAP documentation: introduction to explainable AI with Shapley values", "url": "https://shap.readthedocs.io/en/latest/example_notebooks/overviews/An%20introduction%20to%20explainable%20AI%20with%20Shapley%20values.html", "date": "24 December 2026"},
 });
