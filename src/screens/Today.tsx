@@ -1,4 +1,4 @@
-import { CONCEPTS } from '../content';
+import { CONCEPTS, conceptById } from '../content';
 import { subjectById } from '../content/subjects';
 import { DEPTH_NAMES, ROLES, depthFor, levelFor } from '../roles';
 import { score, today, useStore } from '../progress';
@@ -10,6 +10,7 @@ export function Today({ sub }: { sub: string }) {
   const { roles, dsType } = s.settings;
   const allCards = new Map(CONCEPTS.flatMap((c) => c.cards.map((card, i) => [`${c.id}#${i}`, card] as [string, [string, string]])));
   const due = dueCards(s.cards).filter((k) => allCards.has(k));
+  const drills = dueCards(s.cards).flatMap((k) => (k.startsWith('drill:') ? conceptById.get(k.slice(6)) ?? [] : []));
   if (sub === 'revise') return (<><h1>Revision</h1>{due.length ? <Cards keys={due.slice(0, 20)} cards={allCards} /> : <p>Nothing is due today.</p>}</>);
 
   // next lesson: first unfinished one in learning order, important ones first
@@ -30,7 +31,16 @@ export function Today({ sub }: { sub: string }) {
       </section>
       <section>
         <h2>Revision</h2>
-        {due.length ? <p><a className="button" href="#/today/revise">Revise {due.length} card{due.length > 1 ? 's' : ''}</a></p> : <p className="muted">Nothing is due. Cards appear after you finish parts of a lesson.</p>}
+        {due.length > 0 && <p><a className="button" href="#/today/revise">Revise {due.length} card{due.length > 1 ? 's' : ''}</a></p>}
+        {!due.length && !drills.length && <p className="muted">Nothing is due. Cards appear after you finish parts of a lesson.</p>}
+        {drills.length > 0 && (
+          <>
+            <p>Exercises you missed, ready to try again:</p>
+            <ul className="list">
+              {drills.slice(0, 8).map((c) => <li key={c.id}><a href={`#/c/${c.id}/practice`}><span>{c.title}</span><span className="muted">{subjectById.get(c.subject)!.title}</span></a></li>)}
+            </ul>
+          </>
+        )}
       </section>
       <section>
         <h2>Learn next</h2>

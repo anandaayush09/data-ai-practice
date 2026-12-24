@@ -74,6 +74,12 @@ export function mark(id: string, fn: (m: Mark) => void) {
 }
 
 const BOXES = [1, 2, 4, 8, 16, 32];
+/** A missed exercise comes back as a drill; passing it when due spaces the next one further out. */
+export function drill(id: string, ok: boolean) {
+  const key = `drill:${id}`;
+  const due = state.cards[key]?.due;
+  if (!ok || (due && due <= today())) reviewCard(key, ok);
+}
 export function reviewCard(key: string, knew: boolean) {
   update((s) => {
     const box = knew ? Math.min((s.cards[key]?.box ?? -1) + 1, BOXES.length - 1) : 0;

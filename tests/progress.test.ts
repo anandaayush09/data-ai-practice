@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { exportBackup, getState, importBackup, mark, opened, resetAll, update } from '../src/progress';
+import { drill, exportBackup, getState, importBackup, mark, opened, resetAll, today, update } from '../src/progress';
 
 describe('backup', () => {
   it('restores progress even after the lesson was opened again', () => {
@@ -25,4 +25,20 @@ describe('backup', () => {
   });
 
   it('refuses a file from somewhere else', () => expect(() => importBackup('{"a":1}')).toThrow());
+});
+
+describe('drills', () => {
+  it('brings a missed exercise back and spaces it out only when it was due', () => {
+    resetAll();
+    drill('Q-x', true);
+    expect(getState().cards['drill:Q-x']).toBeUndefined();
+    drill('Q-x', false);
+    const due = getState().cards['drill:Q-x'].due;
+    expect(due > today()).toBe(true);
+    drill('Q-x', true);
+    expect(getState().cards['drill:Q-x'].due).toBe(due);
+    update((s) => { s.cards['drill:Q-x'].due = today(); });
+    drill('Q-x', true);
+    expect(getState().cards['drill:Q-x'].due > due).toBe(true);
+  });
 });

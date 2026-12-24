@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Exercise } from '../content/schema';
 import type { Entry } from '../content';
-import { getState, mark, update } from '../progress';
+import { drill, getState, mark, update } from '../progress';
 import { runPy, runSql, stopPy, stopSql } from '../runtime/client';
 import { loadSheet } from '../runtime/sheet';
 import { checkSheet, ref } from '../runtime/sheetrun';
@@ -19,6 +19,7 @@ function useDraft(key: string, fallback: string) {
 }
 
 function record(concept: Entry, ex: Exercise, ok: boolean) {
+  drill(concept.id, ok);
   mark(concept.id, (m) => {
     if (!ok) { m.fails++; return; }
     if ('bug' in ex && ex.bug) m.checks.debugged = true;
