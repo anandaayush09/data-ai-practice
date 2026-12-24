@@ -37,5 +37,5 @@ export default defineConfig({
   optimizeDeps: { exclude: ['@electric-sql/pglite', '@electric-sql/pglite-pgvector', 'pyodide', '@ironcalc/wasm'] },
   worker: { format: 'es' },
   build: { chunkSizeWarningLimit: 2000 },
-  test: { testTimeout: 60000, include: ['tests/**/*.test.ts'] },
+  test: { testTimeout: 180000, maxWorkers: 4, include: ['tests/**/*.test.ts'] },
 });

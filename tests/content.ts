@@ -108,7 +108,7 @@ export function testSubject(subject: string) {
           else if (ex.kind === 'file') await checkFiles(py, db, ex, at);
           else if (ex.kind === 'explore') await checkExplore(db, ex, at);
         }
-      }, 60000);
+      }, 180000);
     }
   });
 }

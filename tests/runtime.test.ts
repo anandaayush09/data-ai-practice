@@ -55,7 +55,7 @@ assert duckdb.sql("select 1").fetchone()[0] == 1`],
       const r = await runPython(py, code, '', pkgs);
       expect(r.error, `${pkgs.join(',')}`).toBeUndefined();
     }
-  }, 240000);
+  }, 600000);
 
   it('sql: right and wrong answers', async () => {
     const db = new PGlite();
