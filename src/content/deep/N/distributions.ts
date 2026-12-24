@@ -37,7 +37,7 @@ assert overdispersed([2, 4, 3, 5, 4, 6]) is False
 assert overdispersed([1, 9, 2, 8, 1, 9]) is True` },
   ],
   held: { kind: "choice", prompt: "Order values have mean 500 and standard deviation 900, and cannot be negative. What follows?",
-      options: ["The data is strongly skewed, so a normal model is a poor fit", "About 68% of orders are between -400 and 1400", "The standard deviation must be wrong", "The median equals the mean"],
+      options: ["The data is strongly skewed, so a normal model is a poor fit", "About 68% of orders fall within one standard deviation, from -400 to 1400", "The standard deviation cannot exceed the mean, so it was calculated wrongly", "With enough orders the values become normal, so the median will equal 500"],
       answer: [0], why: "A normal curve with these numbers would put many orders below zero." },
   interview: [
     { q: "How would you set an alert threshold on hourly error counts?",

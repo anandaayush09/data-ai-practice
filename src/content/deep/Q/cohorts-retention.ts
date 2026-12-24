@@ -45,7 +45,7 @@ FROM jan JOIN orders o ON o.customer_id = jan.customer_id
 WHERE o.status = 'paid' AND o.order_date >= '2026-02-01' AND o.order_date < '2026-03-01'` },
   ],
   held: { kind: "choice", prompt: "Month 3 retention for the newest cohort shows 0 percent, and that cohort is only one month old. What should the report do?",
-      options: ["Leave the cell blank, since it cannot be measured yet", "Keep 0, it is what the query returned", "Drop the whole cohort", "Fill it with last cohort’s value"],
+      options: ["Leave the cell blank, since it cannot be measured yet", "Show 0, since that is what the query returned, and add a footnote", "Drop the newest cohort from the report until it is three months old", "Fill it with the month 3 figure of the previous cohort as an estimate"],
       answer: [0], why: "The period has not happened. A zero reads as total loss." },
   interview: [
     { q: "How would you build a monthly retention table in SQL?",

@@ -29,6 +29,13 @@ describe('longer lessons', () => {
     }
   });
 
+  it('do not give away a test question by the length of the right answer', () => {
+    const single = [...byId].flatMap(([id, x]) => (x.held.kind === 'choice' && x.held.answer.length === 1 ? [{ id, ex: x.held }] : []));
+    const lengths = single.map(({ id, ex }) => ({ id, right: ex.options[ex.answer[0]].length, other: Math.max(...ex.options.filter((_, i) => i !== ex.answer[0]).map((o) => o.length)) }));
+    expect(lengths.filter((l) => l.other < 0.9 * l.right).map((l) => l.id), 'a wrong answer as long as the right one').toEqual([]);
+    expect(lengths.filter((l) => l.right > l.other).length / lengths.length, 'share where the right one is longest').toBeLessThanOrEqual(0.4);
+  });
+
   for (const [id, x] of byId) {
     it(`${id} is complete`, () => {
       expect(words(x.teach), 'words of teaching text').toBeGreaterThanOrEqual(250);

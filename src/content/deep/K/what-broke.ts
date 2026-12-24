@@ -16,7 +16,7 @@ a few times and it worked. After that there was no problem.`,
       answer: [0], why: "Restarting hid the symptom. Without a cause it will return." },
   ],
   held: { kind: "choice", prompt: "A review finds that a failure happened because a colleague ran a script against the wrong database. Which action item is best?",
-      options: ["Make the script require the target name and refuse production without a confirm step", "Remind everyone to be careful", "Stop that colleague running scripts", "Record the colleague’s name in the report"],
+      options: ["Make the script require the target name and refuse production without a confirm step", "Remind the team to check the database name before running any script, and add it to onboarding", "Remove that colleague’s access to scripts until they have shown they can run them safely every time", "Record who ran the script and when, and ask that person to present what happened at the next review"],
       answer: [0], why: "It changes the system so the same mistake is hard for anyone to repeat." },
   interview: [
     { q: "What was the hardest bug you fixed?",

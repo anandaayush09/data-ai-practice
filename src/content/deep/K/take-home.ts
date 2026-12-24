@@ -16,7 +16,7 @@ passed, so I left it in."`,
       answer: [0], why: "Ownership is the point of the call." },
   ],
   held: { kind: "choice", prompt: "You are asked for a live change you do not know how to do from memory. What is best?",
-      options: ["State the plan, say which detail you would look up, and write the structure", "Stay silent until you remember it", "Say the change is not useful", "Rewrite the whole program"],
+      options: ["State the plan, say which detail you would look up, and write the structure", "Say you would normally look this up, and ask to skip to the next change", "Start typing what you remember and fix whatever the errors point to", "Argue that the change is not needed for this task, and explain why"],
       answer: [0], why: "They are watching how you work. A clear plan with one honest gap is fine." },
   interview: [
     { q: "What are the weaknesses of your submission?",

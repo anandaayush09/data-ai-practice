@@ -22,7 +22,7 @@ WHERE ordered >= '2026-03-01' AND ordered < '2026-04-01';`,
       solution: r`SELECT round(sum(orders)::numeric / sum(visitors), 3) AS rate FROM daily` },
   ],
   held: { kind: "choice", prompt: "Churn jumped in July, the month the definition changed from 90 to 60 days without activity. What should you do first?",
-      options: ["Recompute earlier months with the new rule and compare like with like", "Report the jump as a business problem", "Delete July", "Average the two definitions"],
+      options: ["Recompute earlier months with the new rule and compare like with like", "Report the jump now, and add a footnote that the definition changed partway through July", "Switch the whole dashboard back to 90 days until the team has agreed on the new rule", "Exclude July from the trend, and compare August directly with June once it is complete"],
       answer: [0], why: "A definition change produces a step that says nothing about customers." },
   interview: [
     { q: "Marketing and product report different conversion rates. What do you do?",

@@ -35,7 +35,7 @@ def unsupported(claims, source):
 assert unsupported([('a', 12), ('b', 120), ('c', 8.4), ('d', 4)], src) == ['a', 'd']` },
   ],
   held: { kind: "choice", prompt: "A chatbot will answer staff data questions. What should happen before launch?",
-      options: ["Test it on a set of questions with verified answers, give it read-only access and show the query it used", "Ask it whether it is accurate", "Launch and fix complaints", "Remove the date filters to get more data"],
+      options: ["Test it on a set of questions with verified answers, give it read-only access and show the query it used", "Ask it a few questions you know well, and launch if every one of the answers looks right", "Tell staff it can be wrong, launch to everyone, and fix the errors as they are reported", "Give it write access to a copy of the warehouse, so it can find and correct bad data before it answers"],
       answer: [0], why: "Measured accuracy, limited permissions and inspectable work." },
   interview: [
     { q: "How do you verify an AI-generated analysis?",

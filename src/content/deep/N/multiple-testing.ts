@@ -33,7 +33,7 @@ assert winners(r) == []
 assert winners({'a': 0.001, 'b': 0.5}) == ['a']` },
   ],
   held: { kind: "choice", prompt: "A team checks 30 segments after a flat test and reports a significant lift in one. What is the right next step?",
-      options: ["Treat it as a hypothesis and test that segment in a new experiment", "Ship the change to that segment", "Report the segment as the headline result", "Lower the threshold until more segments pass"],
+      options: ["Treat it as a hypothesis and test that segment in a new experiment", "Ship the change to that one segment only, since its result passed the significance test", "Report the overall test as a win, led by the segment where the effect is strongest", "Run more cuts of the same data to see whether other segments confirm the lift"],
       answer: [0], why: "About 1.5 false positives are expected from 30 true nulls." },
   interview: [
     { q: "You track 12 metrics in an experiment. How do you decide?",

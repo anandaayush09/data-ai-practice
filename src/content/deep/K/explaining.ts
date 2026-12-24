@@ -17,7 +17,7 @@ everyone liked it.`,
       answer: [0], why: "Without a problem, no result can be judged and there is nothing to ask about except tools." },
   ],
   held: { kind: "choice", prompt: "An interviewer interrupts after forty seconds with a detailed question. What should you do?",
-      options: ["Answer it, then offer to finish the overview", "Ask them to wait until you finish", "Restart the account from the beginning", "Give a shorter version of the script"],
+      options: ["Answer it, then offer to finish the overview", "Ask to finish the overview first, so the answer has the full context", "Restart the account and work the answer into it at the right point", "Give the rest of the overview faster, then come back to the question"],
       answer: [0], why: "Their question shows what they care about. Answer it and offer to continue." },
   interview: [
     { q: "Tell me about the project you are proudest of.",

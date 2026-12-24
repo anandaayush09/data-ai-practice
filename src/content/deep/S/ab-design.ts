@@ -37,7 +37,7 @@ assert got != [bucket(u, 'y', s) for u in range(5000)]` },
       answer: [0], why: "The number of independent units is the number of users randomised." },
   ],
   held: { kind: "choice", prompt: "A delivery app tests new driver pay by randomly assigning drivers in one city. The main risk is:",
-      options: ["Treated and control drivers compete for the same orders, so one group affects the other", "Drivers cannot be randomised", "The city is too small for averages", "Pay cannot be measured"],
+      options: ["Treated and control drivers compete for the same orders, so one group affects the other", "Drivers can tell which group they are in, so the test cannot be blind and the result is void", "One city holds too few drivers for averages to be normal, so no test of the means is valid", "Pay is a continuous amount, so it cannot be split cleanly into a treatment and a control"],
       answer: [0], why: "Interference breaks the comparison. Randomise by city or time block." },
   interview: [
     { q: "Design an A/B test for a new checkout button.",

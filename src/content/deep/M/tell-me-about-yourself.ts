@@ -17,7 +17,7 @@ I am looking for a good opportunity to grow.`,
       answer: [0], why: "Claims such as \"passionate\" cannot be checked, and nothing ties them to the role." },
   ],
   held: { kind: "choice", prompt: "You are applying for an AI engineering role after mostly analyst work. What should the introduction lead with?",
-      options: ["The work closest to building and checking AI systems, with a result", "Your longest-held job, whatever it involved", "An apology for not being an engineer", "Every course you have taken"],
+      options: ["The work closest to building and checking AI systems, with a result", "The job you held longest, to show that you stay and deliver over years", "An honest note that you are not yet an engineer, with your plan to become one", "The courses and certificates that show you have covered the AI syllabus"],
       answer: [0], why: "Select the evidence that matches this role." },
   interview: [
     { q: "Tell me about yourself.",

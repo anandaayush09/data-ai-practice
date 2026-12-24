@@ -31,7 +31,7 @@ assert change(0.02, 0.06) == (4.0, 200.0), change(0.02, 0.06)` },
       answer: [0], why: "Performance on training data is not evidence of performance in use." },
   ],
   held: { kind: "choice", prompt: "A fraud model is 99 percent accurate, and 1 percent of transactions are fraud. What can you conclude?",
-      options: ["Nothing yet: flagging none would score the same", "It catches 99 percent of fraud", "It is excellent", "It raises 1 percent false alarms"],
+      options: ["Nothing yet: flagging none would score the same", "It catches 99 of every 100 frauds, which is strong for so rare an event", "It is wrong on only 1 transaction in 100, so it is ready to use", "It raises false alarms on 1 percent of the honest transactions"],
       answer: [0], why: "With so rare a class, accuracy can be matched by doing nothing. Recall and precision are needed." },
   interview: [
     { q: "You say you improved efficiency by 40 percent. How did you measure it?",

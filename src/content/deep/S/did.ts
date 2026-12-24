@@ -38,7 +38,7 @@ assert did(d) == 20` },
 assert parallel([100, 110, 130], [100, 101, 102], 2) is False` },
   ],
   held: { kind: "choice", prompt: "A firm launches a feature in its fastest-growing region and compares with a flat region. The estimate will likely:",
-      options: ["Overstate the effect, since part of the gap is the faster trend", "Understate the effect", "Be exact", "Be zero"],
+      options: ["Overstate the effect, since part of the gap is the faster trend", "Understate the effect, since fast regions have less room left to grow", "Be unbiased, as comparing two regions removes anything they share", "Show no effect, because the trend and the launch cancel each other"],
       answer: [0], why: "The groups were not moving in parallel before the launch." },
   interview: [
     { q: "A new delivery option launched in one city. How do you measure its effect?",

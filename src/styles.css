@@ -105,6 +105,7 @@ h2.question, h3.question { font-size: var(--text-lg); text-wrap: pretty; overflo
 .tabs { display: flex; gap: var(--space-2xs); overflow-x: auto; border-bottom: var(--rule-hair) solid var(--color-rule); padding-bottom: var(--space-2xs); }
 
 .list { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+h2 + .list { margin-top: var(--space-sm); }
 .list a { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); align-items: baseline; padding: var(--space-sm) var(--space-2xs); min-height: var(--control); border-bottom: var(--rule-hair) solid var(--color-rule); text-decoration: none; }
 .list a > :first-child:not(.time) { flex: 1 1 14rem; font-weight: 500; }
 .list a .time { min-width: 5.5rem; }

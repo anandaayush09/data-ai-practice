@@ -30,7 +30,7 @@ print(shared)`,
             seen.add(x)
             out.append(x)
     return out`,
-      tests: r`assert only_in_first(['d', 'c', 'b', 'a', 'd'], ['b']) == ['d', 'c', 'a']
+      tests: r`assert only_in_first([30, 4, 17, 2, 30], [17]) == [30, 4, 2]
 assert only_in_first(list(range(200)), [0]) == list(range(1, 200))` },
     { kind: "python", prompt: "`group_by_city(rows)` takes `(city, name)` pairs, but every city ends up with every name. Fix it.", bug: true,
       starter: r`def group_by_city(rows):

@@ -30,7 +30,7 @@ FROM left_feed l FULL JOIN right_feed r ON r.id = l.id
 WHERE l.a IS DISTINCT FROM r.b` },
   ],
   held: { kind: "choice", prompt: "Which is the strongest check of a monthly revenue query?",
-      options: ["Compare with payments received, explaining refunds and timing", "Run the same query again", "Ask whether the number looks reasonable", "Format it with two decimals"],
+      options: ["Compare with payments received, explaining refunds and timing", "Run the query again tomorrow and confirm the total has not moved", "Check that the total is close to the figure shown last month", "Ask a colleague to read the SQL and confirm the joins look right"],
       answer: [0], why: "It is an independent record of the same money." },
   interview: [
     { q: "An AI assistant gave you a revenue query. What do you check before using it?",

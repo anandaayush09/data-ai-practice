@@ -16,7 +16,7 @@ twenty charts. It was a great learning experience.`,
       answer: [0], why: "Without use or a result, it is activity and not ownership." },
   ],
   held: { kind: "choice", prompt: "Before spending a week on a problem you noticed, what should you do?",
-      options: ["Tell your lead the problem, the plan and the likely time", "Start and announce it when finished", "Wait until someone assigns it", "Ask only your friends"],
+      options: ["Tell your lead the problem, the plan and the likely time", "Build a small version first, so your lead can judge something real", "Wait for planning, and add it to the list of things to discuss", "Start in your own time, and report once you know it works"],
       answer: [0], why: "Initiative includes respecting priorities." },
   interview: [
     { q: "Tell me about something you did without being asked.",

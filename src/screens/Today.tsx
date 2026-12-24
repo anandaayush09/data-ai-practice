@@ -1,25 +1,38 @@
 import { CONCEPTS, conceptById } from '../content';
 import { subjectById } from '../content/subjects';
-import { DEPTH_NAMES, ROLES, depthFor, levelFor } from '../roles';
-import { score, today, useStore } from '../progress';
+import { ROLES } from '../roles';
+import { today, useStore } from '../progress';
+import { nextLessons, readiness, TEST_MINUTES } from '../readiness';
 import { SLOTS } from '../daily';
 import { Cards, dueCards } from './Concept';
 
 export function Today({ sub }: { sub: string }) {
   const s = useStore();
-  const { roles, dsType } = s.settings;
+  const { roles } = s.settings;
   const allCards = new Map(CONCEPTS.flatMap((c) => c.cards.map((card, i) => [`${c.id}#${i}`, card] as [string, [string, string]])));
   const due = dueCards(s.cards).filter((k) => allCards.has(k));
   const drills = dueCards(s.cards).flatMap((k) => (k.startsWith('drill:') ? conceptById.get(k.slice(6)) ?? [] : []));
   if (sub === 'revise') return (<><h1>Revision</h1>{due.length ? <Cards keys={due.slice(0, 20)} cards={allCards} /> : <p>Nothing is due today.</p>}</>);
 
-  // next lesson: first unfinished one in learning order, important ones first
-  const open = CONCEPTS.filter((c) => score(c, depthFor(c, roles), s) < 1);
-  const next = [4, 3, 2].map((lvl) => open.filter((c) => levelFor(c, roles, dsType) === lvl)).find((l) => l.length)?.slice(0, 4) ?? open.slice(0, 4);
+  const { weakest, untested } = nextLessons(CONCEPTS, s);
+  const steps = [
+    due.length ? { href: '#/today/revise', title: `Revise ${due.length} card${due.length > 1 ? 's' : ''}`, note: 'due today' } : null,
+    drills.length ? { href: `#/c/${drills[0].id}/practice`, title: drills[0].title, note: 'retry the exercise you missed' } : null,
+    weakest && weakest !== drills[0] ? { href: `#/c/${weakest.id}`, title: weakest.title, note: 'your weakest tested lesson' } : null,
+    untested ? { href: `#/c/${untested.id}`, title: untested.title, note: `${subjectById.get(untested.subject)!.title}, not yet tested` } : null,
+  ].filter((x) => x !== null);
+  const last = Object.entries(s.runs).sort(([a], [b]) => b.localeCompare(a))[0]?.[1];
 
   return (
     <>
       <h1>Today</h1>
+      <section>
+        <h2>Your next {TEST_MINUTES} minutes</h2>
+        <ul className="list">
+          {steps.map((x) => <li key={x.href + x.title}><a href={x.href}><span>{x.title}</span><span className="muted">{x.note}</span></a></li>)}
+        </ul>
+        {!steps.length && <p className="muted">Nothing is waiting. Take a readiness test to find the next gap.</p>}
+      </section>
       <section>
         <h2>Interview practice</h2>
         <ul className="list">
@@ -43,25 +56,20 @@ export function Today({ sub }: { sub: string }) {
         )}
       </section>
       <section>
-        <h2>Learn next</h2>
-        <ul className="list">
-          {next.map((c) => <li key={c.id}><a href={`#/c/${c.id}`}><span>{c.title}</span><span className="muted">{subjectById.get(c.subject)!.title}, {DEPTH_NAMES[depthFor(c, roles)].toLowerCase()}</span></a></li>)}
-        </ul>
-      </section>
-      <section>
         <h2>Where am I ready?</h2>
         {ROLES.filter((r) => roles.includes(r.id)).map((r) => {
-          const mine = CONCEPTS.filter((c) => levelFor(c, [r.id], dsType) > 0);
-          const total = mine.reduce((a, c) => a + levelFor(c, [r.id], dsType), 0);
-          const have = mine.reduce((a, c) => a + levelFor(c, [r.id], dsType) * score(c, depthFor(c, [r.id]), s), 0);
-          const pct = total ? Math.round((100 * have) / total) : 0;
+          const x = readiness(CONCEPTS, s, r.id);
           return (
-            <label className="meter" key={r.id}>
-              <span>{r.name}</span><progress max={100} value={pct} /><span className="num">{pct}%</span>
-            </label>
+            <div key={r.id}>
+              <label className="meter">
+                <span>{r.name}</span><progress max={100} value={x.proved} /><span className="num">{x.proved}%</span>
+              </label>
+              <p className="muted num">{x.proved}% proved in tests, {x.untested}% not yet tested, {x.ticked}% ticked by you.</p>
+            </div>
           );
         })}
-        <p className="muted">Counted over the lessons written so far, weighted by importance.</p>
+        <p className="muted">The bar shows only what a test has proved, weighted by importance.{last ? ` Last test: ${last.right} of ${last.total}.` : ''}</p>
+        <p><a className="button primary" href="#/test">Readiness test, {TEST_MINUTES} minutes</a></p>
       </section>
     </>
   );

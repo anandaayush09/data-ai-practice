@@ -36,7 +36,7 @@ assert rfm_segment(90, 1, 999) == 'low'` },
       solution: r`WITH c AS (SELECT cust, sum(amount) AS total FROM o GROUP BY cust) SELECT CASE WHEN total >= 1000 THEN 'high' ELSE 'low' END AS segment, count(*) AS customers, sum(total) AS revenue FROM c GROUP BY 1 ORDER BY 1` },
   ],
   held: { kind: "choice", prompt: "A clustering on income and age gives five groups. Before using them for marketing you must:",
-      options: ["Show each has a distinct response or need, with a test", "Add more clusters until each is tiny", "Remove the scaling step", "Name them after colours"],
+      options: ["Show each has a distinct response or need, with a test", "Check that the five groups are of roughly equal size", "Raise the number of clusters until inertia stops falling", "Give each group a memorable name that marketing will use"],
       answer: [0], why: "Similarity on inputs does not imply different behaviour towards your action." },
   interview: [
     { q: "How would you segment our customers?",

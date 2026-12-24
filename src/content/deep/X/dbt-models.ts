@@ -24,7 +24,7 @@ SELECT order_id, status, amount FROM orders_mart ORDER BY order_id;`,
       solution: r`SELECT id FROM source s WHERE day >= (SELECT max(day) FROM target) - 3 AND NOT EXISTS (SELECT 1 FROM target t WHERE t.id = s.id) ORDER BY id` },
   ],
   held: { kind: "choice", prompt: "What does `ref('stg_orders')` give you that a typed table name does not?",
-      options: ["Build order from dependencies and the right schema in each environment", "Faster queries", "Automatic tests", "Encryption of the table"],
+      options: ["Build order from dependencies and the right schema in each environment", "It caches the staging table, so every later model that reads it runs faster", "It tests the table for nulls and duplicates before each use", "It copies the table into your schema so it cannot change"],
       answer: [0], why: "dbt reads the references to build the graph and resolves names per target." },
   interview: [
     { q: "What does dbt add over a folder of SQL scripts?",

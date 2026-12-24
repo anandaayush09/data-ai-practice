@@ -16,7 +16,7 @@ built it anyway over the weekend and showed the manager.`,
       answer: [0], why: "Doing it your way in secret avoids the disagreement and damages trust." },
   ],
   held: { kind: "choice", prompt: "A decision goes against your recommendation. What should you do?",
-      options: ["Say your concern once clearly, then carry it out well and watch the measure you were worried about", "Carry it out half-heartedly", "Keep reopening it in every meeting", "Quietly do your own version"],
+      options: ["Say your concern once clearly, then carry it out well and watch the measure you were worried about", "Carry it out, but make clear to the team that you disagreed, so the outcome is not put down to you", "Raise it again at each review with new arguments until the people deciding see the problem you see", "Carry out the decision, and quietly prepare your own version in case theirs fails as you expect"],
       answer: [0], why: "Disagree openly, then commit, and let evidence reopen it if needed." },
   interview: [
     { q: "Describe a conflict in a team and how you handled it.",

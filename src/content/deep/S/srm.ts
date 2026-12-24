@@ -37,7 +37,7 @@ FROM assigned a LEFT JOIN loads l USING (user_id)
 GROUP BY variant ORDER BY variant` },
   ],
   held: { kind: "choice", prompt: "An SRM appears only for one old browser. The most likely cause is:",
-      options: ["The new version fails on that browser, so those users are not logged", "Those users prefer the control", "Randomisation cannot work on browsers", "The significance level is too strict"],
+      options: ["The new version fails on that browser, so those users are not logged", "Users of that browser prefer the old version and switch back to it", "The random assignment works differently on browsers of that age", "The browser is rare, so its ratio differs from the plan by chance"],
       answer: [0], why: "A segment-specific mismatch points to a technical failure in one version." },
   interview: [
     { q: "Your 50/50 test has 10,000 in control and 9,400 in treatment. What now?",

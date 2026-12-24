@@ -41,7 +41,7 @@ assert guardrail(-2, 0.5, -1) == 'unsure'` },
 assert abs(ctr([(1, 1, 1), (1, 0, 1), (2, 1, 1), (3, 0, 0)]) - 0.75) < 1e-12` },
   ],
   held: { kind: "choice", prompt: "A recommendation change raises clicks 8% while purchases are flat and returns rise. What should you say?",
-      options: ["Clicks were a poor proxy here; judge on purchases net of returns", "Ship it, clicks rose significantly", "Returns are unrelated to recommendations", "Run it until purchases rise"],
+      options: ["Clicks were a poor proxy here; judge on purchases net of returns", "Ship it, since clicks rose significantly and purchases did not fall", "Ship it and track returns separately, as they are a logistics matter", "Keep the test running until purchases also show a significant rise"],
       answer: [0], why: "The proxy moved without the goal, and a guardrail moved the wrong way." },
   interview: [
     { q: "How do you choose the primary metric for a new search ranking?",

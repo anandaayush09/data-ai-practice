@@ -16,7 +16,7 @@ will look good on my resume and the salary is attractive.`,
       answer: [0], why: "Every company offers learning; nothing here shows interest in this one." },
   ],
   held: { kind: "choice", prompt: "You cannot find much about a small company. What is the best approach?",
-      options: ["Be specific about the role and problem, and ask about what you could not find", "Invent a fact that sounds right", "Talk only about yourself", "Say you did not look"],
+      options: ["Be specific about the role and problem, and ask about what you could not find", "Describe what companies of this kind usually do well, as if it were true of this one", "Talk about what you want to learn and where you hope to be in a few years", "Say there was little to find, and ask them to tell you what the company does"],
       answer: [0], why: "Honest specifics plus a good question show preparation." },
   interview: [
     { q: "Why do you want to work here?",

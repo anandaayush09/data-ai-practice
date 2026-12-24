@@ -20,13 +20,17 @@ export interface State {
   /** interview answers rated in daily rounds, keyed date|slot|index */
   rounds: Record<string, { ok: boolean; q: string; updated: number }>;
   projects: Record<string, { done: boolean; updated: number }>;
+  /** the latest readiness-test result for each lesson */
+  tests: Record<string, { ok: boolean; updated: number }>;
+  /** finished readiness tests, keyed by when they started */
+  runs: Record<string, { right: number; total: number; updated: number }>;
 }
 
 const KEY = 'data-ai-practice';
 const empty = (): State => ({
   v: 1,
   settings: { roles: ['da', 'ds', 'ai'], dsType: '', companionUrl: '', theme: 'auto', updated: 0 },
-  marks: {}, cards: {}, drafts: {}, overrides: {}, stories: {}, own: {}, rounds: {}, projects: {},
+  marks: {}, cards: {}, drafts: {}, overrides: {}, stories: {}, own: {}, rounds: {}, projects: {}, tests: {}, runs: {},
 });
 
 function load(): State {
@@ -145,8 +149,13 @@ export function importBackup(text: string) {
     s.own = newer(s.own, b.own);
     s.rounds = newer(s.rounds, b.rounds);
     s.projects = newer(s.projects, b.projects);
+    s.tests = newer(s.tests, b.tests);
+    s.runs = newer(s.runs, b.runs);
     if ((b.settings?.updated ?? 0) > s.settings.updated) s.settings = { ...s.settings, ...b.settings };
   });
 }
 
-export const resetAll = () => update((s) => Object.assign(s, empty()));
+export function resetAll() {
+  try { localStorage.removeItem('data-ai-practice-test'); } catch { /* storage blocked */ }
+  update((s) => Object.assign(s, empty()));
+}

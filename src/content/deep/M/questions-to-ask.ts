@@ -15,7 +15,7 @@ export default d({
       answer: [0], why: "Ask what you could not find out yourself." },
   ],
   held: { kind: "choice", prompt: "The interviewer has already answered all your prepared questions. What is best?",
-      options: ["Ask a follow-up on something they said", "Say you have no questions", "Repeat a question they answered", "Ask about pay"],
+      options: ["Ask a follow-up on something they said", "Say your questions were all answered and thank them", "Ask one of the prepared ones again in other words", "Ask what the pay band and the leave policy are"],
       answer: [0], why: "A follow-up shows you listened." },
   interview: [
     { q: "Do you have any questions for me?",

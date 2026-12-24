@@ -4,6 +4,7 @@ import { Today } from './screens/Today';
 import { Subject, Subjects, OwnConcept } from './screens/Subjects';
 import { Concept } from './screens/Concept';
 import { Round } from './screens/Round';
+import { Test } from './screens/Test';
 import { Stories } from './screens/Stories';
 import { Guides, Projects } from './screens/Projects';
 import { Settings, askLink } from './screens/Settings';
@@ -25,7 +26,7 @@ export function App() {
     else document.documentElement.dataset.theme = settings.theme;
   }, [settings.theme]);
 
-  const current = page === 'c' || page === 'own' ? 'learn' : page === 'round' || !page ? 'today' : page === 'guides' ? 'projects' : page;
+  const current = page === 'c' || page === 'own' ? 'learn' : page === 'round' || page === 'test' || !page ? 'today' : page === 'guides' ? 'projects' : page;
   const concept = page === 'c' ? a : '';
 
   return (
@@ -43,6 +44,7 @@ export function App() {
           : page === 'c' ? <Concept key={a} id={a} tab={b} />
             : page === 'own' ? <OwnConcept id={a} />
               : page === 'round' ? <Round slot={a} />
+                : page === 'test' ? <Test />
                 : page === 'stories' ? <Stories />
                   : page === 'projects' ? <Projects key={a} open={a} />
                     : page === 'guides' ? <Guides key={a} open={a} />

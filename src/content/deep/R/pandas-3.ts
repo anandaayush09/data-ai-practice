@@ -43,7 +43,7 @@ d = pd.DataFrame({'a': ['x', 'y'], 'b': [1, 2], 'c': ['p', 'q']})
 assert text_columns(d) == ['a', 'c']` },
   ],
   held: { kind: "choice", prompt: "A script upgraded to pandas 3 runs without errors but its cleaned column is unchanged in the output. The most likely cause is:",
-      options: ["It assigned through a chain such as df[mask][col] = value", "The CSV is larger now", "Python 3 does not support pandas 3", "The column is numeric"],
+      options: ["It assigned through a chain such as df[mask][col] = value", "It used a string method on a column that now has the new str type", "It relied on a default that changed, so missing values are now kept", "It sorted the frame without assigning the result back to a name"],
       answer: [0], why: "Chained assignment now changes a temporary copy." },
   interview: [
     { q: "How would you upgrade a production job from pandas 2 to 3?",

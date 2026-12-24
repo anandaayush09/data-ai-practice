@@ -29,7 +29,7 @@ FROM deliveries GROUP BY courier`,
 FROM deliveries GROUP BY courier, band ORDER BY band, courier` },
   ],
   held: { kind: "choice", prompt: "A new checkout raises overall conversion, but among users who reached the payment page it looks worse. Why should you not judge by the payment-page split?",
-      options: ["Reaching payment is affected by the change itself, so the two groups there are no longer comparable", "The split has too few columns", "Overall numbers are always correct", "Simpson's paradox cannot happen in experiments"],
+      options: ["Reaching payment is affected by the change itself, so the two groups there are no longer comparable", "The payment-page group is smaller than the whole, so its result is less precise and should be given less weight", "The overall figure uses every user, and a number based on more users is always the correct one to act on", "Simpson’s paradox only arises in observational data, so a split inside an experiment cannot disagree with the total"],
       answer: [0], why: "If the new flow brings more hesitant users to payment, the rate there falls although more people buy." },
   interview: [
     { q: "Explain Simpson's paradox with an example and what you would do.",

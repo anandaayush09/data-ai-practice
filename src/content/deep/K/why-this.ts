@@ -16,7 +16,7 @@ It is fast and scalable. It was a bit expensive, but worth it.`,
       answer: [0], why: "Every reason given would apply to any project." },
   ],
   held: { kind: "choice", prompt: "You never compared your tool with an alternative. What is the best answer?",
-      options: ["Say so, then say what you would compare it with and on which measures", "Describe a comparison you did not run", "Say the alternative is obviously worse", "Change the subject to the results"],
+      options: ["Say so, then say what you would compare it with and on which measures", "Describe how the comparison would most likely have turned out, based on what you know about each option", "Explain that your tool was built for this exact problem, so a comparison would not have told you much", "Point to the strong results you did measure, which show that the alternative was not needed"],
       answer: [0], why: "Honesty plus a method holds up under follow-ups. An invented comparison does not." },
   interview: [
     { q: "Why did you choose this model?",

@@ -16,7 +16,7 @@ a full course on it."`,
       answer: [0], why: "Watching videos is not using a tool." },
   ],
   held: { kind: "choice", prompt: "How do you show that you understood something new, not only read it?",
-      options: ["Built a small working version and explained why it behaves as it does", "Bookmarked the documentation", "Finished the videos at double speed", "Copied an example without changes"],
+      options: ["Built a small working version and explained why it behaves as it does", "Summarised the official documentation in your own notes and shared them with the team", "Finished a well-rated course and can list every topic that it covered, in order", "Got a published example running and can show the same output as the author did"],
       answer: [0], why: "Building and explaining are the checks." },
   interview: [
     { q: "Tell me about a time you had to learn something quickly.",
