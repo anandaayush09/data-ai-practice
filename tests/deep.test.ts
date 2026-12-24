@@ -11,7 +11,7 @@ const byId = new Map(Object.entries(files).map(([path, x]) => {
   return [`${subject}-${file.slice(0, -3)}`, x];
 }));
 /** Subjects whose longer lessons are written. */
-const DONE: string[] = ['Q', 'K', 'M'];
+const DONE: string[] = ['Q', 'K', 'M', 'N'];
 const needed = CONCEPTS.filter((c) => ROLES.some((r) => levelFor(c, [r.id]) >= 3 && depthFor(c, [r.id]) === 'working'));
 const words = (s: string) => (s.match(/[A-Za-z0-9_'’]+/g) ?? []).length;
 
