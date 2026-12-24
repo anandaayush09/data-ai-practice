@@ -6,6 +6,7 @@ import { runPy, runSql, stopPy, stopSql } from '../runtime/client';
 import { loadSheet } from '../runtime/sheet';
 import { checkSheet, ref } from '../runtime/sheetrun';
 import type { Table } from '../runtime/sqlrun';
+import { evaluate, sqlFor, type Filters } from '../runtime/context';
 import { Editor } from './Editor';
 import { inline, Md } from './Md';
 
@@ -196,17 +197,82 @@ function Story({ ex, id }: { ex: Exercise & { kind: 'story' }; id: string }) {
   );
 }
 
+const same = (typed: string, expect: string) => {
+  const number = (s: string) => Number(s.replace(/[,%\s₹$]/g, ''));
+  return Number.isFinite(number(expect)) ? Number.isFinite(number(typed)) && Math.abs(number(typed) - number(expect)) < 0.51 : typed.trim().toLowerCase() === expect.toLowerCase();
+};
+
+function FileTask({ concept, ex, id }: { concept: Entry; ex: Exercise & { kind: 'file' }; id: string }) {
+  const [saved, setSaved] = useDraft(id, '{}');
+  const inputs = JSON.parse(saved) as Record<string, string>;
+  const [wrong, setWrong] = useState<number[] | null>(null);
+  const check = () => {
+    const bad = ex.checks.flatMap((c, i) => (same(inputs[i] ?? '', c.expect) && inputs[i]?.trim() ? [] : [i]));
+    setWrong(bad);
+    record(concept, ex, !bad.length);
+    if (!bad.length) mark(concept.id, (m) => { m.checks.validated = true; });
+  };
+  return (
+    <>
+      <ul>{ex.files.map((f) => <li key={f}><a href={`practice-files/${f}`} download={f}>Download {f}</a></li>)}</ul>
+      {ex.checks.map((c, i) => (
+        <label className="field" key={c.ask}>{c.ask}
+          <input inputMode="decimal" value={inputs[i] ?? ''} onChange={(e) => { setWrong(null); setSaved(JSON.stringify({ ...inputs, [i]: e.target.value })); }} />
+        </label>
+      ))}
+      <div className="row"><button className="primary" onClick={check}>Check my totals</button></div>
+      {wrong && <Result ok={!wrong.length}>
+        <strong>{wrong.length ? 'Not yet' : 'Correct'}</strong>
+        {wrong.map((i) => <p key={i}>Check again: {ex.checks[i].ask}</p>)}
+      </Result>}
+    </>
+  );
+}
+
+function Explore({ ex }: { ex: Exercise & { kind: 'explore' } }) {
+  const [filters, setFilters] = useState<Filters>({});
+  const [at, setAt] = useState(0);
+  const m = ex.measures[at];
+  const { value, included } = evaluate(ex.columns, ex.rows, filters, m);
+  return (
+    <>
+      <div className="row">
+        {ex.slicers.map((col) => (
+          <label className="field" key={col}>Slicer: {col}
+            <select value={filters[col] ?? ''} onChange={(e) => setFilters({ ...filters, [col]: e.target.value })}>
+              <option value="">All</option>
+              {[...new Set(ex.rows.map((r) => r[ex.columns.indexOf(col)]))].map((v) => <option key={v}>{v}</option>)}
+            </select>
+          </label>
+        ))}
+        <label className="field">Measure
+          <select value={at} onChange={(e) => setAt(Number(e.target.value))}>{ex.measures.map((x, i) => <option key={x.name} value={i}>{x.name}</option>)}</select>
+        </label>
+      </div>
+      <pre><code>{m.dax}</code></pre>
+      <p role="status"><strong>{m.name}: {value}{m.share ? '%' : ''}</strong> from {included.filter(Boolean).length} of {ex.rows.length} rows</p>
+      <div className="scroll"><table>
+        <thead><tr>{ex.columns.map((c) => <th key={c}>{c}</th>)}<th>Counted</th></tr></thead>
+        <tbody>{ex.rows.map((r, i) => <tr key={i} className={included[i] ? 'in' : 'out'}>{r.map((v, k) => <td key={k}>{v}</td>)}<td>{included[i] ? 'yes' : 'no'}</td></tr>)}</tbody>
+      </table></div>
+      <details><summary>The same in SQL</summary><pre><code>{sqlFor(ex.columns, filters, m)}</code></pre></details>
+    </>
+  );
+}
+
 export function ExerciseView({ concept, ex, index }: { concept: Entry; ex: Exercise; index: number }) {
   const id = `${concept.id}:${index}`;
   return (
     <section className="exercise">
-      <h3>{'bug' in ex && ex.bug ? 'Find the bug' : ex.kind === 'case' ? 'Case' : ex.kind === 'story' ? 'Your story' : `Exercise ${index + 1}`}</h3>
+      <h3>{'bug' in ex && ex.bug ? 'Find the bug' : ex.kind === 'case' ? 'Case' : ex.kind === 'story' ? 'Your story' : ex.kind === 'file' ? 'Real file task' : ex.kind === 'explore' ? 'Filter context explorer' : `Exercise ${index + 1}`}</h3>
       <Md text={ex.prompt} />
       {ex.kind === 'python' || ex.kind === 'sql' ? <Code concept={concept} ex={ex} id={id} />
         : ex.kind === 'sheet' ? <Sheet concept={concept} ex={ex} id={id} />
           : ex.kind === 'choice' ? <Choice concept={concept} ex={ex} />
             : ex.kind === 'case' ? <Case concept={concept} ex={ex} id={id} />
-              : <Story ex={ex} id={id} />}
+              : ex.kind === 'file' ? <FileTask concept={concept} ex={ex} id={id} />
+                : ex.kind === 'explore' ? <Explore ex={ex} />
+                  : <Story ex={ex} id={id} />}
     </section>
   );
 }

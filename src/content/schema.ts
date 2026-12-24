@@ -11,7 +11,11 @@ export type Exercise =
   | { kind: 'sheet'; prompt: string; data: string[][]; answers: Record<string, { solution: string; expect: string }>; hint?: string }
   | { kind: 'choice'; prompt: string; code?: string; options: string[]; answer: number[]; why: string }
   | { kind: 'case'; prompt: string; steps: { ask: string; model: string }[] }
-  | { kind: 'story'; prompt: string; tips: string[] };
+  | { kind: 'story'; prompt: string; tips: string[] }
+  /** do it in real Excel or Power BI on a downloaded file, then type the results in; sql and pandas let the tests work each one out twice */
+  | { kind: 'file'; prompt: string; files: string[]; checks: { ask: string; expect: string; sql: string; pandas: string }[] }
+  /** the filter context explorer; the last column is the number measures add up */
+  | { kind: 'explore'; prompt: string; columns: string[]; rows: string[][]; slicers: string[]; measures: import('../runtime/context').Measure[] };
 
 export interface Concept {
   title: string;

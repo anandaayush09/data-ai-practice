@@ -7,10 +7,52 @@ import { PGlite } from '@electric-sql/pglite';
 import { vector } from '@electric-sql/pglite-pgvector';
 import init from '@ironcalc/wasm';
 import { CONCEPTS } from '../src/content';
-import type { Depth } from '../src/content/schema';
+import type { Depth, Exercise } from '../src/content/schema';
+import { evaluate, sqlFor } from '../src/runtime/context';
 import { installStubs, runPython } from '../src/runtime/pyrun';
 import { checkSql, query } from '../src/runtime/sqlrun';
 import { checkSheet } from '../src/runtime/sheetrun';
+
+const csv = (name: string) => fs.readFileSync(new URL(`../public/practice-files/${name}`, import.meta.url), 'utf8');
+
+// Every expected total is worked out twice, in SQL and in pandas.
+async function checkFiles(py: PyodideAPI, db: PGlite, ex: Exercise & { kind: 'file' }, at: string) {
+  await db.exec('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
+  await py.loadPackage('pandas');
+  for (const file of ex.files) {
+    const text = csv(file);
+    py.FS.writeFile(file, text);
+    const [head, ...lines] = text.trim().split(/\r?\n/);
+    const table = file.replace('.csv', '').replace(/-/g, '_');
+    const columns = head.split(',');
+    await db.exec(`CREATE TABLE ${table} (${columns.map((c) => `${c} text`).join(', ')})`);
+    const rows = lines.map((l) => `(${l.split(',').map((v) => (v === '' ? 'NULL' : `'${v.replace(/'/g, "''")}'`)).join(',')})`);
+    await db.exec(`INSERT INTO ${table} VALUES ${rows.join(',')}`);
+  }
+  for (const check of ex.checks) {
+    const sql = await db.query<Record<string, unknown>>(check.sql);
+    const fromSql = Number(Object.values(sql.rows[0])[0]);
+    const fromPandas = Number(py.runPython(`import pandas as pd\n${check.pandas}`));
+    expect(fromSql, `${at} SQL: ${check.ask}`).toBeCloseTo(Number(check.expect), 0);
+    expect(fromPandas, `${at} pandas: ${check.ask}`).toBeCloseTo(Number(check.expect), 0);
+  }
+}
+
+// The explorer and the SQL it shows must give the same number for every slicer choice.
+async function checkExplore(db: PGlite, ex: Exercise & { kind: 'explore' }, at: string) {
+  await db.exec('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
+  await db.exec(`CREATE TABLE sales (${ex.columns.map((c, i) => `${c} ${i === ex.columns.length - 1 ? 'numeric' : 'text'}`).join(', ')})`);
+  await db.exec(`INSERT INTO sales VALUES ${ex.rows.map((r) => `(${r.map((v) => `'${v}'`).join(',')})`).join(',')}`);
+  let combos: Record<string, string>[] = [{}];
+  for (const col of ex.slicers) {
+    const values = ['', ...new Set(ex.rows.map((r) => r[ex.columns.indexOf(col)]))];
+    combos = combos.flatMap((f) => values.map((v) => ({ ...f, [col]: v })));
+  }
+  for (const m of ex.measures) for (const f of combos) {
+    const sql = await db.query<{ value: unknown }>(sqlFor(ex.columns, f, m));
+    expect(Number(sql.rows[0]?.value ?? 0), `${at} ${m.name} ${JSON.stringify(f)}`).toBeCloseTo(evaluate(ex.columns, ex.rows, f, m).value, 1);
+  }
+}
 
 export function testSubject(subject: string) {
   const list = CONCEPTS.filter((c) => c.subject === subject);
@@ -20,11 +62,11 @@ export function testSubject(subject: string) {
 
   describe(`subject ${subject}`, () => {
     beforeAll(async () => {
-      if (kinds.has('python')) {
+      if (kinds.has('python') || kinds.has('file')) {
         py = await loadPyodide({ indexURL: fileURLToPath(new URL('../public/runtime/pyodide/', import.meta.url)) });
         installStubs(py);
       }
-      if (kinds.has('sql')) db = new PGlite({ extensions: { vector } });
+      if (kinds.has('sql') || kinds.has('file') || kinds.has('explore')) db = new PGlite({ extensions: { vector } });
       if (kinds.has('sheet')) await init({ module_or_path: fs.readFileSync(new URL('../node_modules/@ironcalc/wasm/wasm_bg.wasm', import.meta.url)) });
     }, 120000);
 
@@ -63,6 +105,8 @@ export function testSubject(subject: string) {
             expect(ex.answer.length && ex.answer.every((a) => a >= 0 && a < ex.options.length), at).toBeTruthy();
             expect(ex.answer.length, `${at} not every option is right`).toBeLessThan(ex.options.length);
           } else if (ex.kind === 'case') expect(ex.steps.length, at).toBeGreaterThan(1);
+          else if (ex.kind === 'file') await checkFiles(py, db, ex, at);
+          else if (ex.kind === 'explore') await checkExplore(db, ex, at);
         }
       }, 60000);
     }

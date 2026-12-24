@@ -78,6 +78,8 @@ th, td { border: var(--rule-hair) solid var(--color-rule); padding: var(--space-
 th { background: var(--color-paper-2); font-weight: 500; }
 .sheet td { min-width: 5.5rem; }
 .sheet td.answer { background: var(--color-accent-soft); }
+tr.in td { background: var(--color-accent-soft); }
+tr.out td { color: var(--color-muted); }
 
 .editor { border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-input); overflow: hidden; background: var(--color-surface); }
 .editor .cm-editor { min-height: 9rem; max-height: 28rem; font-size: var(--text-sm); }

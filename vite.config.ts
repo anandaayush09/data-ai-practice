@@ -24,7 +24,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,data,gz}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,data,gz,csv}'],
         globIgnores: ['runtime/**'],
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
         runtimeCaching: [
@@ -37,5 +37,5 @@ export default defineConfig({
   optimizeDeps: { exclude: ['@electric-sql/pglite', '@electric-sql/pglite-pgvector', 'pyodide', '@ironcalc/wasm'] },
   worker: { format: 'es' },
   build: { chunkSizeWarningLimit: 2000 },
-  test: { testTimeout: 60000 },
+  test: { testTimeout: 60000, include: ['tests/**/*.test.ts'] },
 });

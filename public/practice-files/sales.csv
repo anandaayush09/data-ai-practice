@@ -1,0 +1,323 @@
+order_id,order_date,region,product,qty,amount,status
+1001,2026-06-09,East,Notebook,2,160,paid
+1002,2026-05-18,SOUTH,Tote,5,2000,paid
+1003,2026-03-26,East ,Desk lamp,5,4500,paid
+1004,2026-06-26,West,Tote,2,800,paid
+1005,2026-02-27,West,Backpack,3,3600,paid
+1006,2026-03-06,South,Tote,5,2000,paid
+1007,2026-01-12,South,Tote,2,800,paid
+1008,2026-06-13,East,Pen set,5,750,paid
+1009,2026-03-20,South,Mug,2,500,paid
+1010,2026-01-23,North,Mug,1,250,paid
+1011,2026-01-13,West ,Tote,3,1200,paid
+1012,2026-05-08,North,Mug,1,250,paid
+1013,2026-03-20,North,Desk lamp,2,1800,refunded
+1014,2026-01-26,North ,Backpack,4,4800,refunded
+1015,2026-05-08,East,Tote,2,800,paid
+1016,2026-03-01,NORTH,Desk lamp,1,900,refunded
+1016,2026-03-01,NORTH,Desk lamp,1,900,refunded
+1017,2026-06-28,South,Mug,5,1250,cancelled
+1018,2026-02-12,SOUTH,Backpack,5,6000,paid
+1019,2026-03-06,WEST,Desk lamp,2,1800,refunded
+1020,2026-04-04,West ,Pen set,3,450,paid
+1021,2026-01-19,east,Backpack,3,3600,paid
+1022,2026-02-16,South,Notebook,2,160,paid
+1023,2026-05-24,East ,Notebook,5,,refunded
+1024,2026-05-26,North,Tote,1,400,paid
+1024,2026-05-26,North,Tote,1,400,paid
+1025,2026-06-06,East,Tote,1,400,paid
+1026,2026-05-22,North,Backpack,2,2400,paid
+1027,2026-06-15,East,Notebook,1,80,paid
+1028,2026-04-14,South,Tote,5,,paid
+1028,2026-04-14,South,Tote,5,,paid
+1029,2026-01-07,West,Backpack,5,6000,cancelled
+1030,2026-04-17,South,Desk lamp,2,1800,paid
+1031,2026-04-21,West,Tote,5,2000,cancelled
+1032,2026-03-03,east,Mug,2,500,refunded
+1033,2026-02-23,WEST,Pen set,1,150,refunded
+1034,2026-06-16,East,Backpack,5,6000,paid
+1035,2026-02-26,East ,Tote,5,2000,paid
+1036,2026-01-04,East ,Mug,2,500,paid
+1037,2026-05-05,north,Mug,1,250,paid
+1038,2026-02-21,east,Notebook,5,400,paid
+1039,2026-01-02,East,Tote,4,1600,paid
+1040,2026-05-07,East,Tote,5,2000,paid
+1041,2026-01-26,South ,Desk lamp,3,2700,cancelled
+1042,2026-06-06,North ,Mug,4,1000,paid
+1043,2026-02-27,South,Notebook,5,,refunded
+1044,2026-01-10,North,Tote,3,1200,paid
+1045,2026-05-21,SOUTH,Backpack,3,3600,paid
+1046,2026-05-17,north,Mug,5,1250,paid
+1047,2026-03-14,North,Tote,1,400,paid
+1048,2026-01-02,West,Tote,1,400,cancelled
+1049,2026-06-23,NORTH,Backpack,1,1200,refunded
+1049,2026-06-23,NORTH,Backpack,1,1200,refunded
+1050,2026-05-22,West,Pen set,2,300,cancelled
+1051,2026-06-25,west,Pen set,4,600,paid
+1052,2026-05-08,West,Mug,4,1000,paid
+1053,2026-03-23,North,Desk lamp,5,,paid
+1054,2026-04-24,North,Desk lamp,5,4500,cancelled
+1055,2026-05-15,NORTH,Tote,2,800,paid
+1056,2026-04-16,SOUTH,Pen set,5,750,paid
+1057,2026-01-06,East ,Tote,1,400,paid
+1058,2026-03-04,South,Backpack,1,1200,paid
+1059,2026-03-03,South,Backpack,5,6000,paid
+1060,2026-04-17,South ,Pen set,4,600,cancelled
+1061,2026-05-25,South ,Tote,3,1200,refunded
+1062,2026-06-26,North,Pen set,4,600,paid
+1063,2026-05-17,north,Desk lamp,5,4500,paid
+1064,2026-05-02,WEST,Desk lamp,4,3600,refunded
+1065,2026-04-13,East ,Tote,1,400,cancelled
+1066,2026-04-18,South,Mug,1,250,paid
+1067,2026-06-03,South,Desk lamp,2,1800,paid
+1068,2026-03-18,SOUTH,Backpack,3,3600,paid
+1069,2026-05-28,East,Backpack,4,4800,paid
+1069,2026-05-28,East,Backpack,4,4800,paid
+1070,2026-01-07,South,Mug,4,1000,paid
+1071,2026-05-01,West ,Tote,5,2000,refunded
+1072,2026-06-14,WEST,Notebook,2,160,paid
+1072,2026-06-14,WEST,Notebook,2,160,paid
+1073,2026-04-21,south,Notebook,1,80,paid
+1074,2026-06-28,North ,Notebook,4,320,paid
+1075,2026-03-13,EAST,Desk lamp,5,4500,paid
+1076,2026-06-10,North,Pen set,5,750,paid
+1076,2026-06-10,North,Pen set,5,750,paid
+1077,2026-05-13,East,Tote,2,800,paid
+1078,2026-06-21,east,Notebook,5,400,paid
+1079,2026-01-04,East,Backpack,1,1200,paid
+1080,2026-02-07,East ,Tote,4,1600,cancelled
+1081,2026-03-17,west,Tote,3,1200,paid
+1082,2026-05-27,WEST,Mug,2,500,refunded
+1083,2026-02-14,EAST,Mug,3,750,cancelled
+1083,2026-02-14,EAST,Mug,3,750,cancelled
+1084,2026-05-16,West,Pen set,1,150,paid
+1085,2026-06-26,West,Tote,5,2000,paid
+1086,2026-01-09,South,Backpack,2,2400,paid
+1087,2026-05-02,East,Desk lamp,3,2700,paid
+1088,2026-02-19,West,Notebook,1,80,refunded
+1089,2026-02-13,North,Desk lamp,2,1800,paid
+1090,2026-01-27,EAST,Tote,1,400,paid
+1091,2026-01-07,South,Mug,1,250,paid
+1092,2026-06-05,North ,Tote,3,1200,paid
+1093,2026-05-05,South,Mug,2,500,paid
+1094,2026-05-23,North,Tote,5,2000,paid
+1095,2026-05-12,East,Desk lamp,4,3600,paid
+1095,2026-05-12,East,Desk lamp,4,3600,paid
+1096,2026-03-11,North,Tote,1,400,paid
+1096,2026-03-11,North,Tote,1,400,paid
+1097,2026-04-23,east,Desk lamp,5,4500,paid
+1098,2026-03-01,NORTH,Backpack,1,1200,paid
+1099,2026-01-20,West ,Notebook,5,400,refunded
+1100,2026-01-11,EAST,Tote,3,1200,paid
+1101,2026-03-24,East ,Desk lamp,1,900,paid
+1101,2026-03-24,East ,Desk lamp,1,900,paid
+1102,2026-01-13,south,Pen set,4,600,paid
+1103,2026-03-10,North,Mug,2,500,paid
+1104,2026-06-01,East,Tote,5,2000,paid
+1105,2026-04-10,west,Pen set,3,450,paid
+1106,2026-02-15,East,Notebook,3,240,paid
+1107,2026-03-04,North ,Mug,1,250,paid
+1108,2026-01-18,South,Mug,5,1250,paid
+1109,2026-01-04,East,Mug,5,1250,cancelled
+1110,2026-04-08,South ,Desk lamp,1,900,paid
+1111,2026-06-21,west,Mug,2,500,paid
+1112,2026-04-05,North,Desk lamp,5,4500,paid
+1113,2026-03-25,NORTH,Pen set,4,600,paid
+1113,2026-03-25,NORTH,Pen set,4,600,paid
+1114,2026-03-06,South ,Desk lamp,1,900,paid
+1115,2026-03-06,NORTH,Notebook,5,400,paid
+1116,2026-02-24,South,Notebook,3,240,refunded
+1117,2026-06-18,South ,Backpack,4,4800,paid
+1117,2026-06-18,South ,Backpack,4,4800,paid
+1118,2026-01-14,South,Tote,2,800,paid
+1119,2026-04-17,West,Desk lamp,3,2700,paid
+1120,2026-05-23,North,Desk lamp,4,3600,cancelled
+1121,2026-05-09,NORTH,Notebook,3,240,paid
+1122,2026-01-06,West,Notebook,3,240,paid
+1123,2026-06-24,west,Notebook,3,240,refunded
+1124,2026-06-08,West,Tote,5,2000,paid
+1124,2026-06-08,West,Tote,5,2000,paid
+1125,2026-04-21,east,Pen set,5,750,paid
+1126,2026-03-14,North,Tote,2,800,paid
+1127,2026-04-25,West,Desk lamp,1,900,paid
+1128,2026-04-09,south,Desk lamp,1,900,paid
+1129,2026-06-12,South,Notebook,3,,paid
+1130,2026-03-21,South,Mug,3,750,paid
+1131,2026-02-03,South ,Backpack,3,3600,cancelled
+1132,2026-04-27,South,Mug,5,1250,refunded
+1133,2026-04-11,West,Desk lamp,4,3600,paid
+1134,2026-02-12,EAST,Tote,5,2000,refunded
+1135,2026-03-26,north,Tote,4,1600,refunded
+1136,2026-06-19,EAST,Desk lamp,1,,paid
+1137,2026-04-05,North,Mug,3,750,paid
+1138,2026-04-15,West,Backpack,5,6000,paid
+1139,2026-06-05,West,Tote,5,2000,paid
+1140,2026-05-03,west,Tote,5,2000,paid
+1141,2026-01-14,South,Mug,5,1250,paid
+1142,2026-04-18,West ,Pen set,3,450,paid
+1143,2026-06-06,SOUTH,Mug,2,500,paid
+1143,2026-06-06,SOUTH,Mug,2,500,paid
+1144,2026-03-02,East,Mug,1,250,paid
+1145,2026-03-20,west,Pen set,2,300,paid
+1146,2026-02-11,West ,Backpack,1,1200,paid
+1147,2026-03-06,South,Tote,4,1600,cancelled
+1148,2026-06-17,EAST,Pen set,5,750,paid
+1148,2026-06-17,EAST,Pen set,5,750,paid
+1149,2026-05-14,South,Backpack,5,6000,paid
+1150,2026-01-25,South,Desk lamp,3,2700,paid
+1151,2026-03-05,West ,Backpack,1,1200,paid
+1152,2026-04-17,West,Tote,1,400,refunded
+1153,2026-05-24,West ,Notebook,3,240,paid
+1154,2026-02-12,North,Mug,1,250,paid
+1155,2026-06-10,West,Mug,4,1000,paid
+1156,2026-05-06,SOUTH,Mug,5,1250,paid
+1157,2026-01-02,SOUTH,Pen set,2,300,paid
+1158,2026-02-06,North,Desk lamp,5,4500,paid
+1159,2026-05-21,South,Backpack,4,4800,paid
+1160,2026-01-16,East,Notebook,3,240,paid
+1161,2026-05-15,East,Notebook,5,400,paid
+1162,2026-03-24,East,Pen set,2,300,paid
+1163,2026-02-10,east,Pen set,2,300,paid
+1163,2026-02-10,east,Pen set,2,300,paid
+1164,2026-02-07,North ,Notebook,5,400,cancelled
+1165,2026-05-20,south,Mug,4,1000,cancelled
+1166,2026-03-15,South,Pen set,2,300,paid
+1167,2026-06-07,West ,Backpack,1,1200,refunded
+1168,2026-01-08,North,Backpack,4,4800,paid
+1169,2026-03-01,East,Desk lamp,4,,paid
+1170,2026-02-20,west,Desk lamp,3,2700,paid
+1171,2026-04-20,East ,Backpack,4,4800,paid
+1172,2026-05-26,West,Mug,2,500,paid
+1173,2026-04-03,South,Desk lamp,2,1800,refunded
+1174,2026-02-02,South,Desk lamp,3,2700,paid
+1175,2026-05-11,South,Desk lamp,2,1800,cancelled
+1176,2026-05-10,south,Tote,3,1200,paid
+1177,2026-06-11,West ,Backpack,1,1200,paid
+1178,2026-04-24,East ,Pen set,2,300,paid
+1179,2026-05-06,WEST,Mug,2,500,paid
+1180,2026-04-10,NORTH,Tote,4,1600,paid
+1181,2026-05-23,South,Tote,2,800,paid
+1182,2026-03-18,South,Mug,5,1250,refunded
+1183,2026-02-05,West,Backpack,5,6000,paid
+1184,2026-03-22,WEST,Pen set,5,750,paid
+1185,2026-06-17,North ,Mug,5,1250,paid
+1186,2026-06-25,SOUTH,Mug,5,1250,paid
+1187,2026-04-20,EAST,Mug,3,750,paid
+1188,2026-01-14,South,Tote,5,2000,paid
+1189,2026-01-25,South,Notebook,1,80,paid
+1190,2026-05-18,west,Pen set,5,750,paid
+1191,2026-05-28,East,Desk lamp,5,4500,paid
+1191,2026-05-28,East,Desk lamp,5,4500,paid
+1192,2026-01-12,west,Mug,4,1000,refunded
+1193,2026-02-23,west,Mug,5,1250,paid
+1194,2026-01-04,North,Desk lamp,5,4500,refunded
+1195,2026-05-05,North ,Tote,3,1200,paid
+1196,2026-04-18,SOUTH,Notebook,1,80,paid
+1197,2026-02-13,West,Pen set,5,750,paid
+1198,2026-03-22,East,Backpack,1,1200,refunded
+1199,2026-01-04,north,Mug,2,500,paid
+1199,2026-01-04,north,Mug,2,500,paid
+1200,2026-04-27,North,Tote,4,1600,paid
+1201,2026-01-18,East,Backpack,3,3600,paid
+1201,2026-01-18,East,Backpack,3,3600,paid
+1202,2026-01-09,north,Pen set,2,300,paid
+1203,2026-02-13,WEST,Pen set,3,450,paid
+1204,2026-06-22,South,Notebook,3,240,paid
+1205,2026-02-23,south,Tote,5,2000,paid
+1206,2026-06-25,NORTH,Tote,3,1200,paid
+1207,2026-05-09,North,Desk lamp,4,3600,paid
+1208,2026-04-08,south,Notebook,5,400,refunded
+1209,2026-03-20,west,Desk lamp,4,3600,paid
+1210,2026-02-26,East ,Notebook,1,80,paid
+1210,2026-02-26,East ,Notebook,1,80,paid
+1211,2026-06-08,East,Backpack,4,4800,paid
+1212,2026-06-06,North,Notebook,5,400,paid
+1213,2026-05-01,East,Backpack,1,1200,paid
+1214,2026-06-26,South,Tote,4,1600,cancelled
+1215,2026-01-04,East,Desk lamp,5,4500,cancelled
+1216,2026-02-12,South,Desk lamp,4,3600,cancelled
+1217,2026-02-25,West,Pen set,2,300,paid
+1218,2026-02-03,west,Mug,5,1250,paid
+1219,2026-04-28,west,Desk lamp,4,3600,paid
+1220,2026-02-12,North,Pen set,5,750,paid
+1221,2026-01-01,NORTH,Desk lamp,2,1800,paid
+1222,2026-02-03,South,Backpack,3,,paid
+1223,2026-02-09,SOUTH,Backpack,3,3600,refunded
+1224,2026-03-25,East ,Desk lamp,3,2700,paid
+1225,2026-02-05,North,Tote,1,400,paid
+1226,2026-06-01,WEST,Mug,5,1250,paid
+1227,2026-01-02,South,Desk lamp,1,900,paid
+1228,2026-04-25,West,Pen set,2,300,paid
+1229,2026-04-06,SOUTH,Desk lamp,4,3600,paid
+1230,2026-01-12,East,Notebook,4,320,paid
+1231,2026-04-15,East,Tote,5,2000,refunded
+1232,2026-03-24,East,Notebook,3,240,refunded
+1233,2026-05-12,north,Tote,2,800,paid
+1234,2026-04-08,NORTH,Backpack,1,1200,paid
+1235,2026-05-09,East ,Pen set,1,150,paid
+1236,2026-03-28,West ,Mug,4,1000,paid
+1237,2026-03-03,north,Desk lamp,3,2700,paid
+1238,2026-01-07,North,Pen set,3,450,paid
+1239,2026-02-01,North,Pen set,4,600,refunded
+1240,2026-04-18,East,Notebook,1,80,paid
+1241,2026-01-21,West,Mug,2,500,paid
+1242,2026-02-15,SOUTH,Notebook,3,240,paid
+1243,2026-03-26,WEST,Tote,2,800,paid
+1244,2026-03-15,East,Tote,1,400,paid
+1245,2026-02-28,West,Desk lamp,2,1800,paid
+1246,2026-01-10,east,Notebook,1,80,paid
+1247,2026-02-15,West ,Backpack,2,2400,paid
+1248,2026-04-09,North ,Mug,3,750,paid
+1249,2026-01-13,East,Notebook,2,160,paid
+1250,2026-04-05,East,Tote,1,400,paid
+1251,2026-04-08,South,Notebook,5,400,refunded
+1252,2026-03-10,North,Tote,5,,paid
+1253,2026-03-09,West,Notebook,4,320,paid
+1254,2026-04-22,SOUTH,Tote,5,2000,paid
+1255,2026-02-05,NORTH,Pen set,5,750,cancelled
+1256,2026-05-18,West,Pen set,2,300,paid
+1257,2026-05-23,East,Tote,4,1600,refunded
+1258,2026-03-28,north,Tote,4,1600,paid
+1259,2026-01-15,West,Tote,1,400,paid
+1260,2026-05-19,West ,Tote,4,1600,refunded
+1261,2026-04-21,North,Notebook,3,240,paid
+1262,2026-05-19,north,Backpack,1,1200,cancelled
+1263,2026-06-21,West,Tote,5,2000,paid
+1264,2026-03-06,North,Notebook,2,160,paid
+1265,2026-04-25,East ,Mug,4,1000,cancelled
+1266,2026-05-18,WEST,Desk lamp,4,3600,paid
+1267,2026-06-01,West,Mug,5,1250,paid
+1268,2026-06-10,South ,Backpack,1,1200,paid
+1269,2026-04-24,WEST,Mug,1,,refunded
+1270,2026-03-23,East,Desk lamp,1,900,paid
+1271,2026-04-08,East ,Desk lamp,5,,paid
+1271,2026-04-08,East ,Desk lamp,5,,paid
+1272,2026-03-12,South,Tote,4,1600,cancelled
+1273,2026-04-01,North,Pen set,2,300,paid
+1274,2026-04-06,West,Tote,3,1200,paid
+1275,2026-06-04,East,Notebook,3,240,paid
+1276,2026-03-26,East,Notebook,3,240,paid
+1277,2026-03-01,west,Tote,1,400,paid
+1278,2026-04-09,south,Backpack,3,3600,paid
+1279,2026-06-11,West,Tote,1,400,paid
+1280,2026-03-13,South ,Pen set,2,300,cancelled
+1281,2026-02-05,West,Backpack,2,2400,paid
+1282,2026-01-09,South,Mug,1,250,paid
+1283,2026-02-03,East,Notebook,2,160,paid
+1284,2026-06-15,North ,Tote,2,800,paid
+1285,2026-02-12,EAST,Pen set,2,300,paid
+1286,2026-04-21,North,Tote,1,400,paid
+1287,2026-04-23,SOUTH,Tote,4,1600,refunded
+1288,2026-05-14,South,Notebook,4,320,paid
+1289,2026-02-16,North,Tote,4,1600,cancelled
+1290,2026-01-16,east,Backpack,4,4800,paid
+1291,2026-03-27,East,Backpack,5,,cancelled
+1292,2026-06-01,West,Backpack,4,4800,cancelled
+1293,2026-04-09,West,Pen set,3,450,cancelled
+1294,2026-06-04,West,Tote,4,1600,paid
+1295,2026-03-10,East ,Notebook,5,400,cancelled
+1296,2026-01-02,West ,Desk lamp,3,2700,cancelled
+1297,2026-01-24,South,Desk lamp,3,2700,refunded
+1298,2026-03-01,North,Tote,5,2000,paid
+1299,2026-01-17,EAST,Notebook,2,160,cancelled
+1300,2026-04-04,West,Tote,5,2000,paid
