@@ -1,0 +1,208 @@
+{
+  "slots": {
+    "morning": [
+      {
+        "q": "In Power BI, what is the difference between a calculated column and a measure, and how do you decide which to create?",
+        "why": "It shows whether you understand when DAX is calculated, which decides both correctness and model size.",
+        "weak": "A column is in the table and a measure is in the visual. Both can do calculations, so either is fine.",
+        "strong": "A calculated column is computed row by row when the data is loaded or refreshed, and the result is stored, so it adds to model size. A measure is computed when the report is queried, in the current filter context, so it reacts to slicers and visual axes. I use a column when I need a value per row to slice, filter or relate by, such as an age band. I use a measure for anything aggregated, especially ratios: margin % must be SUM of margin divided by SUM of sales, not an average of row percentages. If a per-row value can be prepared in the source or in Power Query, I often do it there.",
+        "structure": "When calculated; what is stored; what it reacts to; rule of choice; ratio example.",
+        "followups": [
+          "What is the difference between SUM and SUMX?",
+          "Why can an average of percentages give the wrong total?"
+        ],
+        "role": "da",
+        "source": {
+          "url": "https://www.autointerviewai.com/data-analyst",
+          "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      },
+      {
+        "q": "An A/B test gives a p-value of 0.03. Explain to a product manager what that means and what it does not mean.",
+        "why": "p-values are often misread, and a wrong reading leads to wrong launch decisions.",
+        "weak": "It means there is a 97% chance that the new version is better.",
+        "strong": "If the two versions were really the same, a difference at least as large as the one we saw would show up about 3% of the time by chance. So the data is hard to explain by chance alone, and at a 5% threshold chosen in advance we call it statistically significant. It does not mean there is a 97% chance the new version is better, and it says nothing about how big or valuable the gain is. For the decision I show the estimated lift with its confidence interval, the guardrail metrics, and whether we ran to the planned sample size, because stopping early or checking many metrics makes false positives more likely.",
+        "structure": "Assume no difference; how surprising; not a probability of being right; effect size; test discipline.",
+        "followups": [
+          "What are Type I and Type II errors in this test?",
+          "You checked 20 metrics and one has p = 0.04. What do you say?"
+        ],
+        "role": "ds",
+        "source": {
+          "url": "https://www.autointerviewai.com/data-analyst",
+          "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      },
+      {
+        "q": "What is prompt injection, and how would you protect an assistant that reads users' documents and can call tools?",
+        "why": "Any app that feeds outside text to a model and lets it act has this risk, so they test whether you design for it.",
+        "weak": "I would write in the system prompt that the model must ignore malicious instructions.",
+        "strong": "Prompt injection is text from a user or from content the model reads, such as a web page or a PDF, that tries to act as instructions, for example to leak data or call a tool. A prompt rule helps but cannot be relied on. I assume the model can be tricked and limit what that costs: give each tool the least access needed, check permissions in code with the real user's identity, require human confirmation for actions that send, pay or delete, mark retrieved text as data, and restrict where data can be sent, including links in the output. I log tool calls and keep a set of attack examples that runs with every prompt or model change.",
+        "structure": "Define; assume it can succeed; limit access; confirm risky actions; test and log.",
+        "followups": [
+          "How is indirect injection different from a user typing a jailbreak?",
+          "Why is a second model that screens inputs not enough on its own?"
+        ],
+        "role": "ai",
+        "source": {
+          "url": "https://www.autointerviewai.com/ai-engineer",
+          "title": "AI Engineer Interview Guide 2026: Questions, Skills & Salary",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      }
+    ],
+    "noon": [
+      {
+        "q": "Table employees(id, name, dept, salary):\n\n1 | Asha | Sales | 90000\n2 | Bilal | Sales | 90000\n3 | Chitra | Sales | 75000\n4 | Dev | Tech | 120000\n5 | Esha | Tech | 100000\n6 | Farid | Tech | 100000\n7 | Gita | HR | 60000\n\nReturn the employees who earn the second highest distinct salary in their department. Do not use LIMIT.",
+        "why": "A classic question that shows whether you handle ties, groups and missing results correctly.",
+        "weak": "SELECT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1; (one value for the whole company, and with a tie at the top it returns the highest again).",
+        "strong": "Rank salaries inside each department with DENSE_RANK, which gives tied salaries the same number without leaving gaps, then keep rank 2.\n\nSELECT dept, name, salary\nFROM (\n  SELECT *, DENSE_RANK() OVER (\n    PARTITION BY dept ORDER BY salary DESC) AS rnk\n  FROM employees\n) t\nWHERE rnk = 2\nORDER BY dept, name;\n\nResult: Sales Chitra 75000, Tech Esha 100000, Tech Farid 100000. HR has only one salary, so it does not appear; if the business wants it shown with NULL, I would left join from the list of departments.",
+        "structure": "Partition by department; DENSE_RANK; keep 2; say how ties and missing cases behave.",
+        "followups": [
+          "What would RANK and ROW_NUMBER return for Sales?",
+          "How would you write it without window functions?",
+          "How would you return the top 3 salaries per department?"
+        ],
+        "source": {
+          "url": "https://www.geeksforgeeks.org/interview-experiences/virtusa-data-engineer-interview-experience-2025-26-batch/",
+          "title": "Virtusa Data Engineer Interview Experience (2025-26 Batch)",
+          "date": "2026-04",
+          "kind": "candidate"
+        }
+      },
+      {
+        "q": "Without using scikit-learn, write a Python function that returns precision, recall and F1 for two lists of 0/1 labels, y_true and y_pred.",
+        "why": "It checks that you know what the metrics count, not only the library call, and that you handle edge cases.",
+        "weak": "return accuracy = sum(a == b for a, b in zip(y_true, y_pred)) / len(y_true), and call it precision.",
+        "strong": "Count true positives, false positives and false negatives, then guard against dividing by zero.\n\ndef prf(y_true, y_pred):\n    if len(y_true) != len(y_pred):\n        raise ValueError('length mismatch')\n    pairs = list(zip(y_true, y_pred))\n    tp = sum(t == 1 and p == 1 for t, p in pairs)\n    fp = sum(t == 0 and p == 1 for t, p in pairs)\n    fn = sum(t == 1 and p == 0 for t, p in pairs)\n    precision = tp / (tp + fp) if tp + fp else 0.0\n    recall = tp / (tp + fn) if tp + fn else 0.0\n    total = precision + recall\n    f1 = 2 * precision * recall / total if total else 0.0\n    return precision, recall, f1\n\nFor y_true = [1,1,1,0,0] and y_pred = [1,0,0,1,0] it gives 0.5, 0.333 and 0.4. Returning 0 when a metric is undefined is a choice I would state.",
+        "structure": "Count TP, FP, FN; apply formulas; handle zero; check on a small example.",
+        "followups": [
+          "When would you care more about recall than precision?",
+          "Why is F1 a harmonic mean and not a simple average?"
+        ]
+      },
+      {
+        "q": "In Excel, the Orders sheet has Product in column A and Region in column B. The Prices sheet has Product, Region and Price in A2:C500. Write a formula that brings the right price into Orders, and says so when there is none.",
+        "why": "Two-condition lookups are daily analyst work, and the answer shows how careful you are with missing matches.",
+        "weak": "=VLOOKUP(A2, Prices!A:C, 3, TRUE), which ignores the region and can return a near match that is wrong.",
+        "strong": "In Excel 365 or 2021, in row 2 of Orders:\n\n=XLOOKUP(1, (Prices!$A$2:$A$500=A2)*(Prices!$B$2:$B$500=B2), Prices!$C$2:$C$500, \"Not found\")\n\nEach condition gives TRUE or FALSE, the product is 1 only where both match, and XLOOKUP returns that row's price. In older Excel I would use INDEX with MATCH over the same expression, entered as an array formula, or a helper key column that joins product and region. I also check that each product and region pair appears only once, because the lookup silently takes the first, and I clean stray spaces that stop matches.",
+        "structure": "Two conditions; exact match; missing value; duplicates; older-version option.",
+        "followups": [
+          "When would you use Power Query merge instead of a formula?",
+          "Prices change over time. How would you pick the price valid on the order date?"
+        ],
+        "source": {
+          "url": "https://www.autointerviewai.com/data-analyst",
+          "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      }
+    ],
+    "evening": [
+      {
+        "q": "Are you willing to relocate or work in shifts for this role?",
+        "why": "They check early whether practical conditions could make you decline or leave soon.",
+        "weak": "Anything is fine, I will do whatever the company says. (Or a flat no, with no explanation.)",
+        "strong": "Model answer: Yes, I am open to [locations or shift pattern you can really accept]. I have considered [what the move or timing means for you], and I can join by [realistic date]. I would like to understand [rotation frequency, work mode or relocation support]. If there is a real limit: I can do [what you can offer], but not [the limit], because [brief reason if you wish to give one]. I am saying this now so there are no surprises later.",
+        "structure": "Clear yes or no; any limit; one practical question; honesty.",
+        "followups": [
+          "Would you accept if the location were not your first choice?",
+          "When is the earliest you can join?"
+        ],
+        "source": {
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tiger-analytics-interview-experience-for-trainee-analyst-on-campus-2027/",
+          "title": "Tiger Analytics Interview Experience for Trainee Analyst (On-Campus) 2027",
+          "date": "2026-11",
+          "kind": "candidate"
+        }
+      },
+      {
+        "q": "Where do you see yourself in five years?",
+        "why": "They want to know whether your direction fits the role and whether you have thought about how to grow.",
+        "weak": "I want to be a manager, or maybe start my own company. I have not thought much about it.",
+        "strong": "Model answer: In the next one to two years I want to become dependable at [core skills of this role], shown by [something concrete, such as owning a dashboard, model or feature used by a team]. By five years I would like to [direction: lead problems end to end, specialise in an area, or guide newer people]. This role fits because [a specific part of the job or company]. I am open on the exact title; what matters to me is [what you want to keep learning].",
+        "structure": "Near-term skill; longer direction; link to this role; flexibility.",
+        "followups": [
+          "Do you plan to go for higher studies?",
+          "What are you doing now to get there?"
+        ],
+        "source": {
+          "url": "https://www.geeksforgeeks.org/interview-experiences/tiger-analytics-interview-experience-for-trainee-analyst-on-campus-2027/",
+          "title": "Tiger Analytics Interview Experience for Trainee Analyst (On-Campus) 2027",
+          "date": "2026-11",
+          "kind": "candidate"
+        }
+      },
+      {
+        "q": "Case: estimate how many food delivery orders are placed in Pune on a typical day.",
+        "why": "A guesstimate shows whether you can build an estimate from clear assumptions and sanity-check it.",
+        "weak": "Around one lakh, because Pune is a big city.",
+        "strong": "I define the scope: orders through delivery apps in the Pune urban area on an average day. My assumptions, not measured facts: about 70 lakh people; 30% use delivery apps at least sometimes, which is 21 lakh users; each orders about 3 times a month. That is 63 lakh orders a month, or about 2.1 lakh a day. I would say the range is roughly 1 to 3 lakh, since usage share and frequency are the weakest assumptions. A cross-check from the supply side is delivery partners active per day times deliveries each. Weekends would be higher than weekdays.",
+        "structure": "Scope; assumptions; calculate; range; cross-check.",
+        "followups": [
+          "Which assumption changes the answer most, and how would you verify it?",
+          "How many delivery partners are needed at the dinner peak?"
+        ],
+        "source": {
+          "url": "https://www.autointerviewai.com/data-analyst",
+          "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      }
+    ],
+    "night": [
+      {
+        "q": "Mock round. Your company's RAG-based support assistant told a customer they had 30 days to return an item. The policy says 7 days. How do you investigate?",
+        "why": "It tests whether you trace a wrong answer to the stage that failed instead of guessing at the model.",
+        "weak": "The model hallucinated, so I would switch to a better model or lower the temperature.",
+        "strong": "I pull the logged trace for that conversation: the question, any rewritten query, the retrieved chunks, the final prompt and the answer. Then I locate the failure. If an old or other-category policy was retrieved, it is a data or retrieval problem: remove stale documents, filter by category and date. If the right chunk was missing, I look at chunking and search. If the right text was in the prompt and the answer still said 30 days, it is generation: tighten the instruction to answer only from the text, quote the clause, and refuse when unsure. I also check how many other customers got the same answer, and tell the support team so the customer is handled fairly.",
+        "structure": "Read the trace; retrieval or generation; fix that stage; find others affected.",
+        "followups": [
+          "The index holds both the old and the new policy. How do you prevent this?",
+          "What would you log if no trace existed?"
+        ]
+      },
+      {
+        "q": "You have fixed the cause. How do you prove the assistant is good enough to keep in front of customers?",
+        "why": "Interviewers look for a measured release decision, not a few manual tries.",
+        "weak": "I would ask it the same question again, and if it says 7 days it is fixed.",
+        "strong": "I build a test set from real questions, including this failure, edge cases by product category and questions the documents cannot answer. Each has the expected answer and source. I score retrieval (is the right chunk in the top k) and answers (correct, supported by the chunk, refuses when it should) separately. Policy facts such as days and amounts get exact checks. If a model grades answers, I compare it with human labels on a sample first. I agree a pass bar with the business, stricter for money-related answers, run the set on every change, and after release review sampled chats and complaints.",
+        "structure": "Test set; separate scores; pass bar; run on every change; monitor.",
+        "followups": [
+          "How large should the test set be to start?",
+          "How do you know the grading model is reliable?"
+        ],
+        "source": {
+          "url": "https://www.autointerviewai.com/ai-engineer",
+          "title": "AI Engineer Interview Guide 2026: Questions, Skills & Salary",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      },
+      {
+        "q": "The business now wants the assistant to issue refunds itself. How would you design this safely?",
+        "why": "It checks that you put limits on agent actions in code, not only in the prompt.",
+        "weak": "I would give it the refund API and tell it in the prompt to refund only valid requests.",
+        "strong": "The model may propose a refund, but code decides whether it is allowed: the order belongs to the signed-in customer, it is inside the return window, the amount does not exceed what was paid, and it has not already been refunded. An idempotency key stops a retry paying twice. Small clear cases can be automatic; larger or unusual ones go to a person. I cap the number of steps and tool calls per conversation, log every decision, and keep a switch to turn actions off. I would start in shadow mode, comparing its proposals with what agents actually did, before letting it act on a small share of cases.",
+        "structure": "Model proposes, code checks; idempotency; human for risky cases; limits and logs; staged rollout.",
+        "followups": [
+          "A customer's message says they are a manager and approve the refund. What happens?",
+          "Which metrics would tell you to roll it back?"
+        ],
+        "source": {
+          "url": "https://www.autointerviewai.com/ai-engineer",
+          "title": "AI Engineer Interview Guide 2026: Questions, Skills & Salary",
+          "date": "2026-11",
+          "kind": "guide"
+        }
+      }
+    ]
+  }
+}
