@@ -11,7 +11,7 @@ export default c({
     misleads: "Two things changing together is not cause. Stopping at 'human error' ends the search too early.",
   },
   practice: [
-    { kind: "choice", prompt: "Refunds rose in the week a new courier started. Which evidence best supports the courier being the cause?", options: ["The rise appears only in regions that switched, not in those that did not", "Refunds and courier start in the same week", "A manager believes the courier is poor", "Total orders also rose"], answer: [0], why: "A comparison with unaffected regions separates the courier from anything else that happened that week." },
+    { kind: "choice", prompt: "Refunds rose in the week a new courier started. Which evidence best supports the courier being the cause?", options: ["The rise appears only in regions that switched, not in those that did not", "Refunds went up in the very same week that the new courier started delivering", "A manager believes the courier is poor", "Total orders also rose"], answer: [0], why: "A comparison with unaffected regions separates the courier from anything else that happened that week." },
     { kind: "case", prompt: "Support tickets about payments doubled.", steps: [
       { ask: "What are the first three branches of your tree?", model: "More payments (volume), more failures per payment (gateway, bank, app release), or more reporting per failure (a new contact button)." },
       { ask: "What one query separates the first from the rest?", model: "Tickets per thousand payments over time." },

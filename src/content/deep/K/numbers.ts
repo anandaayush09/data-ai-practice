@@ -27,7 +27,7 @@ assert change(0.02, 0.06) == (4.0, 200.0), change(0.02, 0.06)` },
     { kind: "case", prompt: "Take one number from your resume and defend it.", steps: [{"ask": "What exactly does it measure?", "model": "The unit and the rule for counting, in one sentence."}, {"ask": "Against what?", "model": "The old process or a simple baseline, measured the same way."}, {"ask": "On what data?", "model": "Sample size, period and how the cases were chosen."}, {"ask": "What does it not show?", "model": "For example, that it was measured offline, on a small sample, or by you."}] },
     { kind: "choice", prompt: "Find the flaw in this claim.", code: r`"My model reaches 98 percent accuracy, measured on the same
 2,000 records I trained it on."`,
-      options: ["It was scored on the data used to build it, so it says little about new cases", "The sample is called a test set", "It reports a percentage", "It names the model"],
+      options: ["It was scored on the data used to build it, so it says little about new cases", "The data it was measured on is called a test set rather than a validation set", "It reports a percentage", "It names the model"],
       answer: [0], why: "Performance on training data is not evidence of performance in use." },
   ],
   held: { kind: "choice", prompt: "A fraud model is 99 percent accurate, and 1 percent of transactions are fraud. What can you conclude?",

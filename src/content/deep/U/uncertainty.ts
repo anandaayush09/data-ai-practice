@@ -19,7 +19,7 @@ print('range ', round(sims[1000]), 'to', round(sims[9000]))`,
       steps: ["The history shows month-to-month growth that varies a lot.", "Each run draws three past growth rates to imagine the next quarter.", "The middle run gives the estimate to quote.", "The 10th and 90th percentiles give a range that covers most runs; it assumes the future resembles these months."] },
   practice: [
     { kind: "choice", prompt: "A test gives +2% with a 95% interval from -1% to +5%. The clearest summary is:",
-      options: ["Best estimate +2%, but a small loss or a 5% gain are both consistent with the data", "The lift is exactly 2%", "It failed, there is no effect", "95% chance the lift is 2%"],
+      options: ["Best estimate +2%, but a small loss or a 5% gain are both consistent with the data", "The lift is exactly 2%", "It failed, there is no effect", "There is a 95% chance that the true lift is exactly the 2% that was measured"],
       answer: [0], why: "It gives the estimate and the range without overclaiming." },
     { kind: "python", prompt: "Write `say(n)`: round a positive number to 2 significant figures.",
       starter: r`def say(n):
@@ -31,7 +31,7 @@ def say(n):
 assert say(1536) == 1500
 assert say(0.04731) == 0.047` },
     { kind: "choice", prompt: "A director asks for next quarter revenue as one number. What do you do?",
-      options: ["Give the central estimate, the range and the main thing that would change it", "Refuse, forecasts are uncertain", "Give the highest case", "Give six decimals to show care"],
+      options: ["Give the central estimate, the range and the main thing that would change it", "Refuse, because any forecast is uncertain and a single number would mislead", "Give the highest case", "Give six decimals to show care"],
       answer: [0], why: "They can plan with a number and still know the risk." },
   ],
   held: { kind: "python", prompt: "Write `verdict(low, high)` for a change where positive is good: \"likely good\", \"likely bad\" or \"unclear\".",

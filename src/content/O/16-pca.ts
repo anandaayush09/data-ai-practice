@@ -8,7 +8,7 @@ export default c({
     when: "Correlated numeric features, plotting high-dimensional data, removing noise.",
     how: "Scale, fit on training data, keep enough components for the variance you want.",
     misleads: "High variance is not the same as useful for prediction, and components are hard to explain.",
-    code: r`PCA(n_components=0.95).fit(X_train)`,
+    code: r`PCA(n_components=0.95).fit(StandardScaler().fit_transform(X_train))`,
   },
   practice: [
     { kind: "python", packages: ["numpy"], prompt: "Write `explained_ratio(X)`: the share of variance held by each principal component, largest first.",

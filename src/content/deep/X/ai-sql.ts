@@ -13,7 +13,7 @@ export default d({
       steps: ["The assistant query runs and returns 200, which looks reasonable.", "It joins payments, so order 1 is counted once per payment.", "Its `BETWEEN` stops at midnight as 31 March starts, losing that day.", "The checked query has one row per order, filters status and uses a half-open range: 300."] },
   practice: [
     { kind: "choice", prompt: "Which request is most likely to get correct SQL?",
-      options: ["One that gives table grains, keys, the metric definition and the date rule", "One that says \"get March revenue\"", "One that asks for the shortest query", "One that names only the database"],
+      options: ["One that gives table grains, keys, the metric definition and the date rule", "One that says \"get March revenue\"", "One that asks for the shortest possible query that returns an answer", "One that names only the database"],
       answer: [0], why: "The assistant cannot guess your grain or definitions." },
     { kind: "sql", prompt: "An assistant was asked for customers with no orders and wrote this. It returns nothing. Return the `name`s correctly, ordered.", setup: r`CREATE TABLE customers(id int, name text); CREATE TABLE orders(id int, customer_id int); INSERT INTO customers VALUES (1,'Asha'),(2,'Bilal'),(3,'Chitra'); INSERT INTO orders VALUES (10,1),(11,NULL);`, ordered: true, bug: true,
       starter: r`SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) ORDER BY name`,

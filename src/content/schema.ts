@@ -54,6 +54,9 @@ export type Example = { code: string; output: string; steps: string[] } & (
   | { kind: 'text' }
 );
 
+/** What a lesson was compared with, and when. */
+export interface Checked { source: string; url?: string; date: string }
+
 /** The longer part of an important lesson, in src/content/deep/<SUBJECT>/<slug>.ts and loaded when needed. */
 export interface Deep {
   teach: string;
@@ -64,7 +67,7 @@ export interface Deep {
   held: Exercise;
   interview: (Concept['interview'][number] & { followups?: [string, string][] })[];
   /** what the lesson was compared with */
-  checked: { source: string; url?: string; date: string };
+  checked: Checked;
 }
 
 export const d = (deep: Deep) => deep;

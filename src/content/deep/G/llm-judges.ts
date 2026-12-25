@@ -15,7 +15,7 @@ for answer in ('5 days', '2 days', 'soon'):
       steps: ["The judge gets the source and the answer, with one question.", "A fake model stands in so that the parsing can be tested.", "PASS and FAIL map to True and False.", "A chatty reply gives None: no verdict, never an accidental pass."] },
   practice: [
     { kind: "choice", prompt: "Which rubric will give the most consistent verdicts?",
-      options: ["Fail if the reply states a delivery date that is not in the order record; otherwise pass", "Rate the helpfulness from 1 to 10", "Is this a good reply?", "Judge tone, accuracy, length and empathy together"],
+      options: ["Fail if the reply states a delivery date that is not in the order record; otherwise pass", "Rate the helpfulness from 1 to 10", "Is this a good reply?", "Judge the tone, accuracy, length and empathy of the reply together and give it one overall mark"],
       answer: [0], why: "One observable criterion with a clear boundary." },
     { kind: "python", prompt: "Write `parse_verdict(text)`: the reply should be JSON with `verdict` \"pass\" or \"fail\" and a non-empty `reason`. Return `(bool, reason)`, or `None` for anything else.",
       starter: r`import json

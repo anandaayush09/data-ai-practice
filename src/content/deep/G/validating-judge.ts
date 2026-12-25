@@ -14,7 +14,7 @@ print('estimated real pass rate', round((observed + f - 1) / (t + f - 1), 3))`,
       steps: ["This judge passes everything and agrees with people 90% of the time.", "Its true negative rate is zero: it never catches a failure.", "The last line corrects an observed pass rate using measured error rates.", "With t = 0.95 and f = 0.85, an observed 80% means about 81% real."] },
   practice: [
     { kind: "choice", prompt: "A judge has TPR 0.98 and TNR 0.30. What does that mean?",
-      options: ["It rarely rejects good answers but lets most bad ones through", "It rejects almost everything", "It is 98% accurate", "It is ready to ship"],
+      options: ["It rarely rejects good answers but lets most bad ones through", "It rejects almost everything", "It gets 98% of all answers right, so it is accurate enough", "It is ready to ship"],
       answer: [0], why: "Only 30% of real failures are caught." },
     { kind: "python", prompt: "Write `corrected(observed, tpr, tnr)`: the estimated true pass rate, clipped to 0..1, or `None` if `tpr + tnr - 1` is not above 0.",
       starter: r`def corrected(observed, tpr, tnr):

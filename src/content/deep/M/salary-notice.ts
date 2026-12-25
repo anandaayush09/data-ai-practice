@@ -24,7 +24,7 @@ assert likely(1000000, 0, 0.5) == 1000000` },
     { kind: "case", prompt: "Write your own answers before the next call.", steps: [{"ask": "Your range and its sources?", "model": "Two or more sources with dates, for this role, level and city."}, {"ask": "Your notice or joining date, exactly?", "model": "From your contract or college calendar."}, {"ask": "Your one request if the offer is low, and the reason?", "model": "A figure tied to research or a skill they asked for."}] },
     { kind: "choice", prompt: "Find the flaw.", code: r`"I have another offer for much more, so you need to match it
 by tonight."   (There is no other offer.)`,
-      options: ["It rests on an offer that does not exist, which can end the process", "It asks for more", "It is polite", "It mentions a date"],
+      options: ["It rests on an offer that does not exist, which can end the process", "It asks for more money, which a candidate should never do at any stage", "It is polite", "It mentions a date"],
       answer: [0], why: "Invented leverage is dishonest and easy to test." },
   ],
   held: { kind: "choice", prompt: "Offer A: 12 lakh, all fixed. Offer B: 13 lakh, of which 4 lakh is variable and usually half is paid. Which pays more in a likely year?",

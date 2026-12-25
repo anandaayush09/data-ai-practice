@@ -24,7 +24,7 @@ except ValueError as e:
       steps: ["Setup runs before the block and the yielded value is bound to `value`.", "Cleanup runs after a normal block.", "It also runs when the block raises.", "The error still reaches the caller, because nothing swallowed it."] },
   practice: [
     { kind: "choice", prompt: "What happens if `__exit__` returns True?",
-      options: ["The exception raised in the block is suppressed", "The block runs again", "The resource stays open", "Nothing changes"],
+      options: ["The exception raised in the block is suppressed", "The block inside the with statement is run a second time", "The resource stays open", "Nothing changes"],
       answer: [0], why: "Use that only when swallowing the error is intended." },
     { kind: "python", prompt: "Write a context manager `transaction(store)` for a dict: changes made in the block stay, but if it raises, the dict is restored and the error continues.",
       starter: r`from contextlib import contextmanager

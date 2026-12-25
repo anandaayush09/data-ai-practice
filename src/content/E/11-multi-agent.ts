@@ -12,7 +12,7 @@ export default c({
     code: r`results = [research(topic) for topic in plan(question)]
 answer = write(question, results)`,
   },
-  practice: [{ kind: "choice", prompt: "Which are good reasons to split one agent into several?", options: ["Independent sub-tasks can run in parallel with separate context", "Some steps need permissions the others must not have", "Multiple agents are more modern", "Each step needs the full output of the previous one"], answer: [0, 1], why: "Tightly sequential work usually stays better in one agent." }],
+  practice: [{ kind: "choice", prompt: "Which are good reasons to split one agent into several?", options: ["Independent sub-tasks can run in parallel with separate context", "Some steps need permissions the others must not have", "Multiple agents are more modern", "Each step needs the full output and context of the step that came before it"], answer: [0, 1], why: "Tightly sequential work usually stays better in one agent." }],
   interview: [{ q: "Would you use a multi-agent design for a support bot?", weak: "Yes, one agent per department.",
     strong: "Not at first. A router with a few focused prompts and tools handles most support traffic and is easier to evaluate. I would split only if measurements show one prompt cannot cope, or a part needs different permissions.",
     points: ["start simple", "evidence before splitting", "permissions", "cost and handoff loss"] }],

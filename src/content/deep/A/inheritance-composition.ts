@@ -28,7 +28,7 @@ print([c.__name__ for c in Email.__mro__])`,
       steps: ["`Email` fulfils the contract that `Sender` declares.", "`Loud` wraps any sender and changes the message: composition.", "Creating the abstract class itself fails.", "The method resolution order shows where Python looks for a method."] },
   practice: [
     { kind: "choice", prompt: "`class Stack(list)` also lets callers insert in the middle. What does this show?",
-      options: ["Inheritance exposed behaviour the type should not have; holding a list inside is better", "Lists cannot be inherited", "Stacks need abstract classes", "Nothing is wrong"],
+      options: ["Inheritance exposed behaviour the type should not have; holding a list inside is better", "Lists cannot be inherited", "Stacks must always be written as abstract base classes before a list can be used for them", "Nothing is wrong"],
       answer: [0], why: "A stack is not a general list. Composition exposes only push and pop." },
     { kind: "python", prompt: "Write `Pipeline(steps)` holding objects with a `run(x)` method, with its own `run(x)` that applies them in order, and `add(step)` returning a **new** pipeline.",
       starter: r`class Pipeline:

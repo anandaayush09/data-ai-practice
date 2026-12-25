@@ -7,7 +7,7 @@ export default c({
     what: "India's Digital Personal Data Protection Act 2023 and Rules 2025 govern digital personal data: notice, consent, purpose, security and people's rights.",
     why: "Data work uses personal data, and breaking these duties carries large penalties.",
     how: "Collect only what a stated purpose needs, record consent, let people access, correct and erase, protect it, report breaches, and treat anyone under 18 as needing verifiable parental consent.",
-    when: "Before collecting or reusing data about people. The duties are phased: most apply to businesses from about May 2027.",
+    when: "Before collecting or reusing data about people. The duties are phased: most apply to businesses from May 2027. The government has discussed bringing that date forward, so check it before you quote it.",
     misleads: "Removing names is not anonymisation: a few other fields can identify someone. This is a summary, not legal advice; check the current Gazette text.",
   },
   interview: [{ q: "You want to train on customer chats. What do you check?", weak: "The data is ours, so it is fine.",

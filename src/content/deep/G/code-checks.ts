@@ -24,7 +24,7 @@ for reply in ('{"order_id": 101, "items": [0.1, 0.2], "total": 0.3}',
       steps: ["The first reply passes, even though 0.1 + 0.2 is not exactly 0.3, because of the tolerance.", "The second names an order that does not exist and a total that does not add up.", "The third is not JSON, so the other checks are skipped.", "Each failure has a name that can be counted."] },
   practice: [
     { kind: "choice", prompt: "Which is best checked with code rather than a model judge?",
-      options: ["Whether every cited document id was in the retrieved set", "Whether the reply is empathetic", "Whether the advice is wise", "Whether the summary keeps the main point"],
+      options: ["Whether every cited document id was in the retrieved set", "Whether the reply sounds empathetic to a frustrated customer", "Whether the advice is wise", "Whether the summary keeps the main point"],
       answer: [0], why: "It is a set membership test with one right answer." },
     { kind: "python", prompt: "Write `bad_citations(answer, retrieved)`: citations look like `[doc12]`. Return, in order of appearance and without repeats, the ids not in `retrieved`.",
       starter: r`def bad_citations(answer, retrieved):

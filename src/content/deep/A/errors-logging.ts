@@ -27,7 +27,7 @@ except RuntimeError as e:
       steps: ["Only the expected error is caught, around one line.", "Each bad row is logged with its position and value.", "A few bad rows are tolerated and counted.", "Too many make the whole job fail, so it cannot report success with most data missing."] },
   practice: [
     { kind: "choice", prompt: "Which is best when a payment call raises a timeout?",
-      options: ["Retry a few times with growing waits, using the same idempotency key", "Retry forever", "Catch everything and return success", "Ignore it"],
+      options: ["Retry a few times with growing waits, using the same idempotency key", "Retry forever", "Catch every exception, log nothing and report the payment as successful", "Ignore it"],
       answer: [0], why: "The same key stops a repeated charge, and the limit stops endless retries." },
     { kind: "python", prompt: "Write `parse_age(text)` that returns an int from 0 to 120, raising your own `InvalidAge` (a `ValueError`) with the original error chained for non-numbers.",
       starter: r`class InvalidAge(ValueError):

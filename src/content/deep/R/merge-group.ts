@@ -13,7 +13,7 @@ print(m.groupby('city', dropna=False)['amount'].sum().sum(), orders['amount'].su
       steps: ["A left merge keeps all three orders and checks that each customer appears once.", "The indicator shows that one order found no customer.", "By default the grouped totals leave that order out, 100 short of the real total.", "With `dropna=False` the groups reconcile with the original total."] },
   practice: [
     { kind: "choice", prompt: "A product table accidentally has two rows for product P1. What does a left merge from sales do to sales of P1?",
-      options: ["Each appears twice, doubling its total", "The first match is used", "It raises an error by default", "They are dropped"],
+      options: ["Each appears twice, doubling its total", "The first match is used", "It raises an error about duplicate keys", "They are dropped"],
       answer: [0], why: "Every matching pair becomes a row. validate=\"many_to_one\" would raise." },
     { kind: "python", prompt: "Write `share_in_city(df)`: add a column `share`, each row amount divided by its city total, keeping every row.", packages: ["pandas"],
       starter: r`import pandas as pd

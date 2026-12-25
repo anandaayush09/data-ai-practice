@@ -15,7 +15,7 @@ print(len(base))`,
       steps: ["The identifier is computed from model, prompt and settings together.", "Sorting keys means the order of settings does not matter.", "A one-character edit gives a new identifier.", "So does a model change with the same prompt."] },
   practice: [
     { kind: "choice", prompt: "Answers got worse on Tuesday. The prompt, model and retrieval settings can all change. What makes this easy to diagnose?",
-      options: ["A version id for the whole configuration recorded on every trace", "A larger context window", "Editing the prompt in the console", "Logging only errors"],
+      options: ["A version id for the whole configuration recorded on every trace", "A larger context window", "Editing the prompt directly in the console so fixes go live quickly", "Logging only errors"],
       answer: [0], why: "You can see exactly what changed for the answers that got worse." },
     { kind: "python", prompt: "Write `render(template, values)` for `{name}` placeholders: raise `KeyError` for a missing one, and never re-fill placeholders that appear inside the values.", bug: true,
       starter: r`def render(template, values):

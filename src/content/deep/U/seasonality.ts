@@ -13,7 +13,7 @@ print('weekly averages', smooth)`,
       steps: ["Each week has quiet weekdays and busy weekends; the last week is about 10% higher.", "Comparing Monday with the Sunday before shows a large fall that is only the weekday pattern.", "Comparing with the Monday before shows a rise.", "Seven-day totals and averages reveal the real step in the last week."] },
   practice: [
     { kind: "choice", prompt: "December sales are 30% below November. What do you check first?",
-      options: ["How December compared with November in previous years", "Whether December has fewer letters", "Which salesperson left", "The December total for the whole company only"],
+      options: ["How December compared with November in previous years", "Whether December has fewer letters", "Which salesperson left", "Only the December total for the company as a whole"],
       answer: [0], why: "The fall may be the usual pattern." },
     { kind: "sql", prompt: "Return `month, yoy_pct` for 2026: growth against the same month of 2025, one decimal, ordered by month.", setup: r`CREATE TABLE s(year int, month int, sales numeric); INSERT INTO s VALUES (2025,1,100),(2025,2,200),(2025,3,150),(2026,1,110),(2026,2,190),(2026,3,180);`, ordered: true,
       starter: r`SELECT month, sales AS yoy_pct FROM s WHERE year = 2026 ORDER BY month`,

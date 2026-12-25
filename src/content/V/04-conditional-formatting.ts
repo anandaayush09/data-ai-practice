@@ -16,7 +16,7 @@ export default c({
     { kind: "sheet", prompt: "A rule is a formula that returns TRUE or FALSE. Write in E2 and E3 the test for **actual below target** in each row, as you would in the rule.",
       data: [["Branch", "", "Actual", "Target", "Highlight?"], ["Pune", "", "80", "100"], ["Delhi", "", "120", "100"]],
       answers: { E2: { solution: "=$C2<$D2", expect: "TRUE" }, E3: { solution: "=$C3<$D3", expect: "FALSE" } } },
-    { kind: "choice", prompt: "A rule `=$C$2<$D$2` applied to rows 2 to 100 colours every row or none. Why?", options: ["Both the row and column are locked, so every row tests row 2", "Conditional formatting cannot compare two cells", "The rule needs an IF around it"], answer: [0], why: "Lock the column, not the row: `=$C2<$D2`." },
+    { kind: "choice", prompt: "A rule `=$C$2<$D$2` applied to rows 2 to 100 colours every row or none. Why?", options: ["Both the row and column are locked, so every row tests row 2", "Conditional formatting cannot compare one cell with another cell", "The rule needs an IF around it"], answer: [0], why: "Lock the column, not the row: `=$C2<$D2`." },
   ],
   interview: [{ q: "How do you use colour in a report without misleading?", weak: "Green for good and red for bad everywhere.",
     strong: "Colour only the exceptions that need a decision, pair it with a symbol or word so it works without colour, keep one meaning per colour, and state the threshold on the sheet.",

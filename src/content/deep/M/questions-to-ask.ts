@@ -7,11 +7,11 @@ export default d({
       steps: ["It builds on something said in the interview.", "It offers likely causes, showing how you think about the problem.", "It asks what success means, which also tells you what you would be judged on."] },
   practice: [
     { kind: "choice", prompt: "Which question fits a future teammate best?",
-      options: ["How is work reviewed before it reaches users?", "What is your revenue this year?", "How many holidays do you give?", "Did I get the job?"],
+      options: ["How is work reviewed before it reaches users?", "What is your revenue this year?", "How many days of holiday will I get each year?", "Did I get the job?"],
       answer: [0], why: "It is about their daily work and reveals how quality is handled." },
     { kind: "case", prompt: "Write questions for one target company.", steps: [{"ask": "One about success in the role?", "model": "For example, what would make you glad you hired for this in six months."}, {"ask": "One about how quality is checked?", "model": "For example, how do you decide an output is good enough to ship."}, {"ask": "One that could only be asked of them?", "model": "Build it from their product, advert or something said."}] },
     { kind: "choice", prompt: "Find the problem with this question.", code: r`"So, what does your company do?"`,
-      options: ["It is answered on the first page of their site and shows no preparation", "It is too long", "It is polite", "It concerns the product"],
+      options: ["It is answered on the first page of their site and shows no preparation", "It is too long", "It is polite", "It asks about the product, which candidates should leave to the managers"],
       answer: [0], why: "Ask what you could not find out yourself." },
   ],
   held: { kind: "choice", prompt: "The interviewer has already answered all your prepared questions. What is best?",

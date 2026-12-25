@@ -12,7 +12,7 @@ for name, a in arms.items():
       steps: ["The treatment brings far more people to checkout and produces more orders.", "Orders per checkout falls from 0.60 to 0.50.", "Orders per visitor rises from 0.12 to 0.15.", "The change altered who reaches checkout, so the per-visitor metric is the fair one."] },
   practice: [
     { kind: "choice", prompt: "Which is the best guardrail for an experiment that sends more push notifications?",
-      options: ["Share of users who turn notifications off", "Number of notifications sent", "Time the job takes to run", "Total app downloads"],
+      options: ["Share of users who turn notifications off", "Number of push notifications that were sent", "Time the job takes to run", "Total app downloads"],
       answer: [0], why: "It measures the harm the change is likely to cause." },
     { kind: "python", prompt: "Write `guardrail(low, high, worst)` for a metric where higher is better: `(low, high)` is the interval of the change and `worst` is the largest loss allowed, as a negative number. Return \"pass\" if the whole interval is above `worst`, \"fail\" if wholly below, else \"unsure\".",
       starter: r`def guardrail(low, high, worst):

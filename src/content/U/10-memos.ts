@@ -12,7 +12,7 @@ export default c({
   },
   practice: [
     { kind: "story", prompt: "Write a memo of under 120 words: weekly orders fell 8%, only on Android, since Tuesday's release, and crashes at checkout tripled.", tips: ["Put the conclusion and the action in the first sentence", "Give numbers with a comparison", "Say what is not yet known", "End with who does what by when"] },
-    { kind: "choice", prompt: "Which title is best?", options: ["Android checkout crashes since Tuesday cut weekly orders 8%", "Weekly order analysis", "Some observations on the data"], answer: [0], why: "The title alone delivers the finding." },
+    { kind: "choice", prompt: "Which title is best?", options: ["Android checkout crashes since Tuesday cut weekly orders 8%", "Weekly order analysis", "Some observations on the weekly order data and a few possible causes of note"], answer: [0], why: "The title alone delivers the finding." },
   ],
   interview: [{ q: "How do you write up an analysis?", weak: "I document every step in order.",
     strong: "Conclusion and recommendation first, then the evidence a reader needs to trust it, the limits, and the next action with an owner. Method and queries go below or in a link.",

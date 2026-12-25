@@ -25,7 +25,7 @@ export default c({
 assert bh([0.01, 0.02, 0.03, 0.04]) == [True] * 4
 assert bh([0.021, 0.5, 0.02]) == [True, False, True]
 assert bh([0.9]) == [False]` },
-    { kind: "choice", prompt: "A colleague checks a test every morning and stops the first day p < 0.05. What happens?", options: ["The false positive rate is well above 5%", "Nothing, the final p-value is what counts", "The estimated lift at stopping tends to be too high", "Power falls to zero"], answer: [0, 2], why: "Every look is another chance to cross the line by luck." },
+    { kind: "choice", prompt: "A colleague checks a test every morning and stops the first day p < 0.05. What happens?", options: ["The false positive rate is well above 5%", "Nothing, because only the p-value on the day they stop is ever counted", "The estimated lift at stopping tends to be too high", "Power falls to zero"], answer: [0, 2], why: "Every look is another chance to cross the line by luck." },
   ],
   interview: [{ q: "Your experiment shows no overall effect but a significant lift for one segment. What do you say?", weak: "Ship it to that segment.",
     strong: "Treat it as a hypothesis. With many segments some will look significant by chance, unless that segment was named in advance. I would correct for the number of looks, check there is a plausible reason, and confirm with a follow-up test.",

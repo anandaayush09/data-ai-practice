@@ -13,7 +13,7 @@ print('weighted by real mix ', round(weighted, 2))`,
       steps: ["Power users are 20% of customers but 300 of the 500 replies.", "The raw figure counts each reply equally, so it mostly reflects power users.", "Weighting uses each group rate with its true share of customers.", "The figure falls a lot. It is still biased if the casual users who replied differ from the silent ones."] },
   practice: [
     { kind: "choice", prompt: "You study why users churn by surveying users who are currently active. The main problem is:",
-      options: ["Survivorship: those who left are not asked", "The sample is too small", "Surveys cannot measure churn", "Multiple testing"],
+      options: ["Survivorship: those who left are not asked", "The sample is too small", "Surveys are not able to measure anything about churn", "Multiple testing"],
       answer: [0], why: "The people whose behaviour you want to explain are exactly the ones excluded." },
     { kind: "python", prompt: "Write `weighted_rate(sample, population)`. `sample` maps group to `(successes, n)`, `population` maps group to its count. Return `None` if a population group has no sample.",
       starter: r`def weighted_rate(sample, population):
@@ -30,7 +30,7 @@ print('weighted by real mix ', round(weighted, 2))`,
       tests: r`assert abs(weighted_rate({'a': (1, 2), 'b': (9, 10)}, {'a': 800, 'b': 200}) - 0.58) < 1e-12
 assert weighted_rate({'a': (1, 2)}, {'a': 5, 'b': 5}) is None` },
     { kind: "choice", prompt: "A model to predict loan default is trained only on loans the bank approved. Which statement is right?",
-      options: ["It tells little about applicants unlike those approved before, so test on a small random or relaxed-rule group", "It is fine if the training set is very large", "Removing the income column fixes it", "Cross-validation detects the problem"],
+      options: ["It tells little about applicants unlike those approved before, so test on a small random or relaxed-rule group", "It is fine as long as the training set is very large, because with enough approved loans the model learns every kind of applicant", "Removing the income column fixes it", "Cross-validation detects the problem"],
       answer: [0], why: "Cross-validation splits the same filtered data, so it cannot see what the old policy removed." },
   ],
   held: { kind: "python", prompt: "Write `quota(population, n)`: split a stratified sample of size `n` over groups in proportion to their size, giving every group at least one.",

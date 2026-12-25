@@ -25,7 +25,7 @@ print(st.mean(orders), st.median(orders))  # 1986 250`,
       tests: r`assert overall_rate([(1, 2), (90, 100)]) == 91 / 102
 assert overall_rate([]) is None
 assert overall_rate([(0, 0)]) is None`, bug: true },
-    { kind: "choice", prompt: "Delivery times are mostly 2 to 3 days with a few of 30 days. Which summary best tells a customer what to expect, including the bad case?", options: ["Mean only", "Median together with p95", "Maximum only", "Mode only"], answer: [1], why: "The median is the typical order and p95 shows how bad the tail is." },
+    { kind: "choice", prompt: "Delivery times are mostly 2 to 3 days with a few of 30 days. Which summary best tells a customer what to expect, including the bad case?", options: ["Mean of all delivery times", "Median together with p95", "Maximum only", "Mode only"], answer: [1], why: "The median is the typical order and p95 shows how bad the tail is." },
   ],
   interview: [{ q: "When would you report the median instead of the mean?", weak: "When the mean looks wrong.",
     strong: "When the distribution is skewed or has outliers, because the median describes a typical case and is barely moved by extremes. If the business cares about totals, such as revenue per user for forecasting, I report the mean and show the median beside it.",

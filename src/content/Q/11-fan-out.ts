@@ -24,7 +24,7 @@ SELECT SUM(o.amount), SUM(p.paid) FROM orders o LEFT JOIN p ON p.order_id = o.id
 FROM customers c
 JOIN orders o ON o.customer_id = c.id
 JOIN items i ON i.order_id = o.id
-GROUP BY c.city`, options: ["The items join repeats each order once per item, so amounts are counted more than once", "Cancelled and refunded orders are included", "GROUP BY cannot use a column from a joined table", "The join to items is not needed for this question"], answer: [0, 1, 3], why: "Always compare the total with `SELECT SUM(amount) FROM orders WHERE status = 'paid'`." },
+GROUP BY c.city`, options: ["The items join repeats each order once per item, so amounts are counted more than once", "Cancelled and refunded orders are included", "GROUP BY cannot use a column from a joined table, so the city must be copied into orders first", "The join to items is not needed for this question"], answer: [0, 1, 3], why: "Always compare the total with `SELECT SUM(amount) FROM orders WHERE status = 'paid'`." },
   ],
   interview: [{ q: "Your revenue query is higher than finance's number. Why might that be?", weak: "Their number is probably out of date.",
     strong: "I would check for fan-out from a one-to-many join, then filters such as cancelled or refunded orders, date boundaries and time zones, and duplicates in the source. I compare row counts before and after each join and reconcile one small period line by line.",

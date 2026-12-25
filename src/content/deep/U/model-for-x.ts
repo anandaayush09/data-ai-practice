@@ -14,7 +14,7 @@ for cust, ds in orders.items():
       steps: ["The cutoff is the moment the prediction is made.", "Inputs use only orders before it.", "The label looks only at the 60 days after it.", "Keeping the two apart in code is the simplest protection against leakage."] },
   practice: [
     { kind: "choice", prompt: "Which input leaks in a model that predicts loan default at the time of application?",
-      options: ["Number of missed payments on this loan", "Income stated on the application", "Age of the credit history", "Loan amount requested"],
+      options: ["Number of missed payments on this loan", "Income stated on the application", "Age of the credit history", "The loan amount the applicant requested"],
       answer: [0], why: "Missed payments on this loan happen after the decision." },
     { kind: "python", prompt: "Write `label(order_days, cutoff, window)`: 1 if there is no order with `cutoff <= day < cutoff + window`, else 0. Return `None` if the customer had no order before the cutoff.",
       starter: r`def label(order_days, cutoff, window):
@@ -27,7 +27,7 @@ for cust, ds in orders.items():
 assert label([5, 95], 60, 30) == 1
 assert label([80], 60, 30) is None` },
     { kind: "choice", prompt: "A churn model reaches 0.99 AUC in testing. What is the most sensible reaction?",
-      options: ["Look for leakage, especially inputs filled in after customers left", "Deploy immediately", "Add more trees", "Report 99% accuracy to leadership"],
+      options: ["Look for leakage, especially inputs filled in after customers left", "Deploy it immediately, because the test score could hardly be better", "Add more trees", "Report 99% accuracy to leadership"],
       answer: [0], why: "Results far above what is plausible usually mean the answer is in the inputs." },
   ],
   held: { kind: "python", prompt: "Write `worth_contacting(p_leave, p_saved, value, cost)`: true if the expected value kept exceeds the cost.",

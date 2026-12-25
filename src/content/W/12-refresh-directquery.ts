@@ -11,7 +11,7 @@ export default c({
     misleads: "A dashboard looks current while yesterday's refresh failed. Show the data's own latest date and alert on failure. DirectQuery can be slow and puts load on the source.",
   },
   practice: [
-    { kind: "choice", prompt: "Daily reporting over 2 million rows, updated each night. Which mode fits?", options: ["Import with a scheduled refresh", "DirectQuery", "A screenshot sent by email"], answer: [0], why: "Nightly data does not need live queries, and import is much faster to use." },
+    { kind: "choice", prompt: "Daily reporting over 2 million rows, updated each night. Which mode fits?", options: ["Import with a scheduled refresh", "DirectQuery", "A screenshot of the report emailed each morning"], answer: [0], why: "Nightly data does not need live queries, and import is much faster to use." },
   ],
   interview: [{ q: "Import or DirectQuery?", weak: "DirectQuery, because live data is always better.",
     strong: "Import unless there is a reason not to: it is fast and supports everything. DirectQuery when the data must be near real time, is too large to copy, or must stay at the source, accepting slower visuals and load on that database.",

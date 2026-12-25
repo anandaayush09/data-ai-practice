@@ -16,7 +16,7 @@ FROM c ORDER BY cust;`,
       steps: ["The inner query computes recency, frequency and value for each customer.", "Rules are applied top to bottom, so each customer lands in exactly one segment.", "Customer 2 spent the most and has not returned: a win-back target.", "Each label suggests a different action."] },
   practice: [
     { kind: "choice", prompt: "Which segmentation is most useful for a win-back campaign?",
-      options: ["By past value and time since last order", "By first letter of the name", "By browser only", "One segment containing everyone"],
+      options: ["By past value and time since last order", "By first letter of the name", "By browser only", "One single segment that contains every customer"],
       answer: [0], why: "It points at who is worth contacting and when." },
     { kind: "python", prompt: "Write `rfm_segment(recency, frequency, monetary)` with the rules: recency at most 30 and frequency at least 2 is \"loyal\"; else recency at most 30 is \"recent\"; else monetary at least 1000 is \"win back\"; else \"low\".",
       starter: r`def rfm_segment(recency, frequency, monetary):

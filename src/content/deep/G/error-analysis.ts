@@ -13,7 +13,7 @@ print(sorted(count, key=lambda c: -count[c] * severity[c]))`,
       steps: ["Each failed trace has a short category and a severity.", "By count alone, tone comes first.", "Weighted by severity, missed retrieval comes first and the invented date second.", "The ranking decides what to fix next."] },
   practice: [
     { kind: "choice", prompt: "A trace fails: the wrong document was retrieved and the answer then invented a figure. What do you record first?",
-      options: ["The retrieval failure, as the first thing that went wrong", "Only that the answer had a wrong figure", "That the model is bad", "Nothing until it happens twice"],
+      options: ["The retrieval failure, as the first thing that went wrong", "Only that the final answer contained a figure that was wrong", "That the model is bad", "Nothing until it happens twice"],
       answer: [0], why: "Fixing retrieval may remove the downstream error." },
     { kind: "python", prompt: "Write `first_failures(traces)`: each trace is a list of `(step, ok)`. Return a dict counting the first failing step of each failed trace.",
       starter: r`def first_failures(traces):

@@ -12,7 +12,7 @@ print('bh          ', sorted(ps)[:k])`,
       steps: ["Five metrics were tested and four fall below 0.05 with no correction.", "Bonferroni tightens the threshold to 0.01, leaving only the strongest.", "Benjamini-Hochberg compares the i-th smallest p-value with i/5 of 0.05.", "It keeps three here: stricter than nothing, more forgiving than Bonferroni."] },
   practice: [
     { kind: "choice", prompt: "A test has 1 control and 4 variants, each compared with control. What is the Bonferroni threshold for an overall 0.05?",
-      options: ["0.05", "0.0125", "0.01", "0.2"],
+      options: ["0.05", "0.0125", "0.0100", "0.2"],
       answer: [1], why: "There are four comparisons, so 0.05 / 4." },
     { kind: "python", prompt: "Write `family_error(m, alpha=0.05)`: the chance of at least one false positive in `m` independent tests of true nulls.",
       starter: r`def family_error(m, alpha=0.05):

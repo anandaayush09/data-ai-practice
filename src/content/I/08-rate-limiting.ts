@@ -38,5 +38,5 @@ assert [b.allow(100), b.allow(100), b.allow(100)] == [True, True, False]` },
     points: ["shared state", "atomic", "429"] }],
   apply: [["Developer tools", "API quotas."], ["Banking", "Login attempts."], ["Company knowledge search", "Model spend per user."]],
   cards: [["What does a token bucket allow?", "Bursts up to its capacity."], ["Status for too many requests?", "429."]],
-  more: "Designing Data-Intensive Applications.",
+  more: "Stripe engineering blog: scaling your API with rate limiters.",
 });

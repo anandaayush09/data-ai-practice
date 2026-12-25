@@ -16,7 +16,7 @@ FROM c;`,
       steps: ["Pune got the new option between the periods and Delhi did not.", "The inner query finds how much each city changed.", "The effect is the Pune change minus the Delhi change.", "It assumes Pune would otherwise have risen by 10, as Delhi did."] },
   practice: [
     { kind: "choice", prompt: "Which plot best supports a difference-in-differences estimate?",
-      options: ["Both groups over several periods before the launch, moving in parallel", "Only the treated group after the launch", "A pie chart of users per city", "The totals of both groups combined"],
+      options: ["Both groups over several periods before the launch, moving in parallel", "The treated group only, over several periods after the launch date", "A pie chart of users per city", "The totals of both groups combined"],
       answer: [0], why: "Earlier parallel movement makes the key assumption believable." },
     { kind: "python", prompt: "Write `did(data)` where `data` maps `(group, after)` to a list of values, group being `\"treated\"` or `\"control\"` and `after` True or False. Use means.",
       starter: r`def did(data):

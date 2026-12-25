@@ -25,7 +25,7 @@ print(greet.__name__)`,
       steps: ["Decoration happens at definition, bottom one first.", "At call time the outer wrapper runs first.", "The result passes back through both.", "`wraps` keeps the name `greet`."] },
   practice: [
     { kind: "choice", prompt: "A decorated function suddenly returns `None`. What is the likely cause?",
-      options: ["The wrapper does not return the result of the call", "functools.wraps is missing", "The decorator has arguments", "The function is recursive"],
+      options: ["The wrapper does not return the result of the call", "functools.wraps is missing, so the result is discarded", "The decorator has arguments", "The function is recursive"],
       answer: [0], why: "The wrapper must return what the original returned." },
     { kind: "python", prompt: "Write `count_calls`, a decorator that records the number of calls on `wrapper.calls`, keeping the name and result.",
       starter: r`def count_calls(func):

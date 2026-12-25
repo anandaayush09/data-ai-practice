@@ -16,7 +16,7 @@ export default c({
     { kind: "sheet", prompt: "Columns A and B hold products and prices. In **E2** return the price of the product named in D2, showing `not found` if it is missing. Do the same in **E3** for D3.",
       data: [["Product", "Price", "", "Wanted", "Price"], ["Notebook", "80", "", "Tote"], ["Backpack", "1200", "", "Chair"], ["Tote", "400"], ["Mug", "250"]],
       answers: { E2: { solution: '=XLOOKUP(D2,$A$2:$A$5,$B$2:$B$5,"not found")', expect: "400" }, E3: { solution: '=XLOOKUP(D3,$A$2:$A$5,$B$2:$B$5,"not found")', expect: "not found" } } },
-    { kind: "choice", prompt: "`=VLOOKUP(A2, D:F, 3)` returns a price for a product that is not in the list. Why?", options: ["The last argument is missing, so the match is approximate", "VLOOKUP cannot search column D", "The column number should be 2", "Full-column references are not allowed"], answer: [0],
+    { kind: "choice", prompt: "`=VLOOKUP(A2, D:F, 3)` returns a price for a product that is not in the list. Why?", options: ["The last argument is missing, so the match is approximate", "VLOOKUP cannot search column D, since it only ever looks in column A", "The column number should be 2", "Full-column references are not allowed"], answer: [0],
       why: "With the fourth argument left out, VLOOKUP assumes sorted data and returns the nearest smaller key. Pass `FALSE`, or use XLOOKUP, which is exact by default." },
   ],
   interview: [{ q: "Why prefer XLOOKUP or INDEX/MATCH over VLOOKUP?", weak: "XLOOKUP is newer.",

@@ -7,12 +7,12 @@ export default d({
       steps: ["The disagreement is stated without blame.", "The other view is given its real reason.", "A small comparison replaces argument.", "The outcome keeps something from both sides, and the relationship continues."] },
   practice: [
     { kind: "choice", prompt: "Which sentence shows the most maturity?",
-      options: ["Their concern was that users already trusted the old figure, which was fair", "They did not understand statistics", "I explained until they gave up", "We never disagree"],
+      options: ["Their concern was that users already trusted the old figure, which was fair", "They did not understand statistics", "I kept explaining the numbers in different ways until they finally gave up", "We never disagree"],
       answer: [0], why: "It states the other view so they would recognise it." },
     { kind: "case", prompt: "Prepare one disagreement of your own.", steps: [{"ask": "What was it about, in one neutral sentence?", "model": "The choice at stake, not the people."}, {"ask": "What was the other side’s best argument?", "model": "As they would put it."}, {"ask": "What did you do to decide?", "model": "A question, data, a test or an agreed decider."}, {"ask": "How did it end, and how do you work together now?", "model": "The outcome and one sign the relationship held."}] },
     { kind: "choice", prompt: "Find the flaw.", code: r`We disagreed about the model. I knew mine was better, so I
 built it anyway over the weekend and showed the manager.`,
-      options: ["The candidate simply overrode the other person, with no evidence or listening", "It concerns a deadline", "It has an outcome", "It is brief"],
+      options: ["The candidate simply overrode the other person, with no evidence or listening", "It concerns a deadline, which makes the conflict sound smaller than it was to them", "It has an outcome", "It is brief"],
       answer: [0], why: "Doing it your way in secret avoids the disagreement and damages trust." },
   ],
   held: { kind: "choice", prompt: "A decision goes against your recommendation. What should you do?",

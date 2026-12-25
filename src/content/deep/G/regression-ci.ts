@@ -13,7 +13,7 @@ print('ship' if not dropped else 'block')`,
       steps: ["The new version is better on FAQs and worse on refunds.", "The average barely moves, from 0.95 to 0.93.", "The per-category rule sees refunds fall by ten points.", "The release is blocked for a reason a person can read."] },
   practice: [
     { kind: "choice", prompt: "A gate fails one run in five with no change to the system. What should you do?",
-      options: ["Measure the variation and require a pass rate over repeated runs", "Rerun until it passes", "Delete the gate", "Lower every threshold to zero"],
+      options: ["Measure the variation and require a pass rate over repeated runs", "Rerun the gate until it passes once, then record that as the result", "Delete the gate", "Lower every threshold to zero"],
       answer: [0], why: "A flaky gate gets ignored; make it reflect the real variation." },
     { kind: "python", prompt: "Write `pass_rate(run, case, n)`: call `run(case)` n times and return the share that returned True, counting an exception as a failure.",
       starter: r`def pass_rate(run, case, n):

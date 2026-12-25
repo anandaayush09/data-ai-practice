@@ -8,7 +8,7 @@ FROM d ORDER BY area, courier;`,
       steps: ["The suspicion is that the new courier causes late deliveries.", "In the north the new courier is late far more often than the old one.", "In the south the new courier is as punctual as the old one, on a very small sample.", "So the courier alone does not explain it: look at what differs in the north, such as volume per rider or distance."] },
   practice: [
     { kind: "choice", prompt: "Refunds rose the week a new courier started. Which evidence best supports the courier as the cause?",
-      options: ["Refunds rose only on orders that courier carried, in the same areas and hours", "Both happened in the same week", "Staff believe it", "The courier is cheaper"],
+      options: ["Refunds rose only on orders that courier carried, in the same areas and hours", "Both happened in the same week", "Several staff who handle refunds are confident the new courier is to blame", "The courier is cheaper"],
       answer: [0], why: "It compares affected with unaffected orders under the same conditions." },
     { kind: "python", prompt: "Write `drill(rows)` where each row is `(dimension, value, problems, total)`: return the `(dimension, value)` with the highest problem rate among those with at least 100 total.",
       starter: r`def drill(rows):
@@ -20,7 +20,7 @@ FROM d ORDER BY area, courier;`,
       tests: r`rows = [('city', 'A', 50, 1000), ('app', '2.1', 30, 200), ('hour', '3', 4, 5)]
 assert drill(rows) == ('app', '2.1')` },
     { kind: "choice", prompt: "\"The outage happened because an engineer ran the wrong command.\" What is missing from this root cause?",
-      options: ["Why the system allowed one command to cause an outage without a check", "The engineer's name", "The exact time only", "Nothing, it is complete"],
+      options: ["Why the system allowed one command to cause an outage without a check", "The name of the engineer who typed it, so that it does not happen again", "The exact time only", "Nothing, it is complete"],
       answer: [0], why: "Fixing the process prevents the next person doing the same." },
   ],
   held: { kind: "sql", prompt: "Return each `release` with `tickets_per_1000_users` (1 decimal), highest first.", setup: r`CREATE TABLE r(release text, users int, tickets int); INSERT INTO r VALUES ('3.0',20000,60),('3.1',4000,36),('2.9',8000,16);`, ordered: true,

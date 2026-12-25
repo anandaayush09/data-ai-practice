@@ -18,7 +18,7 @@ for x, n in ((0, 20), (2, 20), (200, 2000)):
       steps: ["With 0 successes in 20 the simple interval has no width, which is clearly wrong.", "The Wilson interval still allows a true rate of up to about 16%.", "With 2 of 20 the simple interval dips below zero.", "With 200 of 2,000 the two nearly agree: large samples make the choice matter little."] },
   practice: [
     { kind: "choice", prompt: "A 95% interval for the lift is 0.2 to 0.4 points. You need at least 1 point to justify the cost. What do you conclude?",
-      options: ["There is an effect, but too small to justify the cost", "Ship it, because it is significant", "There is no effect", "Run until the interval includes 1"],
+      options: ["There is an effect, but too small to justify the cost", "Ship it, because the result is statistically significant", "There is no effect", "Run until the interval includes 1"],
       answer: [0], why: "The whole range is above zero and below the threshold that matters." },
     { kind: "python", prompt: "Write `diff_ci(x1, n1, x2, n2)`: the 95% interval for `p2 - p1` using the unpooled standard error. Return `(low, high)`.",
       starter: r`def diff_ci(x1, n1, x2, n2):

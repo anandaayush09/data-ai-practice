@@ -7,7 +7,7 @@ export default d({
       steps: ["Each claim is separated: a number, a source and a cause.", "The number is recomputed from the system of record and the gap explained.", "The source is opened and compared with what it was cited for.", "The causal claim is reduced to what the evidence supports, with what was not checked."] },
   practice: [
     { kind: "choice", prompt: "Which is an independent check of a total an assistant produced?",
-      options: ["Recompute it from the source system with your own query", "Ask the assistant to confirm it", "Run the same prompt again", "Check the sentence has no spelling errors"],
+      options: ["Recompute it from the source system with your own query", "Ask the assistant to confirm it", "Run the same prompt again", "Check that the sentence stating the total has no spelling errors"],
       answer: [0], why: "The check must not rely on the thing being checked." },
     { kind: "python", prompt: "Write `check(cases, answer)`: `cases` is a list of `(question, expected)`; return the questions where `answer(question)` differs by more than 0.01 or raises an error.",
       starter: r`def check(cases, answer):

@@ -16,7 +16,7 @@ print('total', round(total, 4), 'vs five separate calls', round(5 * call(2000, 3
       steps: ["Each agent step sends the whole history again.", "The reply and a tool result of 1,500 tokens are added after every step.", "Input grows from 2,000 to over 9,000 tokens in five steps.", "The run costs about twice as much as five independent calls."] },
   practice: [
     { kind: "choice", prompt: "An agent's cost per task doubled with no change in traffic. What is the most useful first look?",
-      options: ["Tokens and number of steps per task, by version", "The office internet bill", "Total users registered", "The colour of the dashboard"],
+      options: ["Tokens and number of steps per task, by version", "The office internet bill", "The total number of users who have ever registered", "The colour of the dashboard"],
       answer: [0], why: "Longer context or more steps explain most jumps." },
     { kind: "python", prompt: "Write `cost_per_success(tasks)`: each task is `(cost, succeeded)`. Return total cost divided by successes, or `None` if there are none.", bug: true,
       starter: r`def cost_per_success(tasks):

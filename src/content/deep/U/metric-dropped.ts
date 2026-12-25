@@ -12,7 +12,7 @@ FROM w GROUP BY platform ORDER BY platform;`,
       steps: ["Orders fell from 180 to 140 across the two weeks.", "Visitors barely moved on either platform, so traffic is not the cause.", "Conversion held on iOS and collapsed on Android.", "The next step is to look for what changed on Android that week, such as a release."] },
   practice: [
     { kind: "choice", prompt: "The first thing to check when a dashboard shows a 40% drop overnight is:",
-      options: ["Whether the data loaded completely and the definition is unchanged", "Competitor prices", "The marketing plan", "Customer sentiment"],
+      options: ["Whether the data loaded completely and the definition is unchanged", "Competitor prices", "The marketing plan", "Customer sentiment on social media over the last few days or so"],
       answer: [0], why: "Sudden huge drops are very often pipeline problems, and this check is cheap." },
     { kind: "python", prompt: "Write `contribution(before, after)`: each is a dict of segment to orders. Return segments with their change, largest fall first.",
       starter: r`def contribution(before, after):

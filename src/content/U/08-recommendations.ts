@@ -11,7 +11,7 @@ export default c({
     misleads: "A confident action built on a correlation can spend money on nothing. Ignoring the cost makes any improvement look worthwhile.",
   },
   practice: [
-    { kind: "choice", prompt: "Which is the best recommendation?", options: ["Show delivery fees on the product page for a two-week test on 20% of users; expect fewer checkout exits; review on the 15th", "Improve the checkout experience", "Users dislike fees", "Collect more data"], answer: [0], why: "It names the action, scale, expected effect and review date." },
+    { kind: "choice", prompt: "Which is the best recommendation?", options: ["Show delivery fees on the product page for a two-week test on 20% of users; expect fewer checkout exits; review on the 15th", "Improve the checkout experience", "Users dislike delivery fees, so the team should think carefully about how checkout makes them feel and discuss it at the next review", "Collect more data"], answer: [0], why: "It names the action, scale, expected effect and review date." },
     { kind: "case", prompt: "Analysis: customers who use the wishlist buy twice as much.", steps: [
       { ask: "Should the company push everyone to use the wishlist?", model: "Not yet. Keen buyers may simply use wishlists more. That is correlation." },
       { ask: "What do you recommend instead?", model: "A randomised prompt to use the wishlist for half of new users, measuring purchases over 30 days, before investing further." },

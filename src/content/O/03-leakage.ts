@@ -15,7 +15,7 @@ X = StandardScaler().fit_transform(X)
 make_pipeline(StandardScaler(), LogisticRegression())`,
   },
   practice: [
-    { kind: "choice", prompt: "Predicting at sign-up whether a user will become a paying customer. Which features leak?", options: ["Number of invoices issued to the user", "Days until first payment", "Sign-up channel", "Device used to sign up"], answer: [0, 1], why: "Invoices and payments only exist after the outcome begins." },
+    { kind: "choice", prompt: "Predicting at sign-up whether a user will become a paying customer. Which features leak?", options: ["Number of invoices issued to the user", "Days until first payment", "The channel through which the user signed up", "Device used to sign up"], answer: [0, 1], why: "Invoices and payments only exist after the outcome begins." },
     { kind: "python", packages: ["scikit-learn", "numpy"], prompt: "Pure noise should score about 0.5. Write `honest_score(X, y)` that selects the 20 best features **inside** each fold and returns mean 5-fold accuracy of logistic regression.",
       starter: r`from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.linear_model import LogisticRegression

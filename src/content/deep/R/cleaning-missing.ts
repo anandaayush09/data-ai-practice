@@ -16,7 +16,7 @@ print(df.to_string(index=False))`,
       steps: ["Text is standardised first and amounts are converted; `n/a` becomes missing.", "The count shows one missing city and one missing amount before anything is filled.", "Only after standardising do the two Pune rows count as duplicates.", "The flag records which amount was filled in."] },
   practice: [
     { kind: "choice", prompt: "Income is blank mostly for high earners. You fill blanks with the median. What happens?",
-      options: ["Average income is understated and the spread is narrowed", "Nothing, the median is robust", "Average income is overstated", "Only the mode changes"],
+      options: ["Average income is understated and the spread is narrowed", "Nothing changes, because the median is robust to outliers", "Average income is overstated", "Only the mode changes"],
       answer: [0], why: "The missing values were high, and they are replaced with a middle value." },
     { kind: "python", prompt: "Write `latest_per_order(df)`: one row per `order_id`, the one with the latest `updated`, ordered by `order_id`.", packages: ["pandas"],
       starter: r`import pandas as pd

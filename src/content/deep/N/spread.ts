@@ -12,7 +12,7 @@ for name, v in (('A', a), ('B', b)):
       steps: ["Both teams have a mean of 3 days.", "Team A never varies, so both measures of spread are zero.", "Team B has a standard deviation above 2, driven partly by the 7.", "Its interquartile range describes only the middle half, so it is less affected by that 7."] },
   practice: [
     { kind: "choice", prompt: "Every delivery takes one extra day after a warehouse move. What changes?",
-      options: ["The mean rises; the standard deviation stays the same", "Both rise", "Only the standard deviation rises", "Neither changes"],
+      options: ["The mean rises; the standard deviation stays the same", "Both the mean and the standard deviation go up by one day", "Only the standard deviation rises", "Neither changes"],
       answer: [0], why: "Adding the same amount to every value moves the centre but not the distances between values." },
     { kind: "python", prompt: "Write `sample_sd(values)` without using `statistics`. Return `None` for fewer than two values.",
       starter: r`def sample_sd(values):

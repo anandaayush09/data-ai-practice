@@ -31,7 +31,7 @@ for xs, ys in (([1, 2, 3, 4], [3, 5, 7, 9]), ([1, 2, 4, 7, 9], [2, 3, 3, 8, 8]))
 const       210.0      35.0   0.000
 ads_seen      4.2       0.9   0.000
 tenure_m      1.1       1.3   0.398
-R-squared: 0.18`, options: ["Customers who saw one more ad spent about 4.2 more, holding tenure fixed", "Showing one more ad will raise spend by 4.2", "The data does not show a clear link between tenure and spend", "Most of the variation in spend is unexplained"], answer: [0, 2, 3], why: "Observational data: ads may be shown to people who already spend more." },
+R-squared: 0.18`, options: ["Customers who saw one more ad spent about 4.2 more, holding tenure fixed", "Showing every customer one more ad is certain to raise their monthly spend by 4.2", "The data does not show a clear link between tenure and spend", "Most of the variation in spend is unexplained"], answer: [0, 2, 3], why: "Observational data: ads may be shown to people who already spend more." },
   ],
   interview: [{ q: "What does a coefficient mean in logistic regression?", weak: "How much the probability goes up.",
     strong: "It is the change in the log-odds for a one-unit increase, with other inputs fixed. Exponentiating gives an odds ratio. The change in probability is not constant: it depends on where on the curve you start.",

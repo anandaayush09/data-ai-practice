@@ -7,12 +7,12 @@ export default d({
       steps: ["The symptom has a size and a place.", "Each check narrows the search: by day, then by row count.", "The cause is a mechanism: two jobs overlapped and nothing prevented a second copy.", "The fix, the prevention and informing users are all there."] },
   practice: [
     { kind: "choice", prompt: "Which is a root cause?",
-      options: ["The load job could insert the same order twice and no constraint rejected it", "There was a bug", "The numbers were wrong", "Someone was careless"],
+      options: ["The load job could insert the same order twice and no constraint rejected it", "There was a bug", "The numbers were wrong", "Someone on the team was careless and did not check their work before loading"],
       answer: [0], why: "It names a mechanism that can be fixed and tested." },
     { kind: "case", prompt: "Rebuild one failure from your own work.", steps: [{"ask": "What was the first sign, and who saw it?", "model": "A concrete observation with a number or message."}, {"ask": "What did you check, in what order?", "model": "Two or three checks and what each ruled out."}, {"ask": "What was the cause?", "model": "One mechanism you could explain on a whiteboard."}, {"ask": "What now prevents it?", "model": "A test, constraint, alert or review step, and whether it has ever fired."}] },
     { kind: "choice", prompt: "Find the flaw in this account.", code: r`The pipeline started failing before a deadline. I restarted it
 a few times and it worked. After that there was no problem.`,
-      options: ["There is no cause, so the fix cannot be shown to address anything", "It mentions a deadline", "It says \"I\"", "It is about a data problem"],
+      options: ["There is no cause, so the fix cannot be shown to address anything", "It mentions a deadline", "It says \"I\"", "It is about a data problem, which interviewers tend to find dull"],
       answer: [0], why: "Restarting hid the symptom. Without a cause it will return." },
   ],
   held: { kind: "choice", prompt: "A review finds that a failure happened because a colleague ran a script against the wrong database. Which action item is best?",

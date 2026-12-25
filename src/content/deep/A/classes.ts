@@ -29,7 +29,7 @@ print(Point(1), Point(1) == Point(1))`,
       steps: ["Each cart has its own `items` because it is set on `self`.", "`shared` lives on the class, so `b` sees what `a` appended.", "`with_item` is a second constructor.", "The dataclass writes a readable form and value equality for free."] },
   practice: [
     { kind: "choice", prompt: "Which is the right use of a class method?",
-      options: ["An alternative constructor such as `User.from_row(row)`", "A method that reads `self.name`", "Any function you want to hide", "Running code at import"],
+      options: ["An alternative constructor such as `User.from_row(row)`", "A method that reads `self.name`", "Any helper function you would like to hide from other modules", "Running code at import"],
       answer: [0], why: "It receives the class, so it can build instances, including of subclasses." },
     { kind: "python", prompt: "Write a class `Counter` with `add(key)`, `get(key)` (0 if unseen) and a class method `from_list(keys)`.",
       starter: r`class Counter:

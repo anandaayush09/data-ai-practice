@@ -20,7 +20,7 @@ print(order)`,
       steps: ["Both calls start before either finishes.", "The fast one ends first.", "The result list still follows the order the calls were given.", "Total time is about the longest wait, not the sum."] },
   practice: [
     { kind: "choice", prompt: "Inside an async function you call `time.sleep(2)`. What is the effect?",
-      options: ["The whole event loop stops for 2 seconds", "Only this coroutine pauses", "It is converted to an async sleep", "It raises an error"],
+      options: ["The whole event loop stops for 2 seconds", "Only this coroutine pauses while the others carry on", "It is converted to an async sleep", "It raises an error"],
       answer: [0], why: "A blocking call never hands control back. Use await asyncio.sleep." },
     { kind: "python", prompt: "Write `async first_ok(jobs)`: run the no-argument async functions one at a time and return the first result that does not raise; `None` if all fail.",
       starter: r`async def first_ok(jobs):

@@ -7,12 +7,12 @@ export default d({
       steps: ["The first sentence names the task and why it appeals, with evidence.", "The second shows real research and draws a conclusion from it.", "The third offers something and admits there is more to learn."] },
   practice: [
     { kind: "choice", prompt: "Which answer passes the swap test?",
-      options: ["Your advert says analysts present directly to store managers, and I want to be close to the people who act on my work", "You are a leading company with great culture", "I want to grow my career in a dynamic environment", "I am interested in data"],
+      options: ["Your advert says analysts present directly to store managers, and I want to be close to the people who act on my work", "You are a leading company with great culture", "I want to grow my career in a dynamic environment where I can learn from talented people and take on new challenges", "I am interested in data"],
       answer: [0], why: "It refers to something particular to this role." },
     { kind: "case", prompt: "Prepare for one real company.", steps: [{"ask": "One task from the advert you want to do, and why?", "model": "A concrete task and a reason rooted in something you have done."}, {"ask": "One specific observation about the company?", "model": "From their product, advert or writing. Say what you infer from it."}, {"ask": "What do you bring, with one proof?", "model": "A skill the advert asks for and a short example with an effect."}] },
     { kind: "choice", prompt: "Find the flaw.", code: r`I want to join because it is a great place to learn, the brand
 will look good on my resume and the salary is attractive.`,
-      options: ["It is about what the candidate receives and names nothing about this job", "It is polite", "It mentions learning", "It is short"],
+      options: ["It is about what the candidate receives and names nothing about this job", "It is polite", "It mentions wanting to learn, which suggests the candidate is not ready", "It is short"],
       answer: [0], why: "Every company offers learning; nothing here shows interest in this one." },
   ],
   held: { kind: "choice", prompt: "You cannot find much about a small company. What is the best approach?",

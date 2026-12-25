@@ -11,7 +11,7 @@ export default c({
     misleads: "Passing checks does not prove the assumptions; it only fails to disprove them.",
   },
   practice: [
-    { kind: "choice", prompt: "You replace the treatment with random noise and still get a large effect. What does it mean?", options: ["Something is wrong with the method or data", "The effect is very strong", "Nothing, this is expected"], answer: [0], why: "A placebo treatment should show no effect." },
+    { kind: "choice", prompt: "You replace the treatment with random noise and still get a large effect. What does it mean?", options: ["Something is wrong with the method or data", "The real effect is very strong and safe to report", "Nothing, this is expected"], answer: [0], why: "A placebo treatment should show no effect." },
   ],
   interview: [{ q: "How do you defend a causal estimate from observational data?", weak: "The p-value is small.",
     strong: "I state the assumptions, show balance and overlap, run placebo and negative-control checks, try a second method, and say how large a hidden confounder would have to be to erase the effect.",

@@ -19,7 +19,7 @@ HAVING o.amount IS DISTINCT FROM SUM(p.paid);`,
     starter: `SELECT o.id, o.amount, p.paid FROM orders o JOIN payments p ON p.order_id=o.id WHERE o.status='paid' AND o.amount <> p.paid`,
     solution: `SELECT o.id, o.amount, SUM(p.paid) FROM orders o LEFT JOIN payments p ON p.order_id=o.id
 WHERE o.status='paid' GROUP BY o.id, o.amount HAVING o.amount IS DISTINCT FROM SUM(p.paid)`, bug: true },
-    { kind: "choice", prompt: "You are asked to verify an AI-written query for last month's revenue. Which checks matter?", options: ["Row count before and after each join", "That the join keys are the right ones and unique where expected", "Status filters and the first and last day included", "That the query is formatted nicely"], answer: [0, 1, 2], why: "Then confirm the headline figure with a simple independent query." }],
+    { kind: "choice", prompt: "You are asked to verify an AI-written query for last month's revenue. Which checks matter?", options: ["Row count before and after each join", "That the join keys are the right ones and unique where expected", "Status filters and the first and last day included", "That the query is neatly formatted and every keyword is written in capitals"], answer: [0, 1, 2], why: "Then confirm the headline figure with a simple independent query." }],
   interview: [{ q: "How do you know your number is right?", weak: "The query ran without errors.",
     strong: "I check it a second way: totals against a trusted source, row counts through each step, a few records traced by hand and edge dates. I say what remains unverified and which decision the number supports.",
     points: ["independent check", "counts and samples", "boundaries", "state limits"] }],

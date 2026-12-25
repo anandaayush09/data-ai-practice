@@ -7,13 +7,13 @@ export default d({
       steps: ["Situation and task in one sentence.", "The mistake is named exactly, in the first person.", "Action: told the group, fixed it, presented the honest figure.", "Result and learning, with a later case where it helped."] },
   practice: [
     { kind: "choice", prompt: "Which is the best failure to talk about?",
-      options: ["A wrong figure you shared, corrected and then built a check for", "Working too hard on a project", "A time the whole team let you down", "A mistake you hid successfully"],
+      options: ["A wrong figure you shared, corrected and then built a check for", "Working too hard on a project", "A time the whole team let you down although you did your part", "A mistake you hid successfully"],
       answer: [0], why: "It is real, yours and leads to a change." },
     { kind: "case", prompt: "Prepare one of your own.", steps: [{"ask": "Situation and your responsibility, in two sentences?", "model": "Enough to understand the stakes, no history."}, {"ask": "The mistake, in one plain sentence?", "model": "\"I did / did not ...\" with no passive voice."}, {"ask": "What did you do once you noticed, and who did you tell?", "model": "Two or three concrete actions."}, {"ask": "What changed, and where has it helped since?", "model": "A check or habit, and one later example."}] },
     { kind: "choice", prompt: "Find the flaw.", code: r`The project was late because my teammates did not send their
 parts on time. I finished mine. In future I would choose a
 better team.`,
-      options: ["It moves the mistake onto others and shows no change", "It mentions a deadline", "It is told in the past tense", "It names a team project"],
+      options: ["It moves the mistake onto others and shows no change", "It mentions a deadline", "It is told in the past tense", "It names a team project instead of a solo piece of work"],
       answer: [0], why: "No ownership and no learning, the two things being tested." },
   ],
   held: { kind: "choice", prompt: "In STAR, where should most of your time go?",

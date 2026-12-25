@@ -7,13 +7,13 @@ export default d({
       steps: ["Present: field and focus in one sentence.", "Proof: one piece of work, its effect, and a detail that shows care.", "Link: what was enjoyable about it.", "End: the requirement from the advert and the wish to do it."] },
   practice: [
     { kind: "choice", prompt: "Which first sentence is strongest for a data role?",
-      options: ["I work mostly with SQL and Python, and last year I turned a day-long report into one that runs on demand", "I was born in a small town and did my schooling there", "I am hardworking, sincere and a quick learner", "You can see everything on my resume"],
+      options: ["I work mostly with SQL and Python, and last year I turned a day-long report into one that runs on demand", "I was born in a small town and did my schooling there", "I am a hardworking, sincere and quick learner who is passionate about data and always gives one hundred per cent", "You can see everything on my resume"],
       answer: [0], why: "It gives focus and proof at once." },
     { kind: "case", prompt: "Draft your own for one real advert.", steps: [{"ask": "Which three things does the advert ask for most?", "model": "Note its own words. Pick the three it repeats or puts first."}, {"ask": "Which one or two pieces of your work show them?", "model": "Real work, each with an effect you can explain."}, {"ask": "Say it aloud in under ninety seconds, ending on the role.", "model": "Now, proof, next. Time it twice and cut the slower parts."}] },
     { kind: "choice", prompt: "Find the main flaw in this introduction.", code: r`I am a passionate and dedicated person. I know Python, SQL,
 Excel, Power BI, TensorFlow and Docker. I love challenges and
 I am looking for a good opportunity to grow.`,
-      options: ["It lists traits and tools and offers no evidence or link to the job", "It is under ninety seconds", "It mentions a degree", "It starts in the present"],
+      options: ["It lists traits and tools and offers no evidence or link to the job", "It is under ninety seconds", "It mentions a degree", "It starts with what the candidate does now, not with their schooling"],
       answer: [0], why: "Claims such as \"passionate\" cannot be checked, and nothing ties them to the role." },
   ],
   held: { kind: "choice", prompt: "You are applying for an AI engineering role after mostly analyst work. What should the introduction lead with?",

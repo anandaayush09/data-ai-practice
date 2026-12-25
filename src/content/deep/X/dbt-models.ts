@@ -14,7 +14,7 @@ SELECT order_id, status, amount FROM orders_mart ORDER BY order_id;`,
       steps: ["The staging logic renames, lower-cases and converts paise to rupees.", "The filter looks back one extra day, to catch rows that arrive late.", "`ON CONFLICT` plays the part of `unique_key`: order 1 is updated, not duplicated.", "Running it again would leave the same two rows."] },
   practice: [
     { kind: "choice", prompt: "A mart is queried all day and takes 40 seconds as a view. What is the usual next step?",
-      options: ["Materialise it as a table", "Make it ephemeral", "Remove its tests", "Query the raw data"],
+      options: ["Materialise it as a table", "Change it to an ephemeral model", "Remove its tests", "Query the raw data"],
       answer: [0], why: "A table stores the result, so each read no longer repeats the work." },
     { kind: "sql", prompt: "Write the staging `SELECT` for `raw_users`: columns `user_id` (from `UID`), `email` lower-cased and trimmed, and `signup_date` as a date. Order by `user_id`.", setup: r`CREATE TABLE raw_users("UID" text, "Email" text, signed_up_at timestamp); INSERT INTO raw_users VALUES ('2',' B@X.COM ','2026-03-02 10:00'),('1','a@x.com','2026-03-01 23:59');`, ordered: true,
       starter: r`SELECT * FROM raw_users`,

@@ -17,7 +17,7 @@ print('r squared', round(1 - ss_res / ss_tot, 3))`,
       steps: ["The fitted line says each extra unit of advertising goes with about 4 more sales.", "Residuals are actual minus predicted and add to roughly zero.", "R squared compares the leftover error with the variation around the mean.", "A high value here does not show that advertising caused the sales; both could follow the season."] },
   practice: [
     { kind: "choice", prompt: "price coefficient = -3.2 in a model for units sold that also includes advertising. The best reading is:",
-      options: ["At the same advertising spend, one unit higher price goes with 3.2 fewer units sold", "Raising price causes sales to fall 3.2%", "Price explains 3.2% of sales", "Advertising has no effect"],
+      options: ["At the same advertising spend, one unit higher price goes with 3.2 fewer units sold", "Raising the price by one unit causes sales to fall by 3.2%, whatever else happens", "Price explains 3.2% of sales", "Advertising has no effect"],
       answer: [0], why: "It is a change in units, holding the other input fixed, and an association unless the design supports cause." },
     { kind: "python", prompt: "Write `rmse(actual, predicted)`.",
       starter: r`def rmse(actual, predicted):
@@ -28,7 +28,7 @@ print('r squared', round(1 - ss_res / ss_tot, 3))`,
 assert rmse([0, 0], [3, -3]) == 3
 assert abs(rmse([2, 4], [1, 2]) - 2.5 ** 0.5) < 1e-12` },
     { kind: "choice", prompt: "A model predicts whether a customer will cancel and includes \"received a retention call\" as an input. The coefficient says calls increase cancelling. What is going on?",
-      options: ["Calls are made to customers already at risk, so the input is a response to the outcome, not a cause", "Calls cause cancelling and should stop", "The model needs more rounds of training", "R squared is too low to read"],
+      options: ["Calls are made to customers already at risk, so the input is a response to the outcome, not a cause", "Retention calls cause customers to cancel, so the company should stop making them as soon as it can", "The model needs more rounds of training", "R squared is too low to read"],
       answer: [0], why: "Test the call with random assignment among at-risk customers to learn its effect." },
   ],
   held: { kind: "python", prompt: "Write `predict_logistic(intercept, coefs, x)`: the probability from a logistic model.",

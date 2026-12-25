@@ -18,7 +18,7 @@ print('slowest step:', max(leaves, key=lambda s: s[3])[2])`,
       steps: ["Parent links rebuild the tree of one request.", "Indentation shows which step called which.", "The request and agent spans are large only because they contain the others.", "Among the leaves, the orders API is where the time goes, not the model."] },
   practice: [
     { kind: "choice", prompt: "A user says yesterday's answer was wrong. What lets you find exactly what happened?",
-      options: ["A stored trace looked up by its id, with prompt version and retrieved documents", "Server CPU graphs", "The total number of requests", "Running the question again today"],
+      options: ["A stored trace looked up by its id, with prompt version and retrieved documents", "Server CPU graphs", "The total number of requests", "Running the same question again today and assuming the answer will be identical to yesterday's"],
       answer: [0], why: "Today's run may differ in data, prompt or model." },
     { kind: "python", prompt: "Write `redact_attrs(attrs, secret)`: return a copy of a dict where keys in the set `secret` become \"[redacted]\", including in nested dicts. Do not change the input.", bug: true,
       starter: r`def redact_attrs(attrs, secret):

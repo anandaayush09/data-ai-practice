@@ -7,13 +7,13 @@ export default d({
       steps: ["The first two sentences give the problem and what was built.", "\"I owned ... a classmate handled\" separates your work from shared work.", "One hard part is told with what was done about it, leaving a hook for follow-ups.", "The result has a comparison, a time frame and an honest limit."] },
   practice: [
     { kind: "choice", prompt: "Which opening sentence is strongest?",
-      options: ["Support staff were losing a day on urgent messages, so I built a tool that moves them to the front.", "I used Python, FastAPI, a language model and Docker.", "It is a very interesting project that taught me many things.", "First I will tell you about the history of our team."],
+      options: ["Support staff were losing a day on urgent messages, so I built a tool that moves them to the front.", "I used Python, FastAPI, a language model and Docker.", "It is a very interesting project that taught me a great many things about teamwork, tools and how to manage my time.", "First I will tell you about the history of our team."],
       answer: [0], why: "It gives the problem, the person affected and what was built, in one sentence." },
     { kind: "case", prompt: "Plan the two-minute account of one project of yours. Answer each step aloud, then compare.", steps: [{"ask": "Problem: who had it and what did it cost?", "model": "A named group of people and a concrete cost such as hours, money or errors. If you have no figure, describe what went wrong for them."}, {"ask": "What exactly was yours?", "model": "Name the parts you designed, wrote or decided, and what others did. \"I\" for yours."}, {"ask": "One hard decision and why?", "model": "The options, the reason for your choice and what it cost you."}, {"ask": "Result and how it was measured?", "model": "Before and after, on what data, over what period, plus one limit."}] },
     { kind: "choice", prompt: "Find the biggest flaw in this account.", code: r`We built a RAG chatbot with a vector database and re-ranking.
 I worked on it for three months. It performs very well and
 everyone liked it.`,
-      options: ["It never says what problem existed or for whom", "It is too short", "It names a library", "It does not thank the team"],
+      options: ["It never says what problem existed or for whom", "It is too short", "It mentions a library by name, which is never allowed", "It does not thank the team"],
       answer: [0], why: "Without a problem, no result can be judged and there is nothing to ask about except tools." },
   ],
   held: { kind: "choice", prompt: "An interviewer interrupts after forty seconds with a detailed question. What should you do?",

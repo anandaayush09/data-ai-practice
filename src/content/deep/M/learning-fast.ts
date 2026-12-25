@@ -7,12 +7,12 @@ export default d({
       steps: ["It says no plainly.", "It names the related experience and the ideas that carry over.", "It gives evidence from a past case with days and steps.", "It ends with a concrete first-week plan."] },
   practice: [
     { kind: "choice", prompt: "Which answer to a skills gap is strongest?",
-      options: ["Not yet. I have used something similar, this carries over, and here is how I would start", "Yes, I know it well", "No", "I am a very quick learner"],
+      options: ["Not yet. I have used something similar, this carries over, and here is how I would start", "Yes, I know it well", "No", "I am a very quick learner, so I am confident I can pick up anything this role needs from me"],
       answer: [0], why: "Honest, connected to evidence and with a plan." },
     { kind: "case", prompt: "Prepare your example.", steps: [{"ask": "What did you have to learn, and by when?", "model": "A real tool or idea and a real deadline."}, {"ask": "What did you do first, second, third?", "model": "Specific sources and small builds."}, {"ask": "How did you check you understood it?", "model": "It ran on real data, a test passed, or someone reviewed it."}, {"ask": "What did you still not know at the end?", "model": "One honest item and how you dealt with it."}] },
     { kind: "choice", prompt: "Find the flaw.", code: r`"Yes, I have good experience in Kubernetes. I have watched
 a full course on it."`,
-      options: ["It claims experience that one follow-up would expose", "It is positive", "It names a tool", "It is short"],
+      options: ["It claims experience that one follow-up would expose", "It is positive", "It names a specific tool instead of describing skills", "It is short"],
       answer: [0], why: "Watching videos is not using a tool." },
   ],
   held: { kind: "choice", prompt: "How do you show that you understood something new, not only read it?",

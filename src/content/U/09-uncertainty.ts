@@ -11,7 +11,7 @@ export default c({
     misleads: "Extra decimal places suggest precision. 'No significant difference' is often heard as 'proven equal'. A confidence interval covers sampling noise, not a biased sample.",
   },
   practice: [
-    { kind: "choice", prompt: "A test gives +2% with a 95% interval from -1% to +5%. What do you say?", options: ["The likely effect is small and may be zero; the data cannot rule out a small loss or a solid gain", "It raises conversion by 2%", "It has no effect"], answer: [0], why: "The interval includes zero and also useful gains." },
+    { kind: "choice", prompt: "A test gives +2% with a 95% interval from -1% to +5%. What do you say?", options: ["The likely effect is small and may be zero; the data cannot rule out a small loss or a solid gain", "The new version raises conversion by 2%, so it should be rolled out to every user this week as a clear win", "It has no effect"], answer: [0], why: "The interval includes zero and also useful gains." },
     { kind: "case", prompt: "A director asks for next quarter's revenue 'as one number'.", steps: [
       { ask: "What do you give them?", model: "The single expected figure they asked for, with the range around it and the one assumption that moves it most." },
       { ask: "They push: 'just the number'.", model: "Give it, and add one sentence: what has to hold for it to happen and when you will update it." },

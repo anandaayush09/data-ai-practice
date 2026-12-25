@@ -7,12 +7,12 @@ export default d({
       steps: ["A problem falling between people, with its cost.", "Permission and a time limit before starting.", "The work includes people, not only code.", "A lasting result and a handover."] },
   practice: [
     { kind: "choice", prompt: "Which best shows ownership?",
-      options: ["I noticed a feed failing silently, agreed to fix it, added an alert and documented it", "I always finish tasks assigned to me", "I stayed late every day", "I told someone there was a problem"],
+      options: ["I noticed a feed failing silently, agreed to fix it, added an alert and documented it", "I always finish tasks assigned to me", "I stayed late every day for a month to make sure everything I was given got finished", "I told someone there was a problem"],
       answer: [0], why: "It goes from noticing to a durable fix." },
     { kind: "case", prompt: "Prepare your own.", steps: [{"ask": "What did you notice, and who did it affect?", "model": "A concrete problem and person."}, {"ask": "Who did you check with before starting?", "model": "Shows you did not ignore other priorities."}, {"ask": "What did you do, start to finish?", "model": "Include testing and documenting."}, {"ask": "How do you know it worked, and who owns it now?", "model": "A measure or observation, and a handover."}] },
     { kind: "choice", prompt: "Find the flaw.", code: r`Nobody asked, but I built a big dashboard over two weeks with
 twenty charts. It was a great learning experience.`,
-      options: ["It ends at building, with no sign anyone used it or that it works", "It names a tool", "It was not assigned", "It took two weeks"],
+      options: ["It ends at building, with no sign anyone used it or that it works", "It names a tool", "The work was not assigned, so it should not be presented as theirs", "It took two weeks"],
       answer: [0], why: "Without use or a result, it is activity and not ownership." },
   ],
   held: { kind: "choice", prompt: "Before spending a week on a problem you noticed, what should you do?",

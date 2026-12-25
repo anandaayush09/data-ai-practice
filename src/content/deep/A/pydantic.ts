@@ -26,7 +26,7 @@ except ValidationError as e:
       steps: ["The text `3` is converted and the unknown key is dropped.", "Both broken rules are reported together, each with its location.", "The strict version rejects the text number.", "It also rejects the unknown key."] },
   practice: [
     { kind: "choice", prompt: "A client sends `{\"age\": \"41\"}` to a model with `age: int` in default mode. What happens?",
-      options: ["It is accepted and converted to 41", "It is rejected", "age stays a string", "age becomes None"],
+      options: ["It is accepted and converted to 41", "It is rejected with a validation error", "age stays a string", "age becomes None"],
       answer: [0], why: "Default mode coerces compatible values. Strict mode would reject it." },
     { kind: "python", prompt: "Define `Booking(start: date, end: date)` that rejects an end on or before the start.", packages: ["pydantic"],
       starter: r`from datetime import date

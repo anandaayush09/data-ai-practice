@@ -21,7 +21,7 @@ print('10, stricter ', rate(10, 2.81))`,
       steps: ["Every simulated test has no real effect, so any \"significant\" result is false.", "With one look the rate is close to 5%.", "Stopping at the first of 10 looks that crosses 1.96 multiplies the false positives.", "Dividing 0.05 across the looks, a threshold near 2.81, brings it back below 5%."] },
   practice: [
     { kind: "choice", prompt: "On day 4 of a planned 14, the treatment has a serious rise in payment errors. What do you do?",
-      options: ["Stop or roll back: protecting users does not depend on the success test", "Wait until day 14 to stay valid", "Lower the significance level", "Hide the metric"],
+      options: ["Stop or roll back: protecting users does not depend on the success test", "Wait until day 14, because stopping early would make the test invalid", "Lower the significance level", "Hide the metric"],
       answer: [0], why: "Safety monitoring is different from claiming success early." },
     { kind: "python", prompt: "Write `stop_at(ps, alpha=0.05)`: `ps` are the p-values at each planned look. Split alpha evenly and return the 1-based look to stop at, or `None`.",
       starter: r`def stop_at(ps, alpha=0.05):
@@ -36,7 +36,7 @@ print('10, stricter ', rate(10, 2.81))`,
 assert stop_at([0.04, 0.03, 0.02]) is None
 assert stop_at([0.001, 0.5]) == 1` },
     { kind: "choice", prompt: "A test planned for 10,000 users had p = 0.08. The team collects 3,000 more, finds p = 0.047 and ships. What is the problem?",
-      options: ["They added data because of the result, which raises the false positive rate above 5%", "More data is always more accurate, so nothing", "The p-value should be doubled twice", "The sample became too large"],
+      options: ["They added data because of the result, which raises the false positive rate above 5%", "Nothing is wrong, because a larger sample is always more accurate than a smaller one", "The p-value should be doubled twice", "The sample became too large"],
       answer: [0], why: "Optional continuation is the same error as optional stopping." },
   ],
   held: { kind: "python", prompt: "Write `first_crossing(z_values, threshold)`: the 1-based look where `abs(z)` first exceeds the threshold, or `None`.",

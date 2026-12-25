@@ -11,7 +11,7 @@ export default c({
     code: r`202 Accepted  {"job_id": "..."}  ->  GET /jobs/{id}`,
   },
   practice: [
-    { kind: "choice", prompt: "An upload takes two minutes to process. Which API design is best?", options: ["Return 202 with a job id and a status endpoint", "Keep the request open for two minutes", "Return 200 at once and forget the work"], answer: [0], why: "The client gets an immediate answer and can check progress." },
+    { kind: "choice", prompt: "An upload takes two minutes to process. Which API design is best?", options: ["Return 202 with a job id and a status endpoint", "Keep the request open for two minutes", "Return 200 at once and run the work without recording it"], answer: [0], why: "The client gets an immediate answer and can check progress." },
   ],
   interview: [{ q: "How should an API handle long work?", weak: "Increase the timeout.",
     strong: "Accept, queue it, return a job id, expose status and result, make the job retryable and clean up old results.",

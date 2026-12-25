@@ -10,7 +10,7 @@ print(-7 // 2, 7 / 2, 0.1 + 0.2 == 0.3)`,
       steps: ["Zero, empty text, an empty list and `None` are false.", "The text `0` and a list holding zero are true because they are not empty.", "`or` returns the first true operand, so a real 0 is replaced by 10.", "Floor division rounds down, and adding floats is not exact."] },
   practice: [
     { kind: "choice", prompt: "`limit = user_limit or 100` is meant to use 100 only when no limit is given. What happens when `user_limit` is 0?",
-      options: ["limit becomes 100, which is wrong", "limit becomes 0", "It raises an error", "limit becomes None"],
+      options: ["limit becomes 100, which is wrong", "limit stays 0, because 0 was given on purpose", "It raises an error", "limit becomes None"],
       answer: [0], why: "0 is falsy. Use `100 if user_limit is None else user_limit`." },
     { kind: "python", prompt: "Write `first_missing(record, fields)`: return the first field whose value is absent or `None`; zero and empty text are present. Return `None` if all are present.", bug: true,
       starter: r`def first_missing(record, fields):

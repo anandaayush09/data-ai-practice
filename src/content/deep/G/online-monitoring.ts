@@ -15,7 +15,7 @@ print('thumbs down', f'{down / rated:.0%} of rated, {down / 1000:.1%} of all 100
       steps: ["Most requests are fast and a few are very slow.", "The mean looks acceptable and describes nobody.", "The 95th percentile shows the slow tail that users complain about.", "A feedback rate depends on the denominator: only 40 of 1,000 replies were rated."] },
   practice: [
     { kind: "choice", prompt: "Which is the best early sign that users find answers unhelpful?",
-      options: ["A rise in rephrasing the same question and asking for a person", "Lower server memory", "Fewer deployments", "A longer system prompt"],
+      options: ["A rise in rephrasing the same question and asking for a person", "Lower server memory", "Fewer deployments", "A system prompt that has grown longer with each release the team ships"],
       answer: [0], why: "Behaviour changes show dissatisfaction from all users, not only those who rate." },
     { kind: "python", prompt: "Write `error_alert(window, limit, minimum)`: `window` is a list of booleans, True for an error. Alert only if there are at least `minimum` requests and the error share is above `limit`.",
       starter: r`def error_alert(window, limit, minimum):

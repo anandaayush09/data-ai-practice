@@ -16,7 +16,7 @@ export default c({
       { ask: "What is the baseline, and what would leak?", model: "Baseline: flag those with no use in 14 days. Leakage: cancellation-page visits or refund records that happen as part of cancelling." },
       { ask: "How do you judge it?", model: "Precision and recall at the number of offers the team can send, then an experiment: does offering to the flagged group reduce cancellation against a held-out group?" },
     ] },
-    { kind: "choice", prompt: "Which are leakage for a loan default model scored at application time?", options: ["Number of missed payments on this loan", "Collection calls on this loan", "Income stated on the application", "Past loans closed before applying"], answer: [0, 1], why: "Both only exist after the loan is given." },
+    { kind: "choice", prompt: "Which are leakage for a loan default model scored at application time?", options: ["Number of missed payments on this loan", "Collection calls on this loan", "Income the applicant stated on the form", "Past loans closed before applying"], answer: [0, 1], why: "Both only exist after the loan is given." },
   ],
   interview: [{ q: "We want a model to reduce churn. Where do you start?", weak: "I would try XGBoost on all the data.",
     strong: "With the decision: what will be done for a flagged customer and how many can be handled. Then label and timing, leakage, a simple baseline, a metric tied to that capacity, and an experiment to show the action helps.",

@@ -22,7 +22,7 @@ SELECT round(100.0 * count(*) FILTER (WHERE NOT EXISTS (
          SELECT 1 FROM contacts c WHERE c.ticket = t.ticket AND c.at > t.first_at AND c.at <= t.first_at + 7)) / count(*), 1) AS first_contact_resolution
 FROM t` },
     { kind: "choice", prompt: "A call centre rewards short average handle time. Calls get shorter and repeat calls rise. What is the fix?",
-      options: ["Judge handle time together with repeat contact within 7 days", "Reward even shorter calls", "Stop measuring repeat calls", "Report the median handle time only"],
+      options: ["Judge handle time together with repeat contact within 7 days", "Reward even shorter calls", "Stop measuring repeat calls, since they are not the agent's job", "Report the median handle time only"],
       answer: [0], why: "The measure was gamed; a paired guardrail exposes it." },
   ],
   held: { kind: "sheet", prompt: "Monthly figures: compute total revenue as buyers x orders per buyer x average order value in B4.", data: [["buyers", "2000"], ["orders per buyer", "1.5"], ["average order value", "400"], ["revenue", ""]], answers: {"B4": {"solution": "=B1*B2*B3", "expect": "1200000"}} },

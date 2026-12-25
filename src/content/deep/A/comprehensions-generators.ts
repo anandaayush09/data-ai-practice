@@ -16,7 +16,7 @@ print([x if x > 0 else 0 for x in (-1, 2)], [x for x in (-1, 2) if x > 0])`,
       steps: ["Creating the generator runs nothing: \"created\" prints first.", "`next` produces exactly one value.", "`list` takes the rest, and a second `list` gets nothing.", "The last line contrasts choosing a value with filtering."] },
   practice: [
     { kind: "choice", prompt: "`total = sum(x*x for x in range(10_000_000))` is preferred to the list form because:",
-      options: ["It does not build ten million items in memory", "It is the only one that works with sum", "It caches the results", "It runs on several cores"],
+      options: ["It does not build ten million items in memory", "It is the only one that works with sum", "It caches every result so the next call is instant", "It runs on several cores"],
       answer: [0], why: "The generator feeds sum one value at a time." },
     { kind: "python", prompt: "Write a generator `batched(items, n)` yielding lists of up to `n` items from any iterable, one batch at a time.",
       starter: r`def batched(items, n):

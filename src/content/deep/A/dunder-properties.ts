@@ -30,7 +30,7 @@ except ValueError as e:
       steps: ["`__repr__` is what appears inside a list.", "Equality compares amounts, and is False against a plain number.", "Defining `__eq__` set `__hash__` to None.", "The setter runs from `__init__` too, so invalid objects cannot be created."] },
   practice: [
     { kind: "choice", prompt: "You define `__eq__` on a class and then try to put instances in a set. What happens?",
-      options: ["TypeError, because the class is now unhashable", "It works and uses identity", "Duplicates are removed automatically", "Only one instance is kept"],
+      options: ["TypeError, because the class is now unhashable", "It works, and instances are compared by identity", "Duplicates are removed automatically", "Only one instance is kept"],
       answer: [0], why: "Define __hash__ consistently with __eq__." },
     { kind: "python", prompt: "Write `Deck(cards)` supporting `len(deck)`, `deck[i]`, looping and `card in deck`.",
       starter: r`class Deck:

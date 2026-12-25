@@ -27,7 +27,7 @@ for s, n in ((40, 200), (500, 1000)):
     low, high = stats.norm.interval(0.95, loc=s / n, scale=(s / n * (1 - s / n) / n) ** 0.5)
     a, b = proportion_ci(s, n)
     assert abs(a - low) < 1e-4 and abs(b - high) < 1e-4` },
-    { kind: "choice", prompt: "A change lifts conversion by 0.4 points, 95% interval −0.3 to 1.1. What can you say?", options: ["The data is compatible with no effect and with a useful gain", "The change has no effect", "The change certainly helps", "A longer test or larger sample would narrow the range"], answer: [0, 3], why: "An interval including zero is not proof of no effect." },
+    { kind: "choice", prompt: "A change lifts conversion by 0.4 points, 95% interval −0.3 to 1.1. What can you say?", options: ["The data is compatible with no effect and with a useful gain", "The change has no effect", "The change certainly helps, because the estimate is above zero", "A longer test or larger sample would narrow the range"], answer: [0, 3], why: "An interval including zero is not proof of no effect." },
   ],
   interview: [{ q: "What does a 95% confidence interval mean?", weak: "There is a 95% chance the true value is in it.",
     strong: "If we repeated the sampling many times and built an interval each time, about 95% of those intervals would contain the true value. In practice I read it as the range of values reasonably consistent with the data, assuming the sampling was sound.",

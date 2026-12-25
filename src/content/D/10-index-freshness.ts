@@ -8,7 +8,7 @@ export default c({
     when: "Any index over changing content.",
     how: "Keep a source id and content hash per chunk; re-embed only what changed; delete chunks of removed or replaced documents; record when each was indexed.",
     misleads: "Only adding new chunks leaves old versions competing with new ones. Permissions that changed at the source may not have changed in the index.",
-    code: r`if hash(doc) != stored_hash[doc.id]: delete(doc.id); index(doc)`,
+    code: r`if sha256(doc.text) != stored_hash[doc.id]: delete(doc.id); index(doc)`,
   },
   practice: [
     { kind: "python", prompt: "Write `plan(source, index)` where both map `doc_id -> content hash`. Return `(to_index, to_delete)` as sorted lists: index new or changed documents, delete removed or changed ones.",

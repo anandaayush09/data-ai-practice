@@ -28,7 +28,7 @@ print('at fpr 0.2%  ', round(caught / (caught + false_alarms / 10), 3))`,
       tests: r`assert abs(after_two_tests(0.001, 0.99, 0.01) - 0.9075) < 0.001
 assert abs(after_two_tests(0.5, 0.8, 0.2) - 0.9411764705882353) < 1e-12` },
     { kind: "choice", prompt: "A team reports that 90% of fraud alerts are right, measured on a test set that was half fraud. Live traffic is 0.5% fraud. What should you say?",
-      options: ["Live precision will be far lower; recompute it at the live base rate", "The 90% carries over because the model is unchanged", "Recall will fall to 45%", "Accuracy will show the true picture"],
+      options: ["Live precision will be far lower; recompute it at the live base rate", "The 90% carries over to live traffic, because the model itself is unchanged", "Recall will fall to 45%", "Accuracy will show the true picture"],
       answer: [0], why: "Precision depends on the base rate. Recall and false positive rate can carry over; precision does not." },
   ],
   held: { kind: "python", prompt: "Write `alerts_per_real(base_rate, recall, fpr)`: how many alerts an analyst reviews for each real case found.",

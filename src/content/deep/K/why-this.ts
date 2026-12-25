@@ -7,12 +7,12 @@ export default d({
       steps: ["It opens with the two requirements, not with the technology.", "The alternative is named and judged against the same requirements.", "A cost is admitted and what was done about it.", "It ends with the condition that would change the answer."] },
   practice: [
     { kind: "choice", prompt: "Which answer to \"Why this database?\" is strongest?",
-      options: ["We needed orders and stock to change together or not at all, so transactions mattered most", "It is very popular and has good documentation", "My senior suggested it", "It can handle any scale"],
+      options: ["We needed orders and stock to change together or not at all, so transactions mattered most", "It is very popular, has excellent documentation and a large community that can answer questions", "My senior suggested it", "It can handle any scale"],
       answer: [0], why: "It names the requirement that decided the choice." },
     { kind: "case", prompt: "Defend one choice in a project of yours.", steps: [{"ask": "What requirement drove it?", "model": "One or two concrete needs with numbers where you have them: volume, latency, budget, deadline."}, {"ask": "What was the closest alternative?", "model": "A serious option, and what it does better."}, {"ask": "What did your choice cost?", "model": "Something real: money, speed, complexity, or a limit you had to work around."}, {"ask": "When would you switch?", "model": "A specific change, such as ten times the data or a new privacy rule."}] },
     { kind: "choice", prompt: "Find the flaw in this defence.", code: r`I chose a vector database because it is what modern AI apps use.
 It is fast and scalable. It was a bit expensive, but worth it.`,
-      options: ["It gives no requirement, so nothing shows why this choice fits", "It does not mention the version number", "It admits a cost", "It is under a minute"],
+      options: ["It gives no requirement, so nothing shows why this choice fits", "It does not mention the version number", "It admits that the choice has a cost, which weakens the defence", "It is under a minute"],
       answer: [0], why: "Every reason given would apply to any project." },
   ],
   held: { kind: "choice", prompt: "You never compared your tool with an alternative. What is the best answer?",

@@ -25,7 +25,7 @@ print(out.round(2))`,
 d = pd.DataFrame({'a': [1, 1, None], 'b': ['x', 'y', 'y']})
 assert profile(d) == {'a': (1, 1), 'b': (0, 2)}` },
     { kind: "choice", prompt: "A feature `days_since_cancellation` predicts churn almost perfectly. What should you do?",
-      options: ["Remove it: it only exists after the outcome, so it leaks", "Keep it, accuracy is what matters", "Normalise it first", "Collect more of it"],
+      options: ["Remove it: it only exists after the outcome, so it leaks", "Keep it, because predictive accuracy is what matters most", "Normalise it first", "Collect more of it"],
       answer: [0], why: "At prediction time the customer has not cancelled, so the value cannot be known." },
   ],
   held: { kind: "python", prompt: "Write `rates(df, min_n)`: for segments with at least `min_n` rows, a dict of segment to the mean of `converted`, rounded to 2.", packages: ["pandas"],

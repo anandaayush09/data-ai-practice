@@ -11,7 +11,7 @@ export default c({
     code: r`RandomizedSearchCV(model, space, n_iter=30, cv=5)`,
   },
   practice: [
-    { kind: "choice", prompt: "After 200 trials the best cross-validation score is 0.87. What should you report?", options: ["The score of that model on data not used in the search", "0.87", "The average of all trials"], answer: [0], why: "Selection makes the search score optimistic." },
+    { kind: "choice", prompt: "After 200 trials the best cross-validation score is 0.87. What should you report?", options: ["The score of that model on data not used in the search", "0.87", "The average of the best scores across all two hundred trials"], answer: [0], why: "Selection makes the search score optimistic." },
   ],
   interview: [{ q: "Grid or random search?", weak: "Grid, because it is complete.",
     strong: "Random usually finds good settings with fewer trials because only a few parameters matter much. Bayesian search helps when each trial is expensive.",

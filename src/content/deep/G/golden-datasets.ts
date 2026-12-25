@@ -12,7 +12,7 @@ for tag in ('faq', 'refund'):
       steps: ["Twenty cases: sixteen ordinary questions and four refund questions.", "The overall pass rate is 85%, which sounds good.", "By tag, ordinary questions are perfect and refunds pass once in four.", "The breakdown shows where to work; the average hides it."] },
   practice: [
     { kind: "choice", prompt: "Which case is most valuable to add next?",
-      options: ["A real question the assistant answered wrongly last week", "A rewording of a case that already passes", "A question copied from a public benchmark", "An empty string repeated ten times"],
+      options: ["A real question the assistant answered wrongly last week", "A rewording of a case that the assistant already passes easily", "A question copied from a public benchmark", "An empty string repeated ten times"],
       answer: [0], why: "It is a proven failure on real traffic, and it guards against a repeat." },
     { kind: "python", prompt: "Write `uncovered(cases, required)`: `cases` have a `tag`; `required` maps tag to the minimum number of cases. Return the sorted tags that fall short.",
       starter: r`def uncovered(cases, required):

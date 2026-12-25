@@ -34,7 +34,7 @@ z = 0.03 / (pool * (1 - pool) * 0.002) ** 0.5
 assert abs(p - 2 * stats.norm.sf(z)) < 1e-9
 assert abs(p - 0.0355) < 0.001
 assert two_proportion_p(50, 500, 50, 500) == 1` },
-    { kind: "choice", prompt: "p = 0.03 for a new page. Which statements are correct?", options: ["If there were no real difference, data this extreme would be fairly unusual", "There is a 3% chance the old page is as good", "The improvement is large", "The size of the effect and its interval are still needed to decide"], answer: [0, 3], why: "A p-value speaks about the data under the null, not about the hypothesis or the size." },
+    { kind: "choice", prompt: "p = 0.03 for a new page. Which statements are correct?", options: ["If there were no real difference, data this extreme would be fairly unusual", "There is only a 3% probability that the old page is just as good as the new one", "The improvement is large", "The size of the effect and its interval are still needed to decide"], answer: [0, 3], why: "A p-value speaks about the data under the null, not about the hypothesis or the size." },
   ],
   interview: [{ q: "Explain a p-value to a product manager.", weak: "It is the probability that the result is wrong.",
     strong: "Suppose the change did nothing. The p-value is how often random chance alone would produce a gap at least as big as the one we saw. A small value makes chance an unconvincing explanation. It does not tell us the gain is big enough to matter, so I also give the estimated lift and its range.",

@@ -13,7 +13,7 @@ ORDER BY o.order_id;`,
       steps: ["Customer 7 has two versions: Pune until February, then Delhi.", "The first join picks the version valid on the order date.", "The second join picks the current version.", "Order 1 was a Pune sale at the time and would be restated as Delhi under type 1."] },
   practice: [
     { kind: "choice", prompt: "A table has one row per product per warehouse per day with the closing stock. How do you get total stock for March?",
-      options: ["Take the closing stock on the last day, summed over warehouses", "Sum every row in March", "Sum the daily totals", "Average the warehouses and multiply by days"],
+      options: ["Take the closing stock on the last day, summed over warehouses", "Sum every row in March", "Sum the total stock of each day across every day in March", "Average the warehouses and multiply by days"],
       answer: [0], why: "Stock is additive across warehouses, not across time." },
     { kind: "sql", prompt: "Return each `city` (as it was on the order date) with total `amount`, ordered by city.", setup: r`CREATE TABLE fact_orders(order_id int, cust_id int, order_date date, amount numeric); CREATE TABLE dim_customer(cust_id int, city text, valid_from date, valid_to date); INSERT INTO fact_orders VALUES (1,7,'2026-01-10',100),(2,7,'2026-03-05',200),(3,8,'2026-03-06',50); INSERT INTO dim_customer VALUES (7,'Pune','2025-01-01','2026-02-01'),(7,'Delhi','2026-02-01',NULL),(8,'Goa','2025-01-01',NULL);`, ordered: true,
       starter: r`SELECT city, sum(amount) AS amount FROM fact_orders JOIN dim_customer USING (cust_id) GROUP BY city ORDER BY city`,

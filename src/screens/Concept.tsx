@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
 import { conceptById, CONCEPTS, type Entry } from '../content';
+import { CHECKED } from '../content/checked';
 import { subjectById } from '../content/subjects';
 import type { Depth, Level } from '../content/schema';
 import { depthFor, levelFor, DEPTH_NAMES, LEVEL_NAMES } from '../roles';
@@ -105,6 +106,7 @@ export function Concept({ id, tab }: { id: string; tab: string }) {
   const concept = conceptById.get(id);
   useEffect(() => { if (concept) opened(concept.id); }, [id]);
   const deep = useDeep(id);
+  const checked = deep?.checked ?? CHECKED[id];
   if (!concept) return <p>That lesson does not exist. <a href="#/learn">See all subjects</a></p>;
 
   const { roles, dsType } = s.settings;
@@ -159,8 +161,8 @@ export function Concept({ id, tab }: { id: string; tab: string }) {
         </Fragment>
       ))}
       {current === 'understand' && concept.more && <p className="muted">Read more: {concept.more}</p>}
-      {current === 'understand' && deep && (
-        <p className="muted">Checked against {deep.checked.url ? <a href={deep.checked.url} target="_blank" rel="noreferrer">{deep.checked.source}</a> : deep.checked.source} on {deep.checked.date}.</p>
+      {current === 'understand' && checked && (
+        <p className="muted">Checked against {checked.url ? <a href={checked.url} target="_blank" rel="noreferrer">{checked.source}</a> : checked.source} on {checked.date}.</p>
       )}
       {current === 'practice' && (
         <>

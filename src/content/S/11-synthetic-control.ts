@@ -11,7 +11,7 @@ export default c({
     misleads: "A poor pre-period fit makes the gap meaningless, and spillover into donor units hides the effect.",
   },
   practice: [
-    { kind: "choice", prompt: "Which result should make you distrust a synthetic control estimate?", options: ["The synthetic series does not follow the real one before the change", "Placebo runs on untreated cities show gaps as large", "The weights are not equal"], answer: [0, 1], why: "Fit before the change and placebo gaps are the two basic checks. Unequal weights are normal." },
+    { kind: "choice", prompt: "Which result should make you distrust a synthetic control estimate?", options: ["The synthetic series does not follow the real one before the change", "Placebo runs on untreated cities show gaps as large", "The weights on the untreated cities are not all equal to one another"], answer: [0, 1], why: "Fit before the change and placebo gaps are the two basic checks. Unequal weights are normal." },
   ],
   interview: [{ q: "What is synthetic control?", weak: "A fake control group made of simulated users.",
     strong: "A weighted combination of real untreated units chosen to reproduce the treated unit's past. The later difference estimates the effect, checked with placebo tests.",

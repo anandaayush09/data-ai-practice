@@ -12,7 +12,7 @@ WHERE ordered >= '2026-03-01' AND ordered < '2026-04-01';`,
       steps: ["The same table gives three different \"March revenue\" figures.", "All rows includes a test order.", "Gross removes it; net also removes the refund.", "Which one is right depends on the written definition, not on the SQL."] },
   practice: [
     { kind: "choice", prompt: "Daily active users are 100, 120 and 110 over three days. What can you say about active users over the three days?",
-      options: ["At least 120 and at most 330; summing would count repeat users several times", "Exactly 330", "Exactly 110", "Exactly 120"],
+      options: ["At least 120 and at most 330; summing would count repeat users several times", "Exactly 330, because the three daily counts can simply be added together", "Exactly 110", "Exactly 120"],
       answer: [0], why: "Distinct counts do not add across time." },
     { kind: "sql", prompt: "Definition: **paying users** = distinct users with a non-test order in March whose amount minus refunded is above zero. Return `paying_users`.", setup: r`CREATE TABLE orders(id int, user_id int, ordered date, amount numeric, refunded numeric, is_test boolean); INSERT INTO orders VALUES (1,1,'2026-03-02',500,0,false),(2,1,'2026-03-03',100,0,false),(3,2,'2026-03-31',800,800,false),(4,3,'2026-03-31',100,0,true),(5,4,'2026-04-01',90,0,false),(6,5,'2026-03-15',90,10,false);`,
       starter: r`SELECT count(*) AS paying_users FROM orders`,

@@ -11,7 +11,7 @@ export default c({
     code: r`KMeans(n_clusters=4, n_init=10).fit(StandardScaler().fit_transform(X))`,
   },
   practice: [
-    { kind: "choice", prompt: "Which help check that clusters are meaningful?", options: ["They stay similar on a resample of the data", "They differ on things you would act on", "k-means finished without error", "k was chosen to be 5"], answer: [0, 1], why: "Stability and usefulness matter; running successfully proves nothing." },
+    { kind: "choice", prompt: "Which help check that clusters are meaningful?", options: ["They stay similar on a resample of the data", "They differ on things you would act on", "The k-means run finished without raising any error", "k was chosen to be 5"], answer: [0, 1], why: "Stability and usefulness matter; running successfully proves nothing." },
   ],
   interview: [{ q: "How do you choose the number of clusters?", weak: "Always 3.",
     strong: "Elbow and silhouette as hints, then stability and whether the groups are distinct and actionable. Often the business can only use a handful.",

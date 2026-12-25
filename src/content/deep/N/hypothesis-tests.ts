@@ -20,7 +20,7 @@ print('p-value', round(extreme / times, 4))`,
       steps: ["The observed gap between the group means is 2.75.", "If group labels did not matter, any shuffle of the 16 values would be equally likely.", "The loop counts how often a shuffle gives a gap at least that large in either direction.", "That share is the p-value: here chance produces such a gap well under 1 time in 100."] },
   practice: [
     { kind: "choice", prompt: "p = 0.20 in a test with 40 users per group. The best reading is:",
-      options: ["The data cannot tell; the study may be too small to detect a useful effect", "The change has no effect", "There is a 20% chance the change works", "The null hypothesis is 80% likely to be false"],
+      options: ["The data cannot tell; the study may be too small to detect a useful effect", "The change has no effect", "There is a 20% chance the change works", "The null hypothesis is 80% likely to be true, so the change should be dropped"],
       answer: [0], why: "A large p-value is absence of evidence, and small samples have low power." },
     { kind: "python", prompt: "Write `welch_t(a, b)`: the Welch t statistic `(mean_b - mean_a) / sqrt(var_a/n_a + var_b/n_b)` with sample variances.",
       starter: r`import statistics as st
@@ -33,7 +33,7 @@ def welch_t(a, b):
       tests: r`assert abs(welch_t([1, 2, 3], [4, 5, 6]) - 3.6742346141747673) < 1e-9
 assert welch_t([1, 2, 3], [1, 2, 3]) == 0` },
     { kind: "choice", prompt: "The same 200 users were timed on the old screen and then the new one. A colleague runs an unpaired t-test and finds nothing. What is wrong?",
-      options: ["The measurements are paired, so test the per-user differences", "They should remove the slowest users", "A chi-square test is needed", "Nothing; unpaired is the safe choice"],
+      options: ["The measurements are paired, so test the per-user differences", "They should remove the slowest users", "A chi-square test is needed", "Nothing, because an unpaired test is always the safer choice"],
       answer: [0], why: "Pairing removes the large differences between people, which otherwise hide the effect. The order should also be randomised." },
   ],
   held: { kind: "python", prompt: "Write `permutation_p(a, b, times, rng)`: the share of shuffles whose absolute difference of means is at least the observed one. Use `rng.shuffle`.",

@@ -11,7 +11,7 @@ export default c({
     misleads: "Asking the same model 'are you sure?' is not an independent check. A summary can cite a real document for a claim it does not contain.",
   },
   practice: [
-    { kind: "choice", prompt: "An assistant says 'revenue rose 12% because of the new pricing'. Which checks are needed?", options: ["Recompute the 12% from the data", "Ask what else changed and whether unaffected groups also rose", "Ask the assistant if it is confident", "Check the answer is well written"], answer: [0, 1], why: "One checks the number, the other the causal claim." },
+    { kind: "choice", prompt: "An assistant says 'revenue rose 12% because of the new pricing'. Which checks are needed?", options: ["Recompute the 12% from the data", "Ask what else changed and whether unaffected groups also rose", "Ask the assistant how confident it is and accept a high rating", "Check the answer is well written"], answer: [0, 1], why: "One checks the number, the other the causal claim." },
     { kind: "case", prompt: "Your team wants to let a chatbot answer data questions.", steps: [
       { ask: "How do you test it before launch?", model: "A fixed set of real questions with verified answers, including tricky ones it should refuse; score correctness, not style." },
       { ask: "What stays after launch?", model: "Show the query and definitions used, log questions, sample answers for review, and re-run the test set on every change." },

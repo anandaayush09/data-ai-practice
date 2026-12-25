@@ -12,7 +12,7 @@ ORDER BY device, variant;`,
       steps: ["`GROUPING SETS` gives rates per variant and device, and also per variant overall.", "A beats B on desktop and on mobile.", "Overall B looks far better.", "B had 80% desktop users, who buy much more often; the total mostly reflects that mix."] },
   practice: [
     { kind: "choice", prompt: "Hospital X has a higher death rate than hospital Y overall, but lower for both serious and minor cases. The most likely reason is:",
-      options: ["X receives a larger share of serious cases", "The data contains arithmetic errors", "Y is better for every patient", "Death rates cannot be compared"],
+      options: ["X receives a larger share of serious cases", "The data contains arithmetic errors", "Y is the better choice for every single patient", "Death rates cannot be compared"],
       answer: [0], why: "The overall rate mixes case severity with quality of care." },
     { kind: "python", prompt: "Write `standardised(rates, mix)`: the overall rate if a variant with these group `rates` faced the group counts in `mix`.",
       starter: r`def standardised(rates, mix):

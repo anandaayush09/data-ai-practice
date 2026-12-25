@@ -22,7 +22,7 @@ def agent(q, limit=5):
         history.append(TOOLS[action.name](action.arg))`,
   },
   practice: [
-    { kind: "choice", prompt: "Which of these needs an agent rather than a fixed chain?", options: ["Translate each incoming ticket, then classify it", "Find why a customer was charged twice, checking whichever systems the evidence points to", "Summarise a document", "Extract fields from an invoice into a schema"], answer: [1], why: "Only there does each finding decide the next step." },
+    { kind: "choice", prompt: "Which of these needs an agent rather than a fixed chain?", options: ["Translate each incoming ticket into English, then classify it by topic and by how urgent it is", "Find why a customer was charged twice, checking whichever systems the evidence points to", "Summarise a document", "Extract fields from an invoice into a schema"], answer: [1], why: "Only there does each finding decide the next step." },
     { kind: "python", prompt: "Write `route(message)` returning `\"refund\"`, `\"tracking\"` or `\"human\"`. Refund words: refund, money back. Tracking words: where is, track. A message matching both, or neither, goes to a human.",
       starter: r`def route(message):
     if "refund" in message:

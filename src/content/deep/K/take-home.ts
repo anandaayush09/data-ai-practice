@@ -7,12 +7,12 @@ export default d({
       steps: ["A tour in the order the code runs, short enough to be interrupted.", "A baseline and the reason for the split are mentioned without being asked.", "The weakest point is named with its effect and the fix.", "Next steps are ordered and specific."] },
   practice: [
     { kind: "choice", prompt: "What should a take-home README contain above all?",
-      options: ["How to run it, the assumptions made and what was left out", "The history of the language used", "Every function copied out", "Thanks to the reviewer"],
+      options: ["How to run it, the assumptions made and what was left out", "The history of the language used", "Every function in the project copied out and explained line by line", "Thanks to the reviewer"],
       answer: [0], why: "It lets the reviewer run your work and see your judgement." },
     { kind: "case", prompt: "The reviewer says: \"The data is now 100 times larger. What changes?\"", steps: [{"ask": "What breaks first?", "model": "Name the part that loads everything into memory or loops row by row, and say how you know."}, {"ask": "What would you change first?", "model": "The cheapest change that removes that limit: read only needed columns, aggregate in the database, process in chunks."}, {"ask": "How would you check the result is the same?", "model": "Run old and new on a sample and compare outputs."}] },
     { kind: "choice", prompt: "Find the biggest problem in this answer to \"Why is this function here?\"", code: r`"I am not really sure, the assistant added it and the tests
 passed, so I left it in."`,
-      options: ["The candidate cannot explain their own code", "The function is too short", "It mentions a tool", "It was said politely"],
+      options: ["The candidate cannot explain their own code", "The function they describe is much too short to matter", "It mentions a tool", "It was said politely"],
       answer: [0], why: "Ownership is the point of the call." },
   ],
   held: { kind: "choice", prompt: "You are asked for a live change you do not know how to do from memory. What is best?",

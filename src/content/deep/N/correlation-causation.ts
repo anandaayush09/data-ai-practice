@@ -27,7 +27,7 @@ print('changes', round(st.correlation(d1, d2), 3))`,
 assert ranks([5, 5, 1]) == [2.5, 2.5, 1]
 assert ranks([7, 7, 7]) == [2, 2, 2]` },
     { kind: "choice", prompt: "Users who enable notifications retain better. A manager wants to force them on. What should you say?",
-      options: ["Engaged users may both enable notifications and stay; randomly prompt some users and compare retention", "Force them on, the correlation is strong", "Correlation never tells us anything", "Remove users who disabled them from the data"],
+      options: ["Engaged users may both enable notifications and stay; randomly prompt some users and compare retention", "Force notifications on for everyone, because a link this strong is enough to show that they cause retention", "Correlation never tells us anything", "Remove users who disabled them from the data"],
       answer: [0], why: "Randomising the prompt separates the effect of notifications from who chooses them." },
   ],
   held: { kind: "python", prompt: "Write `diff_in_diff(before_t, after_t, before_c, after_c)`: the change in the treated group beyond the change in the comparison group.",

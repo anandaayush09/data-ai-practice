@@ -10,7 +10,7 @@ export default c({
     misleads: "It centralises a wrong definition just as well as a right one, and it does not fix bad source data.",
   },
   practice: [
-    { kind: "choice", prompt: "Why does a semantic layer help an AI assistant that answers data questions?", options: ["It picks from defined metrics instead of inventing joins and filters", "It makes the assistant's answers correct in every case", "It removes the need for data tests"], answer: [0], why: "Constraining the choice reduces errors; it does not remove them." },
+    { kind: "choice", prompt: "Why does a semantic layer help an AI assistant that answers data questions?", options: ["It picks from defined metrics instead of inventing joins and filters", "It makes the assistant's answers correct in every case", "It removes any need to test the data, because the metrics are defined"], answer: [0], why: "Constraining the choice reduces errors; it does not remove them." },
   ],
   interview: [{ q: "What problem does a semantic layer solve?", weak: "It speeds up queries.",
     strong: "Metric logic copied into many dashboards drifts apart. A semantic layer defines it once and serves every tool, so changes happen in one place. It depends on well-modelled tables underneath.",

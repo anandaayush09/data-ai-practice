@@ -14,7 +14,7 @@ print(round(share, 3), assign(7, 'checkout') == assign(7, 'checkout'))`,
       steps: ["The hash of experiment name plus user id gives a number that looks random but never changes.", "The first two lines show that the same users are split differently by another experiment.", "Over 10,000 users the split is close to one half.", "Asking twice gives the same answer, so a returning user sees one version."] },
   practice: [
     { kind: "choice", prompt: "A test changes the payment page. Who should be in the analysis?",
-      options: ["Users who reached the payment page, counted the same way in both groups", "All visitors to the site", "Only users who completed payment", "Only users who saw the new page, compared with everyone else"],
+      options: ["Users who reached the payment page, counted the same way in both groups", "All visitors to the site", "Only users who completed payment", "Only users who saw the new page, compared with everyone else on the site"],
       answer: [0], why: "Others cannot be affected and only add noise. Filtering on completion would compare groups after the effect." },
     { kind: "python", prompt: "Write `bucket(user_id, experiment, shares)` where `shares` is a list of `(name, percent)` adding to 100. Use the SHA-256 of `\"experiment:user_id\"`, first 8 hex digits, modulo 100.",
       starter: r`def bucket(user_id, experiment, shares):
@@ -33,7 +33,7 @@ assert 0.07 < got.count('b') / 5000 < 0.13
 assert got == [bucket(u, 'x', s) for u in range(5000)]
 assert got != [bucket(u, 'y', s) for u in range(5000)]` },
     { kind: "choice", prompt: "A test randomised users but reports 2 million page views as the sample size, with a tiny p-value. What is wrong?",
-      options: ["Page views from one user are related, so the uncertainty is understated; analyse per user or cluster the errors", "Two million is too small", "Page views cannot be counted", "Nothing is wrong"],
+      options: ["Page views from one user are related, so the uncertainty is understated; analyse per user or cluster the errors", "Two million page views is too small a sample to support a p-value that tiny, so the test needs to run for longer", "Page views cannot be counted", "Nothing is wrong"],
       answer: [0], why: "The number of independent units is the number of users randomised." },
   ],
   held: { kind: "choice", prompt: "A delivery app tests new driver pay by randomly assigning drivers in one city. The main risk is:",
