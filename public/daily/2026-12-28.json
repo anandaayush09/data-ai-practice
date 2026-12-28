@@ -1,0 +1,163 @@
+{
+  "slots": {
+    "morning": [
+      {
+        "role": "da",
+        "q": "What is a star schema, and why would you use it for a Power BI model instead of one wide table?",
+        "why": "It shows whether you can design a model that gives correct numbers and stays fast, not only draw charts on top of it.",
+        "weak": "It is when tables are connected like a star. It is faster, so we use it.",
+        "strong": "A star schema has a fact table in the middle that records events at one clear grain, for example one row per order line, with numbers and keys. Around it are dimension tables such as Date, Product, Customer and Store that hold the descriptive columns, each joined one-to-many to the fact table. I prefer it to one wide table because descriptions are stored once, filters flow in one predictable direction from dimension to fact, DAX measures stay simple, and several fact tables can share the same dimensions. A wide table repeats values, makes it easy to double count something stored at a coarser grain, and cannot list a product that has had no sales. The first thing I decide is the grain of the fact table, because mixing grains causes most wrong totals.",
+        "structure": "Fact at one grain, dimensions around it, one-to-many filters, why better than wide, grain first",
+        "followups": [
+          "How is a snowflake schema different?",
+          "When can a many-to-many relationship give misleading totals?",
+          "How would you handle a product whose category changes over time?"
+        ],
+        "source": {"url": "https://www.autointerviewai.com/data-analyst", "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers", "date": "2026-11", "kind": "guide"}
+      },
+      {
+        "role": "ds",
+        "q": "What is overfitting, how would you detect it, and what would you do about it?",
+        "why": "A basic question that separates people who have trained and debugged models from people who only memorised a definition.",
+        "weak": "Overfitting is when accuracy is very high. We fix it with regularisation.",
+        "strong": "A model overfits when it learns noise or quirks of the training data, so it does well there and worse on new data. I detect it by comparing training and validation scores, using cross-validation, or a time-based split if the data has an order. A large, stable gap is the sign, and a learning curve shows whether more data is likely to close it. The fixes are more or better data, a simpler model (shallower trees, fewer features), regularisation, early stopping, dropout for neural networks, or averaging many models as a random forest does. I would also check for leakage, because a suspiciously good validation score is a different problem. The test set stays untouched until the end, otherwise I start overfitting to it too.",
+        "structure": "Define, detect with the train-validation gap, fix, protect the test set",
+        "followups": [
+          "What does it mean if training and validation scores are both poor?",
+          "How do L1 and L2 regularisation differ?",
+          "Why can random shuffling be wrong for cross-validation?"
+        ],
+        "source": {"url": "https://www.geeksforgeeks.org/interview-experiences/accenture-interview-experience-for-llm-operations-engineer-experienced/", "title": "Accenture Interview Experience for LLM Operations Engineer", "date": "2025-11", "kind": "candidate"}
+      },
+      {
+        "role": "ai",
+        "q": "A client wants a model that answers questions about their company policies. Would you use RAG, fine-tuning or both?",
+        "why": "It tests whether you choose a method from the problem, cost and upkeep, not from what sounds advanced.",
+        "weak": "Fine-tune the model on all the policy documents so it knows them.",
+        "strong": "I would start with RAG. Policies change, answers should point to the clause they came from, and different staff may be allowed to see different documents. Retrieval handles all three: update the index, show the cited passage, and filter by permission before anything reaches the model. Fine-tuning is better for changing behaviour, such as tone, a fixed output format or a narrow repeated task. It is a poor way to store facts because they are hard to update or trace and the model can still state them wrongly. Before either, I would try a good prompt and build a small set of real questions with correct answers. If retrieval is right but the style or format still fails after prompting, I would add fine-tuning on top. If the documents are very small, putting them straight into the context may be enough.",
+        "structure": "Knowledge goes to RAG, behaviour to fine-tuning, measure first, combine only if needed",
+        "followups": [
+          "How would you tell a retrieval failure from a generation failure?",
+          "What should the system do when no policy covers the question?",
+          "What makes RAG expensive at high traffic?"
+        ]
+      }
+    ],
+    "noon": [
+      {
+        "q": "Table orders(order_id, customer, order_date, amount):\n1 | Anu | 2026-10-05 | 500\n2 | Anu | 2026-11-02 | 300\n3 | Bala | 2026-10-20 | 700\n4 | Chen | 2026-11-15 | 400\n5 | Chen | 2026-12-01 | 250\n6 | Bala | 2026-12-10 | 100\nFor each month, what percentage of its customers ordered again in the very next month? Leave out the latest month.",
+        "why": "Retention is everyday product analytics, and it tests self joins, date handling and counting people rather than rows.",
+        "weak": "Group by month and count customers, then divide each month's count by the previous month's count. This compares totals, not the same people.",
+        "strong": "First reduce to one row per customer per month, then left join that to itself one month later. In SQLite:\n\nWITH m AS (\n  SELECT DISTINCT customer, date(order_date, 'start of month') AS month FROM orders\n)\nSELECT a.month, COUNT(*) AS customers, COUNT(b.customer) AS retained,\n       ROUND(100.0 * COUNT(b.customer) / COUNT(*), 1) AS retention_pct\nFROM m a\nLEFT JOIN m b ON b.customer = a.customer AND b.month = date(a.month, '+1 month')\nWHERE a.month < (SELECT MAX(month) FROM m)\nGROUP BY a.month\nORDER BY a.month;\n\nResult: October 2 customers, 1 retained, 50.0; November 2 customers, 1 retained, 50.0. Bala ordered in October and December, which does not count as next-month retention for October. In PostgreSQL I would use DATE_TRUNC and INTERVAL '1 month'. If the latest complete month is not the latest month in the data, I would filter on a calendar date instead.",
+        "structure": "One row per customer-month, left self join, count matches, drop the unfinished month",
+        "followups": [
+          "How would you build a full cohort table by first order month?",
+          "Why DISTINCT before the join?",
+          "What would an inner join do to the percentage?"
+        ],
+        "source": {"url": "https://www.autointerviewai.com/data-analyst", "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers", "date": "2026-11", "kind": "guide"}
+      },
+      {
+        "q": "Write a Python function that takes a query vector and a dictionary of document id to vector, and returns the k documents most similar by cosine similarity. No NumPy.",
+        "why": "It is the core of retrieval, and it shows whether you understand what a vector database does and can handle edge cases.",
+        "weak": "Multiply the vectors, add them up, sort everything and return the top k, without normalising or checking for zero vectors.",
+        "strong": "import heapq, math\n\ndef top_k(query, docs, k=3):\n    def unit(v):\n        norm = math.sqrt(sum(x * x for x in v))\n        return [x / norm for x in v] if norm else None\n    q = unit(query)\n    if q is None or k <= 0:\n        return []\n    scored = ((sum(a * b for a, b in zip(q, d, strict=True)), doc_id)\n              for doc_id, v in docs.items() if (d := unit(v)))\n    return [(doc_id, score) for score, doc_id in heapq.nlargest(k, scored)]\n\nCosine similarity is the dot product of unit vectors, so length does not matter, only direction. strict=True (Python 3.10+) raises an error if dimensions differ instead of silently cutting them. A heap costs O(n log k) instead of O(n log n) for a full sort. In a real system I would normalise once at indexing time, and use an approximate index such as HNSW when there are too many documents to scan.",
+        "structure": "Normalise, dot product, keep top k with a heap, edge cases, how to scale",
+        "followups": [
+          "When would dot product and cosine give different rankings?",
+          "What do you give up with approximate nearest neighbour search?",
+          "How would you add a filter such as only this user's documents?"
+        ]
+      },
+      {
+        "q": "In Power BI you have a measure [Total Sales] and a Date table related to Sales. Write DAX for sales in the same period last year and year-on-year growth.",
+        "why": "Time intelligence is asked often because it shows whether you understand filter context and why a proper date table matters.",
+        "weak": "Subtract 365 days from today and sum those sales, then divide this year by last year.",
+        "strong": "Sales LY =\nCALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))\n\nSales YoY % =\nVAR Curr = [Total Sales]\nVAR Prev = [Sales LY]\nRETURN\n    IF(\n        NOT ISBLANK(Curr) && NOT ISBLANK(Prev),\n        DIVIDE(Curr - Prev, Prev)\n    )\n\nCALCULATE changes the filter context to the same dates one year earlier. The Date table should have one row per day with no gaps, cover full years, be marked as a date table and be the one used on the visual. DIVIDE avoids a divide-by-zero error, and the IF stops future or first-year periods showing a false -100% or a meaningless value. I would also watch for a part-finished month being compared with a full month last year, and limit last year to the dates that have data this year.",
+        "structure": "Date table, CALCULATE with a shifted period, DIVIDE, blank and partial-period guards",
+        "followups": [
+          "How would you write a year-to-date measure?",
+          "How does DATEADD differ from SAMEPERIODLASTYEAR?",
+          "What changes if the financial year starts in April?"
+        ]
+      }
+    ],
+    "evening": [
+      {
+        "q": "Tell me about a time your work was criticised. What did you do with the feedback?",
+        "why": "They want to see if you can separate the work from yourself and change something because of it.",
+        "weak": "I usually do not get criticism, because I check everything carefully.",
+        "strong": "Model to adapt: In [your example: project or task], [your example: who] told me that [your example: the specific criticism]. My first step was to ask what they needed and get one concrete case, instead of defending the work. I checked it and found [your example: what was fair and what was not]. I then [your example: the change you made], and showed it to them again. The result was [your example: measurable or observable outcome]. Since then I [your example: the habit you kept, such as agreeing the question and metric definitions before building].",
+        "structure": "Situation, criticism, how you checked it, change, lasting habit",
+        "followups": [
+          "What if you still think the feedback was wrong?",
+          "What feedback have you received more than once?"
+        ],
+        "source": {"url": "https://www.autointerviewai.com/data-analyst", "title": "Data Analyst Interview Questions 2026: 41 Real, With Answers", "date": "2026-11", "kind": "guide"}
+      },
+      {
+        "q": "Tell me about yourself and why you want to work in data or AI.",
+        "why": "It opens most interviews and shows whether you can give a short, relevant account and point the conversation to your best work.",
+        "weak": "Reciting your resume from school onwards, or saying data is the future and pays well.",
+        "strong": "Model to adapt, about a minute: I am [your example: current role or degree]. What drew me to this work was [your example: a real moment where data or a model changed a decision or solved a problem]. Since then I have built [your example: one project, the problem, your part and the result], using [your example: two or three tools you can defend in detail]. I am looking for a role where I can [your example: what you want to get better at], and this one fits because [your example: a specific thing in the job description or the company's work]. Stop there and let the interviewer pick what to explore.",
+        "structure": "Now, why this field, best proof, why this role",
+        "followups": [
+          "Which part of that project did you personally do?",
+          "Why this company rather than another in the same field?",
+          "What would you do differently on that project now?"
+        ],
+        "source": {"url": "https://www.geeksforgeeks.org/interview-experiences/tiger-analytics-interview-experience-for-trainee-analyst-on-campus-2027/", "title": "Tiger Analytics Interview Experience for Trainee Analyst (On-Campus) 2027", "date": "2026-11", "kind": "candidate"}
+      },
+      {
+        "q": "Case: a weekend discount campaign raised orders by 20%. The marketing head calls it a success. How would you check whether it was worth it?",
+        "why": "It tests whether you think about what would have happened anyway and about profit, not just the headline number.",
+        "weak": "Orders went up 20% and the campaign ran that weekend, so it worked.",
+        "strong": "I would ask what the goal was: profit, new customers or clearing stock. Then I need a baseline for what the weekend would have looked like without the campaign. A randomly held-out group is best. Without one, I would compare with similar cities or past weekends, adjusted for season, pay day and festivals, and say the estimate is weaker. Next, count the money: extra contribution margin from added orders, minus the discount given to people who would have bought anyway, minus campaign costs. I would check whether orders were only pulled forward from the following week, whether average order value fell, and whether new customers came back. My answer to the marketing head would give the estimate, its uncertainty, and a holdout plan for the next campaign.",
+        "structure": "Goal, baseline, profit not orders, side effects, better test next time",
+        "followups": [
+          "How large should the holdout group be?",
+          "What if margin fell but new customer numbers doubled?",
+          "How long would you wait before judging repeat behaviour?"
+        ]
+      }
+    ],
+    "night": [
+      {
+        "q": "Mock round. A quick-commerce company wants a daily demand forecast for each product at each of its dark stores, used to decide next morning's stock. How would you approach it?",
+        "why": "It tests whether you can turn a business decision into a modelling problem before picking an algorithm.",
+        "weak": "I would train an LSTM on past sales and check the RMSE.",
+        "strong": "I would first pin down the decision: what is ordered, by when, with what lead time and shelf life, and what a stock-out costs compared with wasted stock. The target is demand per product, store and day, and sales understate it when an item was out of stock, so I would flag those days. Features would include recent sales, day of week, price and discounts, holidays and local events, using only what is known when the order is placed. I would start with a simple baseline, such as the same weekday's recent average, then try one gradient-boosted model across all product-store pairs. Validation would be rolling time splits, never random. Because the two error costs differ, I would forecast quantiles and choose the stock level from the cost of each side. New and slow items would borrow from similar products or stores.",
+        "structure": "Decision, true demand, features available in time, baseline, time-based validation, costs",
+        "followups": [
+          "Which error metric would you report, and why not MAPE?",
+          "How would you forecast a product launched yesterday?",
+          "What leakage is easy to introduce here?"
+        ]
+      },
+      {
+        "q": "Your model beats the baseline offline, but a month after launch, stores report more stock-outs of fast-selling items. How do you find the cause?",
+        "why": "It tests debugging across data, model and process, and whether you know offline scores can hide business failures.",
+        "weak": "The model needs retraining with more data.",
+        "strong": "I would measure first: which items, stores and days, compared with the same before launch or in stores not yet using the model. Then I would walk the chain. Was the forecast low, or was the forecast fine and the order cut by pack sizes, shelf space, late delivery or a manual override? Did live inputs match training, for example a promotion feed arriving late? Was demand on past stock-out days treated as true demand, which trains the model to under-order exactly the popular items and makes it worse over time? Is the model predicting the average when the business needs a higher quantile for these items? An overall score can also look good because many slow items dominate it, so I would report error and bias for fast sellers separately. Meanwhile I would fall back to the old rule or add a buffer for the affected items.",
+        "structure": "Scope it, forecast or execution, data mismatch, censored demand, segment the metric, contain",
+        "followups": [
+          "How would you estimate demand lost during a stock-out?",
+          "What is forecast bias, and how does it differ from error?",
+          "What would you monitor daily?"
+        ]
+      },
+      {
+        "q": "The fixes are in. The operations head asks you to prove the new forecast is worth rolling out to all stores. What do you do?",
+        "why": "It tests experiment design where simple user-level A/B testing does not fit, and whether you judge success in business terms.",
+        "weak": "Show that the forecast error is lower than before and roll it out.",
+        "strong": "I would run a staged test with stores as the unit, because stock decisions are made per store. I would pair similar stores by volume, location type and past waste and availability, then randomly give one of each pair the new forecast. Before starting, we agree the main measures, such as availability and waste value, plus guardrails such as staff workload and delivery delays, and what result would justify rollout. It should run for several full weeks and record manual overrides. With few stores I would use the pre-period as a covariate or a difference-in-differences comparison to reduce noise, and report the range of likely effects. I would also check that treated stores do not take stock from control stores through a shared warehouse. Then roll out in waves and keep a small holdout for a while.",
+        "structure": "Store-level randomisation, matched pairs, agreed metrics, run time, spillover, staged rollout",
+        "followups": [
+          "Why not split by customer?",
+          "What if availability improves but waste also rises?",
+          "How would a festival week affect the test?"
+        ]
+      }
+    ]
+  }
+}
