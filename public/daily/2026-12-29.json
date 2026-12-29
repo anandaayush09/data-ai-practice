@@ -1,0 +1,123 @@
+{
+  "slots": {
+    "morning": [
+      {
+        "role": "da",
+        "q": "You LEFT JOIN a customers table to an orders table and get more rows than there are customers. Why, and how do you keep one row per customer?",
+        "why": "Joins that silently multiply rows are a common cause of wrong totals in real reports.",
+        "weak": "A left join keeps the rows of the left table, so the extra rows must be duplicates. I would add DISTINCT.",
+        "strong": "A left join keeps every customer at least once, but a customer with several matching orders appears once per order. With three customers who have 2, 1 and 0 orders I get 4 rows. If I need one row per customer, I first aggregate orders by customer_id (count, total, last order date) in a CTE and then join to that. DISTINCT only hides the problem and does not fix a SUM that was already inflated by a second one-to-many join. I also check whether the key is unique in each table before joining, and compare row counts and totals before and after.",
+        "structure": "Name the grain → one-to-many multiplies → aggregate first → verify counts and totals",
+        "followups": ["What changes if you put a condition on the orders table in WHERE instead of ON?", "How would you find out which keys are duplicated?"],
+        "source": { "url": "https://www.oahelper.in/interview-experience/MzU4MA", "title": "MathCo AI Analyst interview experience", "date": "2026-10", "kind": "candidate" }
+      },
+      {
+        "role": "ds",
+        "q": "What is data leakage? Give two ways it sneaks into a model and how you would catch it.",
+        "why": "Leakage makes offline scores look great and production results poor, so interviewers check that you distrust a good number.",
+        "weak": "Leakage is when the test data gets into the training data. A train-test split prevents it.",
+        "strong": "Leakage is when the model learns from information it will not have at prediction time. One route is preprocessing: fitting a scaler, imputer or target encoding on the whole dataset before splitting, so test rows influence training. Another is a feature recorded after the outcome, such as a cancellation reason in a churn model. It also happens when rows from the same customer, or future rows, land on both sides of a split. To catch it I question suspiciously high scores and dominant features, ask when each column gets filled in, split by time or by group where that matches real use, and fit all preprocessing inside a pipeline on the training folds only.",
+        "structure": "Define by prediction time → preprocessing, future features, bad split → how to detect → pipeline",
+        "followups": ["How would you split data for a demand forecasting model?", "Why is target encoding especially risky?"],
+        "source": { "url": "https://aiengineerinsights.com/blog/ai-engineer-interview-questions/", "title": "AI Engineer Interview Questions (2026): What Gets Asked, Round by Round", "date": "2026-11", "kind": "guide" }
+      },
+      {
+        "role": "ai",
+        "q": "What is an embedding, and why would you use a vector database instead of comparing the query with every stored vector?",
+        "why": "Semantic search sits under most LLM applications, and they want to see that you understand the trade-off, not just a product name.",
+        "weak": "An embedding converts text to numbers, and a vector database stores those numbers. It is needed for RAG.",
+        "strong": "An embedding is a fixed-length list of numbers produced by a model so that texts with similar meaning lie close together, usually measured by cosine similarity or dot product. Comparing the query with every vector is exact and perfectly fine for a few thousand items. As the collection grows, that cost rises linearly, so vector databases use approximate nearest-neighbour indexes such as HNSW or IVF that search only part of the data, giving up a little recall for much lower latency. They also add metadata filtering, updates and persistence. I would keep the same embedding model for documents and queries, and re-embed everything if I change it.",
+        "structure": "Meaning as distance → exact search is fine when small → approximate index at scale → recall versus speed",
+        "followups": ["When does embedding search fail and keyword search do better?", "How would you choose an embedding model for your documents?"],
+        "source": { "url": "https://www.oahelper.in/interview-experience/MzU4MA", "title": "MathCo AI Analyst interview experience", "date": "2026-10", "kind": "candidate" }
+      }
+    ],
+    "noon": [
+      {
+        "q": "Table orders(order_id, customer_id, order_date):\n\n1 | C1 | 2026-11-05\n2 | C2 | 2026-11-18\n3 | C3 | 2026-11-30\n4 | C1 | 2026-12-02\n5 | C4 | 2026-12-10\n6 | NULL | 2026-12-15\n\nThe NULL is a guest checkout. Write a query for the customers who ordered in November 2026 but not in December 2026.",
+        "why": "It tests anti-joins, date ranges and whether you know how NULL behaves.",
+        "weak": "SELECT customer_id FROM orders WHERE MONTH(order_date) = 11 AND customer_id NOT IN (SELECT customer_id FROM orders WHERE MONTH(order_date) = 12). The guest NULL in December makes this return no rows at all.",
+        "strong": "SELECT DISTINCT n.customer_id\nFROM orders n\nWHERE n.order_date >= '2026-11-01' AND n.order_date < '2026-12-01'\n  AND NOT EXISTS (\n    SELECT 1 FROM orders d\n    WHERE d.customer_id = n.customer_id\n      AND d.order_date >= '2026-12-01' AND d.order_date < '2027-01-01'\n  )\nORDER BY n.customer_id;\n\nThe result is C2 and C3. NOT EXISTS is safe with the NULL, and half-open date ranges include the year and still work if the column later stores times.",
+        "structure": "Set A → anti-join against set B → handle NULL → half-open dates",
+        "followups": ["Rewrite it with a LEFT JOIN. Where must the December condition go?", "How would you report this as a retention rate for every month?"],
+        "source": { "url": "https://evikaacademy.com/blog/data-analyst-interview-preparation-india-2026", "title": "Data Analyst Interview Preparation India 2026", "date": "2026-09", "kind": "guide" }
+      },
+      {
+        "q": "In Python, write a function that takes a query vector and a list of document vectors and returns the indexes of the k most similar documents by cosine similarity. Do not use a library for the similarity.",
+        "why": "It is the core of retrieval, and it shows whether you handle edge cases in small code.",
+        "weak": "Compute the dot product of the query with each document and sort. This ignores vector length, so long vectors win even when their direction is worse.",
+        "strong": "import heapq, math\n\ndef top_k(query, docs, k):\n    def norm(v):\n        return math.sqrt(sum(x * x for x in v))\n    q = norm(query)\n    def score(i):\n        d = norm(docs[i])\n        if q == 0 or d == 0:\n            return 0.0\n        return sum(a * b for a, b in zip(query, docs[i])) / (q * d)\n    return heapq.nlargest(k, range(len(docs)), key=score)\n\nFor n documents of length m this is O(nm + n log k). In production I would normalise document vectors once when storing them and use NumPy or a vector index.",
+        "structure": "Cosine formula → guard zero vectors → heap for top k → state complexity and speed-ups",
+        "followups": ["If all vectors are already unit length, what simplifies?", "What would you change for ten million documents?"],
+        "source": { "url": "https://aiengineerinsights.com/blog/ai-engineer-interview-questions/", "title": "AI Engineer Interview Questions (2026): What Gets Asked, Round by Round", "date": "2026-11", "kind": "guide" }
+      },
+      {
+        "q": "In pandas you have sales(order_id, product_id, qty) and products(product_id, price). Add the price to each sale, find the sales whose product is missing from products, and compute total revenue.",
+        "why": "Merging and checking what did not match is daily analyst work.",
+        "weak": "pd.merge(sales, products) and then multiply qty by price. The default inner join silently drops the unmatched sales.",
+        "strong": "m = sales.merge(products, on='product_id', how='left',\n                validate='many_to_one', indicator=True)\nmissing = m[m['_merge'] == 'left_only']\nrevenue = (m['qty'] * m['price']).sum()\n\nhow='left' keeps every sale, validate raises an error if products has a repeated product_id, and indicator marks the unmatched rows. The sum skips missing prices, so I report the number of unmatched sales next to the revenue instead of presenting the total as complete.",
+        "structure": "Left merge → validate the key → isolate unmatched → report the gap",
+        "followups": ["What happens to revenue if products lists a product twice and you do not validate?", "How would you compute revenue per product including products with no sales?"],
+        "source": { "url": "https://evikaacademy.com/blog/data-analyst-interview-preparation-india-2026", "title": "Data Analyst Interview Preparation India 2026", "date": "2026-09", "kind": "guide" }
+      }
+    ],
+    "evening": [
+      {
+        "q": "Tell me about yourself.",
+        "why": "It opens most interviews and shows whether you can pick what matters for this role and say it briefly.",
+        "weak": "Reading the resume from school onwards for five minutes, ending with no link to the role.",
+        "strong": "Model answer, about one minute: I am [your current role or degree] and I work mainly with [your two or three strongest skills]. Recently I [your example: a project, what you did, and the measured result]. Before that, [one line of relevant background]. I am looking for [the kind of work in this role], which is why this position interests me: [your specific reason].",
+        "structure": "Present → one proof with a result → relevant past → why this role",
+        "followups": ["Walk me through that project: what was your own part?", "What would you do differently on it now?"],
+        "source": { "url": "https://evikaacademy.com/blog/data-analyst-interview-preparation-india-2026", "title": "Data Analyst Interview Preparation India 2026", "date": "2026-09", "kind": "guide" }
+      },
+      {
+        "q": "Tell me about a mistake you made in your work. What did you do about it?",
+        "why": "They want honesty, ownership and a change in how you work, not a perfect record.",
+        "weak": "I cannot think of a real mistake, I am very careful. Or a story where the fault was really someone else's.",
+        "strong": "Model answer: In [your example: project or task], I [the mistake, stated plainly, such as a filter that left out some rows]. I noticed it when [how it surfaced]. I told [who was affected] straight away, explained what was wrong and what was not, and [how you fixed it]. Since then I [the specific check or habit you added], and [evidence that it has helped]. Pick a mistake that mattered but that you handled well.",
+        "structure": "Mistake → who you told → fix → the check you added",
+        "followups": ["What would have caught it earlier?", "How did the other person react?"],
+        "source": { "url": "https://evikaacademy.com/blog/data-analyst-interview-preparation-india-2026", "title": "Data Analyst Interview Preparation India 2026", "date": "2026-09", "kind": "guide" }
+      },
+      {
+        "q": "Case: a coffee shop chain is thinking of raising the price of a cup from 150 to 170 rupees. How would you decide whether to do it?",
+        "why": "It tests whether you can turn a vague pricing question into numbers, assumptions and a safe experiment.",
+        "weak": "Raising the price increases revenue, so they should do it as long as customers like the coffee.",
+        "strong": "I would first ask whether the aim is profit, revenue or footfall. Then I work out the break-even: if a cup costs 60 rupees to make, the margin goes from 90 to 110, so profit on coffee holds as long as cups sold fall by less than about 18% (1 minus 90/110). Next I estimate the likely drop from past price changes, competitor prices and customer segments, and include lost sales of food bought with the coffee. Then I test the new price in a few comparable stores for several weeks against matched stores, tracking cups, basket value, footfall and repeat visits, and roll out only if total margin holds.",
+        "structure": "Goal → break-even drop → evidence on demand → knock-on sales → store test",
+        "followups": ["How would you choose the test and control stores?", "What could make a two-week test misleading?"],
+        "source": { "url": "https://www.oahelper.in/interview-experience/MzU4MA", "title": "MathCo AI Analyst interview experience", "date": "2026-10", "kind": "candidate" }
+      }
+    ],
+    "night": [
+      {
+        "q": "Mock round. A company of 3,000 employees wants a chatbot that answers questions from its internal policy documents. Some documents are only for managers. How would you design it?",
+        "why": "An internal-documents assistant is a frequent design prompt that covers retrieval, permissions and evaluation together.",
+        "weak": "Put all the documents into a vector database, send the top chunks to an LLM, and tell it in the prompt not to show manager documents to other staff.",
+        "strong": "I would ask about document formats, how often they change, languages, expected volume and what a wrong answer costs. Ingestion parses the documents, chunks them by section and stores each chunk with its source, version and allowed roles. At query time the user's role comes from the login system, and retrieval filters on it before anything reaches the model, so the prompt is never the security boundary. I would combine keyword and vector search, rerank, and ask the model to answer only from the retrieved text, cite it, and say when it cannot find an answer. I would start with a small set of real questions for testing, log failures and re-index when documents change.",
+        "structure": "Clarify → ingest with permissions → filter before retrieval → cited answers or decline → test and update",
+        "followups": ["When would a simpler search page be enough?", "What happens when two versions of a policy are both indexed?"],
+        "source": { "url": "https://aiengineerinsights.com/blog/ai-engineer-interview-questions/", "title": "AI Engineer Interview Questions (2026): What Gets Asked, Round by Round", "date": "2026-11", "kind": "guide" }
+      },
+      {
+        "q": "In the pilot, employees say the bot often answers 'I could not find that' even though the policy exists. How do you debug it?",
+        "why": "It checks whether you separate retrieval failures from generation failures instead of just changing the model.",
+        "weak": "I would switch to a bigger model and rewrite the prompt to tell it to try harder.",
+        "strong": "I collect the failing questions and note which document and section should have answered each. Then I look at what was retrieved. If the right chunk is absent, I check that the file was parsed and indexed, that the permission filter did not wrongly exclude it, and whether employees use different words from the policy, which hybrid search, query rewriting or better chunking can address. If the right chunk was retrieved but the bot still declined, the problem is in the prompt, the context order or a chunk that lost its heading. I change one thing at a time and re-run the whole question set, including questions that should be declined.",
+        "structure": "Collect failures → was it retrieved? → fix that stage → re-run all, including true unknowns",
+        "followups": ["Which two numbers would you track for retrieval and for answers?", "How do you stop the fix from causing made-up answers?"],
+        "source": { "url": "https://masterprompting.net/blog/ai-engineer-interview-questions-rag-agents-evals", "title": "AI Engineer Interview Questions on RAG, Agents and Evals", "date": "2026-10", "kind": "guide" }
+      },
+      {
+        "q": "Three months after launch the monthly LLM bill has doubled while the number of users has stayed about the same. What do you do?",
+        "why": "Cost control is part of running an LLM product, and the right answer starts with measurement.",
+        "weak": "Move everything to the cheapest model.",
+        "strong": "I break the bill down by feature and by request: number of calls, input tokens, output tokens and model, compared with the earlier month. With flat users, likely causes are longer conversation history, more or larger retrieved chunks, retries or loops, a prompt or model change, or a few heavy users or automated jobs. I fix the cause found, for example by trimming history, retrieving fewer chunks after reranking, capping output and retries, using prompt caching for the fixed prefix, or sending simple questions to a smaller model. Each change is checked against the test questions for quality, and I add per-request cost logging with an alert.",
+        "structure": "Break down the bill → find what grew → targeted fix → check quality → alert",
+        "followups": ["What should stay at the start of the prompt for caching to work?", "How would you decide which questions go to the smaller model?"],
+        "source": { "url": "https://masterprompting.net/blog/ai-engineer-interview-questions-rag-agents-evals", "title": "AI Engineer Interview Questions on RAG, Agents and Evals", "date": "2026-10", "kind": "guide" }
+      }
+    ]
+  }
+}
