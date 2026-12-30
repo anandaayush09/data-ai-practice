@@ -1,0 +1,201 @@
+{
+ "slots": {
+  "morning": [
+   {
+    "q": "What is a star schema, and why is it usually preferred over one wide flat table in Power BI?",
+    "why": "Interviewers check whether you can model data, not only draw charts. A poor model is a common cause of slow reports and wrong totals.",
+    "weak": "A star schema is when tables are arranged like a star. It is better because it is the best practice.",
+    "strong": "A star schema has a fact table in the middle, holding one row per event at a clearly stated grain (for example one row per order line) with numbers such as quantity and amount. Around it are dimension tables such as date, product and store, each with one row per item and the attributes used to filter and group. Relationships are one-to-many, filtering from dimension to fact. Compared with one flat table: descriptive text is stored once instead of on every row, filters and DAX behave predictably, a second fact table such as targets can share the same dimensions, and items with no sales still appear in the dimension. A flat table can be fine for a small one-off analysis.",
+    "structure": "Grain -> facts -> dimensions -> one-to-many -> why it helps -> when flat is fine",
+    "followups": [
+     "How is a snowflake schema different?",
+     "What goes wrong with a many-to-many relationship?",
+     "How would you handle a product whose category changes over time?"
+    ],
+    "role": "da",
+    "source": {
+     "url": "https://www.masaischool.com/resources/data-analyst-interview-questions",
+     "title": "Data Analyst Interview Questions in India: Rounds, 30 Model Answers, a Worked Case and a 2-Week Plan",
+     "date": "2026-11",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "Explain Type I error, Type II error and power. How would you choose the sample size for an A/B test?",
+    "why": "It shows whether you plan an experiment before running it, instead of only reading a p-value afterwards.",
+    "weak": "Type I is false positive and Type II is false negative. For sample size I would run the test until it becomes significant.",
+    "strong": "A Type I error is concluding there is an effect when there is none; its rate is limited by the significance level alpha, often 0.05. A Type II error is missing a real effect; its rate is beta. Power is 1 - beta, the chance of detecting an effect of a given size, often set to 0.8. To size a test I fix the baseline rate, the smallest change worth acting on, alpha and power, then compute the users needed per group. Smaller effects need many more users: halving the detectable change needs roughly four times the sample. I turn that into a duration, cover at least one or two full weeks, and do not stop early just because the p-value dips below 0.05, unless I planned a sequential test.",
+    "structure": "Two errors -> power -> four inputs -> duration -> no peeking",
+    "followups": [
+     "Which error is worse for a fraud model change, and why?",
+     "What if the site does not have enough traffic?",
+     "Why does checking the result every day inflate false positives?"
+    ],
+    "role": "ds",
+    "source": {
+     "url": "https://hirestepx.com/blog/data-science-interview-india-2026",
+     "title": "Data Science Interview Questions India 2026: ML, Python",
+     "date": "2026-05",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "When would you use better prompting, retrieval (RAG) or fine-tuning to improve an LLM application?",
+    "why": "It tests judgement on cost and effort, and whether you diagnose the failure before picking a technique.",
+    "weak": "Fine-tuning is the most powerful, so I would fine-tune the model on company data.",
+    "strong": "I first collect failing examples and see why they fail. If the instructions are unclear or the format is wrong, I improve the prompt with clear rules and a few examples, which is cheapest. If the model lacks facts, or the facts change or are private, I use RAG so answers come from current documents, can be cited, and can respect access rights. If it has the facts but cannot reliably follow a style, a label set or a narrow task, or I want a smaller and cheaper model to do that task, I consider fine-tuning, which needs good labelled data and upkeep. These can be combined. Each change is compared on the same evaluation set.",
+    "structure": "Diagnose -> prompt for instructions -> RAG for knowledge -> fine-tune for behaviour -> measure",
+    "followups": [
+     "Why is fine-tuning a poor way to add facts that change every week?",
+     "How would you build the evaluation set?",
+     "How would long-context prompting change your answer?"
+    ],
+    "role": "ai"
+   }
+  ],
+  "noon": [
+   {
+    "q": "Table events(user_id, event, event_time), all on one day:\nU1 | view | 10:00\nU1 | cart | 10:05\nU1 | purchase | 10:10\nU2 | view | 10:20\nU2 | cart | 10:25\nU3 | view | 10:30\nU3 | view | 10:40\nU4 | view | 11:00\nU4 | purchase | 11:02\nU5 | cart | 09:00\n\nWrite SQL for a strict view -> cart -> purchase funnel: users at each step (in that time order) and the step conversion rates.",
+    "why": "Funnel analysis is everyday product work. It checks whether you count users rather than rows and respect the order of steps.",
+    "weak": "SELECT event, COUNT(*) FROM events GROUP BY event; then divide the numbers.",
+    "strong": "I find each user's first view, then the first cart after it, then any purchase after that cart, and LEFT JOIN the steps so users who drop off stay in the count.\n\nWITH v AS (\n  SELECT user_id, MIN(event_time) AS t FROM events\n  WHERE event = 'view' GROUP BY user_id\n),\nc AS (\n  SELECT e.user_id, MIN(e.event_time) AS t FROM events e\n  JOIN v ON v.user_id = e.user_id AND e.event_time > v.t\n  WHERE e.event = 'cart' GROUP BY e.user_id\n),\np AS (\n  SELECT DISTINCT e.user_id FROM events e\n  JOIN c ON c.user_id = e.user_id AND e.event_time > c.t\n  WHERE e.event = 'purchase'\n)\nSELECT COUNT(v.user_id) AS viewed,\n       COUNT(c.user_id) AS carted,\n       COUNT(p.user_id) AS bought,\n       ROUND(100.0 * COUNT(c.user_id) / NULLIF(COUNT(v.user_id), 0), 1) AS view_to_cart_pct,\n       ROUND(100.0 * COUNT(p.user_id) / NULLIF(COUNT(c.user_id), 0), 1) AS cart_to_buy_pct\nFROM v\nLEFT JOIN c ON c.user_id = v.user_id\nLEFT JOIN p ON p.user_id = v.user_id;\n\nResult: viewed 4, carted 2, bought 1, view to cart 50.0%, cart to buy 50.0%. U5 is excluded (no view) and U4 bought without a cart, so I would raise that with the team: if a buy-now button exists, a strict funnel undercounts purchases.",
+    "structure": "One row per user per step -> enforce time order -> LEFT JOIN -> divide by previous step -> question odd paths",
+    "followups": [
+     "Write it with conditional aggregation instead. What becomes harder?",
+     "How would you add a rule that each step must happen within 30 minutes?",
+     "How would you break the funnel down by device?"
+    ],
+    "source": {
+     "url": "https://www.masaischool.com/resources/data-analyst-interview-questions",
+     "title": "Data Analyst Interview Questions in India: Rounds, 30 Model Answers, a Worked Case and a 2-Week Plan",
+     "date": "2026-11",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "In pandas, df has columns city, category and price, and some prices are missing. Fill them sensibly and keep a record of what you filled.",
+    "why": "Missing data handling shows whether you think about why values are missing, not only which method removes the NaN.",
+    "weak": "df.fillna(0), or df.dropna().",
+    "strong": "First I check how much is missing and whether it is concentrated somewhere, because a broken feed for one city is a data problem to fix, not to fill. If filling is reasonable, I use the median of the same city and category, fall back to the category median, and flag the filled rows.\n\ndf[\"price_was_missing\"] = df[\"price\"].isna()\n\n# compute both medians before filling, so filled values do not shift them\nlocal = df.groupby([\"city\", \"category\"])[\"price\"].transform(\"median\")\noverall = df.groupby(\"category\")[\"price\"].transform(\"median\")\n\ndf[\"price\"] = df[\"price\"].fillna(local).fillna(overall)\n\nA price of 0 would distort averages, and dropping rows loses the other information. If a model uses this, the medians must come from the training data only.",
+    "structure": "Check the pattern -> flag -> group median -> fallback -> avoid leakage",
+    "followups": [
+     "Why the median and not the mean?",
+     "What is the difference between transform and agg after a groupby?",
+     "What would you do if 60% of one city's prices were missing?"
+    ],
+    "source": {
+     "url": "https://upplioai.com/resources/data-analyst-interview-questions-for-freshers",
+     "title": "Data Analyst Interview Questions for Freshers (India, 2026): SQL, Excel, Python, Statistics & Case Questions",
+     "date": "2026-11",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "Write a Python function that splits a long document into chunks of at most `size` words, with `overlap` words shared between neighbouring chunks.",
+    "why": "A small coding task from RAG work. It checks loop boundaries and input validation.",
+    "weak": "Slice the string every 200 characters in a loop, with no overlap or checks.",
+    "strong": "def chunk_words(text, size=200, overlap=40):\n    if size <= 0 or not 0 <= overlap < size:\n        raise ValueError(\"need size > 0 and 0 <= overlap < size\")\n    words = text.split()\n    chunks = []\n    for start in range(0, len(words), size - overlap):\n        chunks.append(\" \".join(words[start:start + size]))\n        if start + size >= len(words):\n            break\n    return chunks\n\nThe step is size - overlap, so overlap must be smaller than size or the loop cannot advance properly. The break stops a final chunk that only repeats words already covered. It runs in time proportional to the number of words times size / step. In a real system I would count tokens with the embedding model's tokenizer and split on headings and paragraphs first.",
+    "structure": "Validate -> split -> step by size minus overlap -> stop at the end -> mention tokens and structure",
+    "followups": [
+     "Why overlap at all, and what does it cost?",
+     "How would you keep a table or code block in one piece?",
+     "How would you choose the chunk size with evidence?"
+    ]
+   }
+  ],
+  "evening": [
+   {
+    "q": "Why do you want to work in data or AI?",
+    "why": "Interviewers want a real reason backed by something you have done, especially from freshers and career switchers.",
+    "weak": "Because data is the future and these jobs have good salaries and growth.",
+    "strong": "A model answer with your own facts: 'I got interested when [your example: a question you answered with data, and what changed because of it]. I enjoyed [the specific part, such as finding why numbers disagreed]. Since then I have [your proof: a project, course or work task, with one result]. This role fits because [a duty from the job description], and I want to get better at [a skill you are building].' Keep it under a minute.",
+    "structure": "Trigger -> what you enjoyed -> proof -> link to this role",
+    "followups": [
+     "Which part of the work do you enjoy least?",
+     "Why this role and not software development?",
+     "What have you learned in the last month?"
+    ],
+    "source": {
+     "url": "https://upplioai.com/resources/data-analyst-interview-questions-for-freshers",
+     "title": "Data Analyst Interview Questions for Freshers (India, 2026): SQL, Excel, Python, Statistics & Case Questions",
+     "date": "2026-11",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "Walk me through one project from start to finish. Why did you choose that approach, and what would you change now?",
+    "why": "Project deep dives show whether you did the work yourself and understand the trade-offs behind your choices.",
+    "weak": "I used Python, pandas and XGBoost and got 92% accuracy. The project went well.",
+    "strong": "A model answer with your own facts: 'The problem was [who needed what decision]. The data was [source, size, main flaw]. My part was [what you did yourself]. I started with [a simple baseline], then chose [approach] over [alternative] because [reason, such as explainability or too little data]. I measured [metric that matched the decision] and got [your result compared with the baseline]. The hardest issue was [your example]. Now I would change [one concrete thing] because [what you learned].' Say clearly what was your work and what was the team's.",
+    "structure": "Problem -> data -> your part -> baseline and choice -> result -> what you would change",
+    "followups": [
+     "How did you know the result was not down to leakage or luck?",
+     "Who used the output, and what did they do with it?",
+     "What would break if the data were ten times larger?"
+    ],
+    "source": {
+     "url": "https://www.fastprep.io/experience/2022-2026-mastercard-data-science-ai-ml-intern-oa-interviews-10-experiences-vlnfuu4t3x",
+     "title": "Mastercard Data Science Intern Interviews: 10 Experiences",
+     "date": "2026-10",
+     "kind": "candidate"
+    }
+   },
+   {
+    "q": "Case: revenue at an online fashion store is up 12% this quarter, but profit is down. How do you find out why?",
+    "why": "It tests whether you can break a business number into parts and go after the biggest driver first.",
+    "weak": "Costs must have increased, so I would suggest cutting marketing spend.",
+    "strong": "First I confirm the definitions: gross or net revenue, which profit, and the same comparison period. Then I split profit into revenue minus discounts, returns, cost of goods, shipping, payment fees, marketing and fixed costs, and compare each, per order and in total, with last quarter and last year. The line that moved most gets drilled by category, channel, city and new versus repeat customers. Typical causes are deeper discounts, a shift to low-margin products, more returns, costlier delivery or expensive customer acquisition. I report how much of the profit drop each cause explains, propose a fix for the largest, and name what I would test before rolling it out.",
+    "structure": "Define -> profit tree -> compare -> segment biggest mover -> size the causes -> act",
+    "followups": [
+     "Returns turn out to have doubled. What next?",
+     "How would you separate a price effect from a product mix effect?",
+     "When is falling profit with rising revenue acceptable?"
+    ],
+    "source": {
+     "url": "https://www.masaischool.com/resources/data-analyst-interview-questions",
+     "title": "Data Analyst Interview Questions in India: Rounds, 30 Model Answers, a Worked Case and a 2-Week Plan",
+     "date": "2026-11",
+     "kind": "guide"
+    }
+   }
+  ],
+  "night": [
+   {
+    "q": "Mock round. A quick-commerce company wants to forecast tomorrow's demand for each product at each dark store, to decide stock. How would you approach it?",
+    "why": "An open design question: it tests whether you tie the model to the stocking decision before naming algorithms.",
+    "weak": "I would train an LSTM on past sales and predict the next day.",
+    "strong": "I start with the decision: when is the order placed, how long does delivery to the store take, what is the shelf life, and what costs more, running out or wasting? The target is demand per product, store and day. Data: sales, stock availability, price, promotions, weekday, holidays and weather. An out-of-stock day shows low sales, not low demand, so I flag those days. Baseline: the same weekday's average over recent weeks. Then a gradient-boosted model across all series with lag, rolling and calendar features, using only what is known at order time. Because over- and under-stocking cost differently, I forecast a quantile rather than just the mean. New or slow products borrow from their category.",
+    "structure": "Decision and costs -> target -> data traps -> baseline -> model -> quantile",
+    "followups": [
+     "How would you test it before using it?",
+     "What changes for milk compared with rice?",
+     "How would you forecast a product launched last week?"
+    ]
+   },
+   {
+    "q": "How would you evaluate the forecast, both offline and after it goes live?",
+    "why": "It checks that you split time series correctly and pick metrics that reflect real cost.",
+    "weak": "I would do a random train and test split and report RMSE.",
+    "strong": "I backtest with rolling time windows: train up to a date, predict the next period as it would have been run, move forward and repeat, including a festival period if I have one. No random split, since that leaks the future. I report weighted absolute percentage error (total absolute error over total demand) and bias, because plain MAPE breaks on zero sales; for quantile forecasts I use pinball loss and check coverage. Results are compared with the baseline, by store and fast or slow products. Live, I pilot in some stores against similar ones and track stockouts, waste and availability, which are what the business pays for.",
+    "structure": "Rolling backtest -> error and bias -> segments -> baseline -> pilot with business metrics",
+    "followups": [
+     "Why can bias matter more than average error here?",
+     "How long should the pilot run?",
+     "What would you monitor every day?"
+    ]
+   },
+   {
+    "q": "In a festival week the model badly under-forecasts and several stores run out. What do you do?",
+    "why": "It tests how you handle a failing model in production: contain first, then fix the cause.",
+    "weak": "I would retrain the model on the latest data and hope it learns the pattern.",
+    "strong": "First contain: with the operations team, raise stock for affected products using a manual uplift or last year's festival ratio, and tell them how confident I am. Then diagnose: were the sales capped by stockouts, so the recorded numbers understate demand? Did the model have a festival feature, and any past example of this one? Was there a promotion it did not know about? Longer term: add a calendar of festivals and promotions, correct censored days, use a higher quantile around events, allow planners to override with a logged reason, and add an alert when actual sales run far ahead of the forecast. I then backtest the fix on earlier festivals.",
+    "structure": "Contain -> diagnose -> fix features and data -> override and alerts -> verify",
+    "followups": [
+     "How do you estimate demand for hours when the item was out of stock?",
+     "Who should be allowed to override the model?",
+     "How would you know the override helped?"
+    ]
+   }
+  ]
+ }
+}
