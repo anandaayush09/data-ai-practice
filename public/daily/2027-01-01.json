@@ -1,0 +1,223 @@
+{
+ "slots": {
+  "morning": [
+   {
+    "q": "When would you report the median instead of the mean? Give an example from business data.",
+    "why": "It checks whether you look at the shape of the data before you summarise it.",
+    "weak": "The median is the middle value and the mean is the average. I normally use the mean.",
+    "strong": "The mean uses every value, so a few very large ones can pull it far from what is typical. With order values of 200, 250, 300, 350 and 9,000 rupees, the mean is 2,020 but the median is 300. For a typical order I would report the median. The mean is still right when the total matters, because mean times count gives total revenue. I would often show both, since a wide gap between them is itself a sign of skew or of outliers worth checking.",
+    "structure": "Skew -> typical value or total -> example -> show both if they differ",
+    "followups": [
+     "What would you report alongside the median to show the spread?",
+     "Would you remove the 9,000 rupee order? How would you decide?",
+     "Can you average the medians of two regions to get the overall median?"
+    ],
+    "role": "da",
+    "source": {
+     "url": "https://www.datavix.in/blog/data-analyst-interview-questions",
+     "title": "Top 100+ Data Analyst Interview Questions and Answers (2026 Guide)",
+     "date": "2026-07",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "What is the difference between L1 and L2 regularisation, and when would you pick each?",
+    "why": "It tests whether you understand how a model is kept from overfitting, beyond naming the methods.",
+    "weak": "Both reduce overfitting. L1 is lasso and L2 is ridge.",
+    "strong": "Both add a penalty on large weights to the loss. L1 penalises the sum of absolute values and can push some weights to exactly zero, so it also selects features. L2 penalises the sum of squares, shrinking all weights smoothly and rarely to zero. I would try L1 when I expect only a few features to matter, and L2 when many features each carry a little signal or are correlated, because L1 tends to keep one of a correlated group somewhat arbitrarily. Elastic net mixes the two. I scale features first, since the penalty depends on their units, and choose the strength by cross-validation.",
+    "structure": "Penalty -> effect on weights -> when each -> scale and cross-validate",
+    "followups": [
+     "Why can L1 give exactly zero weights while L2 usually does not?",
+     "What happens as the penalty strength becomes very large?",
+     "Why should the scaler be fitted inside each cross-validation fold?"
+    ],
+    "role": "ds",
+    "source": {
+     "url": "https://hirestepx.com/blog/data-science-interview-india-2026",
+     "title": "Data Science Interview Questions India 2026: ML, Python",
+     "date": "2026-05",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "You set temperature to 0. Does an LLM now always give the same answer to the same prompt? Explain.",
+    "why": "It separates people who have shipped LLM features from people who have only read about settings.",
+    "weak": "Yes, temperature 0 makes the model deterministic, and that also stops hallucination.",
+    "strong": "Temperature controls how sharply the model favours its most likely next token. At 0 it picks the top token each time, so outputs become much more repeatable, but a hosted model may still vary: parallel floating-point arithmetic and request batching can change near-ties, and the provider may update the model. It also does not make answers correct; it can repeat the same wrong answer. So I pin the model version where possible, test for meaning or required fields instead of exact strings, validate structured output, and cache responses if identical repeats are required.",
+    "structure": "What temperature does -> why it can still vary -> not accuracy -> how to design for it",
+    "followups": [
+     "How would you write a test for an output that can vary?",
+     "When would you deliberately use a higher temperature?",
+     "What does top-p change?"
+    ],
+    "role": "ai",
+    "source": {
+     "url": "https://www.360digitaltransformation.com/blogs/guides/ai-engineer-interview-questions-2026-18-real-questions-with-model-answers",
+     "title": "AI Engineer Interview Questions 2026: 18 Model Answers",
+     "date": "2026-09",
+     "kind": "guide"
+    }
+   }
+  ],
+  "noon": [
+   {
+    "q": "SQL. Table customer_updates(id, customer_id, city, updated_at):\n\n1 | C1 | Pune | 2026-11-01\n2 | C2 | Delhi | 2026-11-03\n3 | C1 | Mumbai | 2026-12-10\n4 | C3 | Chennai | 2026-12-01\n5 | C2 | Jaipur | 2026-11-03\n\nReturn one row per customer with their latest city. If two updates share a date, the higher id wins.",
+    "why": "Keeping the latest record per key is everyday cleaning work, and ties show whether you think about edge cases.",
+    "weak": "SELECT customer_id, city, MAX(updated_at) FROM customer_updates GROUP BY customer_id. The city here is not tied to the row with the latest date, and many databases reject the query.",
+    "strong": "SELECT customer_id, city, updated_at\nFROM (\n  SELECT *, ROW_NUMBER() OVER (\n           PARTITION BY customer_id\n           ORDER BY updated_at DESC, id DESC) AS rn\n  FROM customer_updates\n) t\nWHERE rn = 1\nORDER BY customer_id;\n\nResult: C1 Mumbai, C2 Jaipur, C3 Chennai. ROW_NUMBER gives exactly one row per customer, and the second sort key settles the C2 tie the same way on every run.",
+    "structure": "Partition by key -> order newest first -> tie-breaker -> keep rn = 1",
+    "followups": [
+     "What would change if you used RANK and ordered only by updated_at?",
+     "How would you find customers whose city has ever changed?",
+     "How would you delete the older rows safely?"
+    ],
+    "source": {
+     "url": "https://www.masaischool.com/resources/data-analyst-interview-questions",
+     "title": "Data Analyst Interview Questions: 30 Answers and a Case",
+     "date": "2026-11",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "Python. Write a function that returns the index and value of the first character that appears only once in a string, or None if there is none.",
+    "why": "A small coding screen that checks dictionary use, complexity and edge cases.",
+    "weak": "Loop over the string and call s.count(ch) for each character. It works but takes quadratic time.",
+    "strong": "from collections import Counter\n\ndef first_unique(s):\n    counts = Counter(s)\n    for i, ch in enumerate(s):\n        if counts[ch] == 1:\n            return i, ch\n    return None\n\nfirst_unique(\"swiss\") returns (1, 'w'); \"aabb\" and \"\" return None. One pass counts and a second finds the answer, so time is O(n). Extra space grows with the number of distinct characters. I would ask whether upper and lower case count as the same.",
+    "structure": "Count -> scan in order -> return first with count 1 -> edge cases",
+    "followups": [
+     "How would you do it if the characters arrived as a stream?",
+     "How would you ignore case and spaces?",
+     "Why is s.count inside a loop slow?"
+    ],
+    "source": {
+     "url": "https://proxytechsupport.com/interviews/2026-07-06-ml-genai-platform-engineer-interview-questions-rag-agentic-ai/",
+     "title": "ML & GenAI Platform Engineer Interview Questions",
+     "date": "2026-07",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "Excel. The Sales sheet has Region in column A, Order date in column B and Amount in column C. F2 holds a region and G2 the first day of a month. Write one formula for that region's sales in that month.",
+    "why": "It checks conditional totals and whether you handle date ranges properly.",
+    "weak": "Filter the region and month by hand and read the total from the status bar.",
+    "strong": "=SUMIFS(Sales!C:C, Sales!A:A, F2, Sales!B:B, \">=\"&G2, Sales!B:B, \"<\"&EDATE(G2,1))\n\nSUMIFS adds amounts that meet every condition. The date test runs from the first of the month up to, but not including, the first of the next month, so dates with a time on the last day are still counted. It assumes column B holds real dates, not text. For many regions and months I would use a pivot table.",
+    "structure": "Sum range -> region -> date from start -> date before next month",
+    "followups": [
+     "How would you count the orders as well?",
+     "How would you spot dates stored as text?",
+     "When would you choose a pivot table over formulas?"
+    ],
+    "source": {
+     "url": "https://www.datavix.in/blog/data-analyst-interview-questions",
+     "title": "Top 100+ Data Analyst Interview Questions and Answers (2026 Guide)",
+     "date": "2026-07",
+     "kind": "guide"
+    }
+   }
+  ],
+  "evening": [
+   {
+    "q": "Why should we hire you for this role?",
+    "why": "It shows whether you understand the job and can connect your own evidence to it.",
+    "weak": "I am hardworking, a quick learner and passionate about data.",
+    "strong": "Model answer: \"The role needs [the two or three skills from the job description]. I have used them: [your example: a project, what you did and the result]. I also [your example: a habit or strength that helps a team, with one instance]. In the first few months I expect to [a realistic contribution], and I know I still need to learn [an honest gap and how you are closing it].\" Keep it under a minute and do not compare yourself with candidates you have never met.",
+    "structure": "Need of the role -> proof -> what you add first",
+    "followups": [
+     "Which of those skills is your weakest?",
+     "What would you do in your first 30 days?"
+    ],
+    "source": {
+     "url": "https://www.datavix.in/blog/data-analyst-interview-questions",
+     "title": "Top 100+ Data Analyst Interview Questions and Answers (2026 Guide)",
+     "date": "2026-07",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "Tell me about a time you had to deliver something under a tight deadline.",
+    "why": "Interviewers want to see how you cut scope, communicate and protect quality under pressure.",
+    "weak": "I worked day and night and finished everything on time.",
+    "strong": "Model answer: \"[your example: the task, who needed it and by when]. I asked what decision it had to support, so I could separate must-haves from extras. I did [what you delivered first] and told [stakeholder] early that [what would come later or stay unchecked]. I still checked [the one or two numbers that mattered most]. The result was [outcome], and next time I would [lesson].\" Use a real case, including one that went only partly well.",
+    "structure": "Situation -> priority -> what you cut and told -> result -> lesson",
+    "followups": [
+     "What did you leave out?",
+     "What would you have done if the deadline could not be met?",
+     "How did you check the work with so little time?"
+    ],
+    "source": {
+     "url": "https://www.datavix.in/blog/data-analyst-interview-questions",
+     "title": "Top 100+ Data Analyst Interview Questions and Answers (2026 Guide)",
+     "date": "2026-07",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "Case: the share of shoppers who abandon their cart at an online store rose from 65% to 75% over two weeks. How would you find the cause?",
+    "why": "It tests whether you confirm the number, split it and form testable causes before suggesting fixes.",
+    "weak": "Send discount coupons to people who left items in their cart.",
+    "strong": "First confirm the change is real: the definition of abandonment, tracking changes, and the counts behind the percentage. Then split by platform, app version, browser, city, new or returning shopper, traffic source and payment method, and see where the rise is concentrated. Map the funnel from cart to address to payment to confirmation to find the step that lost people. Line up the start date with releases, fee or delivery changes, stock problems, payment failures and marketing campaigns that may have brought lower-intent traffic. Test the likeliest cause with logs or a controlled change, estimate the lost revenue, and recommend a fix with a metric to watch.",
+    "structure": "Verify -> segment -> funnel step -> timing of changes -> test and fix",
+    "followups": [
+     "The rise is only among new Android users. What next?",
+     "How would you separate a traffic mix change from a worse checkout?",
+     "Which guardrail metric would you watch if you offered free delivery?"
+    ],
+    "source": {
+     "url": "https://www.datavix.in/blog/data-analyst-interview-questions",
+     "title": "Top 100+ Data Analyst Interview Questions and Answers (2026 Guide)",
+     "date": "2026-07",
+     "kind": "guide"
+    }
+   }
+  ],
+  "night": [
+   {
+    "q": "Mock round. A payments company wants to flag fraudulent transactions in real time. About 2 in every 1,000 transactions are fraud. How would you build this?",
+    "why": "It checks whether you can handle rare events, time limits and the link between a score and an action.",
+    "weak": "Train a random forest on the historical data and aim for high accuracy.",
+    "strong": "Start with the decision: approve, ask for extra verification, or block, within a fixed time budget such as a few tens of milliseconds, agreed with the business. Labels come from chargebacks and investigations and arrive late, so I note which recent data is not yet final. Features: amount against the user's usual, transactions in the last few minutes, new device or location, merchant history, all computed the same way in training and live. I split by time, start with rules and logistic regression as a baseline, then try gradient boosting with class weights. Accuracy is useless here, since approving everything scores 99.8%. The model serves a score, rules cover obvious cases, and there is a safe fallback if it is down.",
+    "structure": "Action and latency -> labels -> features -> time split and baseline -> serve with fallback",
+    "followups": [
+     "How do you stop features using information from after the transaction?",
+     "Would you resample the rare class? What does that do to the probabilities?",
+     "What should happen if the model service times out?"
+    ],
+    "source": {
+     "url": "https://hirestepx.com/blog/data-science-interview-india-2026",
+     "title": "Data Science Interview Questions India 2026: ML, Python",
+     "date": "2026-05",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "How would you evaluate the model and choose the score at which to block or challenge a payment?",
+    "why": "It tests whether you turn model metrics into costs and capacity.",
+    "weak": "Use a threshold of 0.5 and report accuracy or ROC AUC.",
+    "strong": "On a later time period I look at the precision-recall curve, and at the money value of fraud caught as well as the count. A threshold is a business choice: a missed fraud costs the loss and fees, while a false block loses a sale and annoys a good customer. I estimate both costs and use two thresholds, one for a challenge such as extra verification and a higher one for blocking, checking that review teams can handle the volume. Then I run in shadow mode before acting on scores, and keep a small monitored sample or rely on challenge outcomes so I can still learn what blocked traffic would have done.",
+    "structure": "Precision and recall on later data -> costs -> two thresholds -> shadow first",
+    "followups": [
+     "At 2 in 1,000 fraud, what is precision if you catch 80% and wrongly flag 1% of good payments? (About 14%.)",
+     "Why can ROC AUC look good while precision is poor?",
+     "How does blocking bias your future training data?"
+    ],
+    "source": {
+     "url": "https://hirestepx.com/blog/data-science-interview-india-2026",
+     "title": "Data Science Interview Questions India 2026: ML, Python",
+     "date": "2026-05",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "Three months after launch, the share of fraud the system catches has dropped noticeably. What do you do?",
+    "why": "Fraudsters adapt, so the interviewer wants a calm diagnosis and a plan, not an automatic retrain.",
+    "weak": "Retrain the model on the latest data and deploy it.",
+    "strong": "First confirm the drop: late labels can make recent weeks look different. Check the pipeline next, for missing or changed features, and that live values match training values. Then look at which fraud is slipping through: a new pattern, merchant, channel or payment method. Compare feature and score distributions with the launch period. As a quick measure I add a targeted rule or adjust thresholds, watching false blocks. Then retrain with recent confirmed labels, validate on the latest period against the current model, roll out gradually with rollback ready, and set up alerts and a regular review.",
+    "structure": "Confirm -> pipeline -> new patterns -> quick rule -> retrain, compare, roll out",
+    "followups": [
+     "How would you notice a problem before confirmed labels arrive?",
+     "How would you decide how often to retrain?"
+    ]
+   }
+  ]
+ }
+}
