@@ -1,0 +1,213 @@
+{
+ "slots": {
+  "morning": [
+   {
+    "role": "da",
+    "q": "A Power BI report takes 30 seconds to load a page. How would you find the cause and speed it up?",
+    "why": "It shows whether you diagnose before changing things, and whether you understand how the model, DAX and visuals each affect speed.",
+    "weak": "I would reduce the data and buy a bigger capacity.",
+    "strong": "First I measure. Performance Analyzer shows, for each visual, how long the DAX query, the visual drawing and the waiting take. Then I fix the biggest part. Too many visuals on a page: remove some or move detail to a drill-through page. Slow DAX: avoid iterating over a large fact table row by row, use variables, and filter on columns instead of whole tables. Heavy model: use a star schema, drop unused columns, reduce high-cardinality columns such as timestamps to dates, and check bidirectional relationships. In DirectQuery, also check the source queries and indexes, or consider Import or aggregation tables. I then measure again to confirm the gain.",
+    "structure": "Measure; find the slow part; fix visuals, DAX, model or source; measure again.",
+    "followups": [
+     "Why do high-cardinality columns make an Import model large?",
+     "The DAX query is fast but the page is still slow. What does that tell you?"
+    ],
+    "source": {
+     "url": "https://abhishekshrivastav.co.in/blog/data-analyst-interview-questions-india-2026",
+     "title": "Data Analyst Interview Questions in India (SQL, Power BI and MIS), 2026",
+     "date": "2026-06",
+     "kind": "guide"
+    }
+   },
+   {
+    "role": "ds",
+    "q": "What is the difference between bagging and boosting? When might you prefer one?",
+    "why": "Tree ensembles are common in real work, and this checks whether you know what each one fixes.",
+    "weak": "Both combine many trees; boosting is just more accurate.",
+    "strong": "Bagging trains many models independently on bootstrap samples and averages or votes their predictions. It mainly reduces variance, so it suits deep, unstable trees; random forest is the usual example and also picks random features at each split. Boosting trains models one after another, each one correcting the errors of the ensemble so far. It mainly reduces bias and uses shallow trees; XGBoost and LightGBM are examples. Boosting often scores higher on tabular data but needs tuning of learning rate, depth and number of rounds, usually with early stopping, and can chase noisy labels. I would pick a random forest for a robust baseline with little tuning, and boosting when the extra accuracy is worth the effort.",
+    "structure": "How trained; what error it reduces; example; risk; when to choose.",
+    "followups": [
+     "Why does adding more trees rarely overfit a random forest but can overfit boosting?",
+     "What is out-of-bag error?"
+    ],
+    "source": {
+     "url": "https://uncodemy.com/interview-questions/data-scientist",
+     "title": "Data Scientist Interview Questions and Answers",
+     "date": "2026-12",
+     "kind": "guide"
+    }
+   },
+   {
+    "role": "ai",
+    "q": "What is hybrid search in a RAG system, and when does it do better than vector search alone?",
+    "why": "Many RAG failures are retrieval failures, and this tests whether you know where embeddings fall short.",
+    "weak": "Hybrid search uses two vector databases so it is more accurate.",
+    "strong": "Hybrid search runs a keyword search such as BM25 and an embedding search over the same chunks, then merges the two ranked lists. Embeddings are good at meaning and paraphrase, but can miss exact strings such as error codes, product IDs, names or rare abbreviations, which keyword search catches. The two scores are on different scales, so a common way to merge is reciprocal rank fusion, which adds 1/(k + rank) from each list. A reranker can then reorder the top results. I would keep it only if it improves recall at k on a test set of real questions.",
+    "structure": "Keyword plus vector; what each catches; fuse by rank; rerank; prove on a test set.",
+    "followups": [
+     "Why not simply add the BM25 score and the cosine score?",
+     "How would you build the test set to measure this?"
+    ],
+    "source": {
+     "url": "https://www.tensortonic.com/guides/ai-engineer-interview-questions",
+     "title": "AI Engineer Interview Questions and Answers, Grouped by Topic",
+     "date": "2026-11",
+     "kind": "guide"
+    }
+   }
+  ],
+  "noon": [
+   {
+    "q": "SQL. Table logins(user_id, login_date):\nU1: 2026-12-01, 12-02, 12-03, 12-05\nU2: 2026-12-01, 12-01 (a second login that day), 12-02, 12-04\nU3: 2026-12-10, 12-11, 12-12, 12-13\nEach login is one row. Find the users who logged in on at least 3 days in a row, with their longest streak.",
+    "why": "Streak questions test window functions and careful handling of duplicates.",
+    "weak": "GROUP BY user_id HAVING COUNT(*) >= 3. This counts logins, not consecutive days.",
+    "strong": "Remove duplicate days, then number each user's days. For consecutive days, the date minus the row number stays the same, so it labels each streak.\n\nWITH days AS (\n  SELECT DISTINCT user_id, login_date FROM logins\n), g AS (\n  SELECT user_id,\n    julianday(login_date) - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) AS grp\n  FROM days\n), s AS (\n  SELECT user_id, COUNT(*) AS len FROM g GROUP BY user_id, grp\n)\nSELECT user_id, MAX(len) AS longest_streak\nFROM s GROUP BY user_id\nHAVING MAX(len) >= 3\nORDER BY user_id;\n\nResult: U1 3, U3 4. This is SQLite syntax (julianday); other databases have their own date arithmetic.",
+    "structure": "Deduplicate; date minus row number; group the streak; filter.",
+    "followups": [
+     "What would go wrong without DISTINCT?",
+     "How would you solve it with LAG instead?"
+    ]
+   },
+   {
+    "q": "Python. Write a decorator that prints how long any function takes to run.",
+    "why": "It checks that you understand functions as values, closures and argument passing.",
+    "weak": "def timed(func):\n    start = time.time()\n    func()\n    print(time.time() - start)\nThis runs the function while decorating it, drops arguments and loses the return value.",
+    "strong": "import functools, time\n\ndef timed(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        try:\n            return func(*args, **kwargs)\n        finally:\n            print(f\"{func.__name__} took {time.perf_counter() - start:.3f}s\")\n    return wrapper\n\nPut @timed above a function to use it. *args and **kwargs pass any arguments through, the return value is kept, finally prints even if the function raises, and functools.wraps keeps the original name and docstring.",
+    "structure": "Outer takes the function; inner takes any arguments; time around the call; return the result.",
+    "followups": [
+     "How would you let the decorator take a label as an argument?",
+     "What changes for an async function?"
+    ],
+    "source": {
+     "url": "https://www.geeksforgeeks.org/interview-experiences/course-5-intelligence-c5i-interview-experience-junior-data-analyst/",
+     "title": "Course5 Intelligence interview experience, Junior Data Analyst",
+     "date": "unknown",
+     "kind": "candidate"
+    }
+   },
+   {
+    "q": "Backend. In a REST API, what is the difference between PUT and PATCH, and how is POST different from both when a client retries a request?",
+    "why": "AI and data engineers often expose models behind APIs, and retries can create duplicate records or charges.",
+    "weak": "PUT and PATCH both update, and POST creates. They are basically the same.",
+    "strong": "PUT replaces the whole resource at a known URL with what you send, so fields you leave out may be cleared. PATCH changes only part of it. PUT is defined as idempotent: sending it twice leaves the same state as once. PATCH is not guaranteed to be; 'set status to paid' is safe to repeat, but 'add 1 to quantity' is not. POST is also not idempotent and may create a second record on retry. For a POST that must not happen twice, the client sends an idempotency key, and the server stores it with the result and returns that same result on a repeat.",
+    "structure": "Replace vs partial; idempotent or not; protect POST with a key.",
+    "followups": [
+     "Which status codes would you return for a successful create and for a validation error?",
+     "Two clients PATCH the same record at once. How do you stop one overwriting the other?"
+    ],
+    "source": {
+     "url": "https://www.geeksforgeeks.org/interview-experiences/accenture-final-interview-experience-for-llm-operations-engineer-experienced-selected/",
+     "title": "Accenture interview experience, LLM Operations Engineer",
+     "date": "2025-12",
+     "kind": "candidate"
+    }
+   }
+  ],
+  "evening": [
+   {
+    "q": "What do you do when a manager gives you a vague request, such as 'send me a report on customer performance'?",
+    "why": "Real requests are rarely precise, and this shows whether you clarify before spending days on the wrong thing.",
+    "weak": "I start building a dashboard with every metric I can find, so nothing is missing.",
+    "strong": "A model answer: I ask what decision the report will support, who will read it, which customers and time period, and when it is needed. I repeat my understanding back in two lines and share a rough draft early. For example, [your example: a vague request you received]. I asked [your questions], learnt that the real need was [the actual decision], delivered [what you built], and the result was [what changed].",
+    "structure": "Ask the decision; confirm in writing; draft early; adjust.",
+    "followups": [
+     "What if the manager says 'just send whatever you have'?",
+     "How do you handle a requirement that changes halfway?"
+    ],
+    "source": {
+     "url": "https://abhishekshrivastav.co.in/blog/data-analyst-interview-questions-india-2026",
+     "title": "Data Analyst Interview Questions in India (SQL, Power BI and MIS), 2026",
+     "date": "2026-06",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "Tell me about a time you improved a report or a process.",
+    "why": "Interviewers want evidence that you notice waste and take ownership.",
+    "weak": "I always try to make things better and I automate wherever I can.",
+    "strong": "Use a short story with a number. Situation: [your example: a report or task that was slow, manual or error-prone, and who it affected]. Task: [what you decided to improve]. Action: I first checked which parts people actually used, then [your steps, such as Power Query, a script or a simpler layout], and checked the new output against the old one. Result: [time saved or errors reduced, with an honest number]. I also [how you documented or handed it over].",
+    "structure": "Problem; what you did; how you checked it; measured result.",
+    "followups": [
+     "How did you know the new version gave correct numbers?",
+     "Did anyone resist the change?"
+    ],
+    "source": {
+     "url": "https://abhishekshrivastav.co.in/blog/data-analyst-interview-questions-india-2026",
+     "title": "Data Analyst Interview Questions in India (SQL, Power BI and MIS), 2026",
+     "date": "2026-06",
+     "kind": "guide"
+    }
+   },
+   {
+    "q": "Case: you run a small shop that sells eggs and want to grow sales. How would you approach it?",
+    "why": "A deliberately simple business shows whether you can structure a problem and ask for data before suggesting actions.",
+    "weak": "Give a discount and advertise more.",
+    "strong": "I first ask what the goal is: more revenue or more profit, and by when. Sales equal the number of buyers, times purchases per buyer, times eggs per purchase, times price. I would check sales by day and hour, regular versus new buyers, stock-outs, spoilage, local competitors' prices and margin per egg. Then ideas follow the weak part: better stock at morning peaks, home delivery or weekly subscriptions for regulars, trays for tea stalls and bakeries, or selling bread alongside. I would try one idea for a few weeks, compare with the earlier baseline or another day or area, and judge it on profit after spoilage and delivery cost.",
+    "structure": "Goal; break sales into parts; get data; target the weak part; test; judge on profit.",
+    "followups": [
+     "Which single number would you track each day?",
+     "A 10% price cut raises units sold by 15%. Was it worth it?"
+    ],
+    "source": {
+     "url": "https://www.geeksforgeeks.org/interview-experiences/course-5-intelligence-c5i-interview-experience-junior-data-analyst/",
+     "title": "Course5 Intelligence interview experience, Junior Data Analyst",
+     "date": "unknown",
+     "kind": "candidate"
+    }
+   }
+  ],
+  "night": [
+   {
+    "q": "Mock round. A software company wants a tool that reads a requirement document and drafts test cases for the QA team. How would you design it?",
+    "why": "It is an open design problem that tests whether you can turn an LLM into a dependable feature.",
+    "weak": "I would paste the document into a large model and ask it to write test cases.",
+    "strong": "I start by asking what a good test case looks like here, what format the team uses, and whether past requirements and test cases exist. Design: split the document into individual requirements with IDs; for each one, retrieve related business rules and a few similar past test cases; ask the model for structured output with requirement ID, preconditions, steps, expected result and type (normal, boundary, negative). Validate the output against a schema, flag near-duplicates, and have the model list unclear requirements as questions instead of guessing. A tester reviews and edits before anything enters the test suite, and those edits become evaluation data.",
+    "structure": "Clarify; split by requirement; retrieve context; structured output; validate; human review.",
+    "followups": [
+     "What do you store in the vector database, and why?",
+     "The document does not fit in the context window. What do you do?"
+    ],
+    "source": {
+     "url": "https://www.geeksforgeeks.org/interview-experiences/accenture-final-interview-experience-for-llm-operations-engineer-experienced-selected/",
+     "title": "Accenture interview experience, LLM Operations Engineer",
+     "date": "2025-12",
+     "kind": "candidate"
+    }
+   },
+   {
+    "q": "How would you check that the generated test cases are good enough?",
+    "why": "Without evaluation you cannot tell whether a prompt or model change made things better or worse.",
+    "weak": "I would read a few outputs and see if they look fine.",
+    "strong": "I build a test set of real requirements with test cases that experienced testers agree on. I measure coverage (which requirements and expected scenarios got a case), correctness (does the expected result follow from the requirement), invented behaviour, duplicates and whether the format is valid. Rules check format and IDs; an LLM judge with a clear rubric can score the rest, after I confirm it agrees with human ratings on a sample. In use, I track the share of cases accepted, edited or rejected, and defects found later that no case covered. Every change to prompt or model runs against the same set.",
+    "structure": "Golden set; coverage, correctness, invention; checks plus judged sample; production signals.",
+    "followups": [
+     "How would you know the LLM judge is trustworthy?",
+     "Testers accept almost everything without edits. Is that good news?"
+    ],
+    "source": {
+     "url": "https://www.geeksforgeeks.org/interview-experiences/accenture-final-interview-experience-for-llm-operations-engineer-experienced-selected/",
+     "title": "Accenture interview experience, LLM Operations Engineer",
+     "date": "2025-12",
+     "kind": "candidate"
+    }
+   },
+   {
+    "q": "A teammate proposes splitting the tool into several agents: one to read requirements, one to write tests and one to review them. Would you do it?",
+    "why": "It tests judgment about complexity, not enthusiasm for agent frameworks.",
+    "weak": "Yes, multi-agent systems are more advanced and give better results.",
+    "strong": "Not by default. The steps are known in advance, so a fixed pipeline of model calls with code between them is cheaper, faster and easier to debug than agents that decide what to do. A separate review call can help, because it uses a different prompt and rubric, but I would add it only if it catches real errors on the test set often enough to justify the extra cost and delay. Agents make sense when the path cannot be planned, for example when the tool must explore the codebase and run tests. Then I would set step limits, restrict tools and log every call.",
+    "structure": "Simplest pipeline first; add a step only if the evaluation shows a gain; agents for unknown paths.",
+    "followups": [
+     "The reviewer and writer use the same model. What is the risk?",
+     "How would you run the per-requirement calls faster?"
+    ],
+    "source": {
+     "url": "https://www.geeksforgeeks.org/interview-experiences/accenture-final-interview-experience-for-llm-operations-engineer-experienced-selected/",
+     "title": "Accenture interview experience, LLM Operations Engineer",
+     "date": "2025-12",
+     "kind": "candidate"
+    }
+   }
+  ]
+ }
+}
